@@ -1,16 +1,14 @@
 /**
  * MUNDO DOS AMIGOS — MOTOR DE ÁUDIO DEFINITIVO (V10.0.0)
- * ✅ iOS Safari: AudioContext desbloqueado no primeiro toque
+ * ✅ iOS Safari: AudioContext desbloqueado no primeiro toque, clique ou foco
  * ✅ MP3 reais com fallback sintético via Web Audio API
- * ✅ Música de fundo com crossfade suave (fundo1/2/3/home)
- * ✅ Sons especiais: parabéns fanfarra, nível up, conquista
- * ✅ Botão mudo persistido em localStorage
+ * ✅ Música de fundo contínua e ativa em todas as telas (Home e Fases)
+ * ✅ Sons especiais e efeitos sonoros definitivos e sempre ativos
  */
 
 // ─── ESTADO GLOBAL ──────────────────────────────────────────────
 let _ctx       = null;
 let _desbloq   = false;
-let _mutado    = localStorage.getItem('mutado') === 'true';
 let _trilhaAtiva = null;
 let _nivelAtual  = null;
 let _pendente    = null;
@@ -48,13 +46,14 @@ function liberarAudio() {
     }).catch(() => {});
 }
 
-document.addEventListener('pointerdown', liberarAudio, { once: true });
-document.addEventListener('touchstart',  liberarAudio, { once: true });
+document.addEventListener('pointerdown', liberarAudio, { once: true, capture: true });
+document.addEventListener('touchstart',  liberarAudio, { once: true, capture: true });
+document.addEventListener('click',       liberarAudio, { once: true, capture: true });
+document.addEventListener('focusin',     liberarAudio, { once: true, capture: true });
 
 // ─── SÍNTESE WEB AUDIO ──────────────────────────────────────────
 function _tom(freq, tipo, dur, vol = 0.22, delay = 0) {
-    if (_mutado) return;
-    const ctx = _ctx_get(); if (!ctx || ctx.state !== 'running') return;
+    const ctx = _ctx_get(); if (getMutado() || !ctx || ctx.state !== 'running') return;
     try {
         const o = ctx.createOscillator(), g = ctx.createGain();
         o.connect(g); g.connect(ctx.destination);
@@ -83,7 +82,7 @@ _MP3_NAMES.forEach(n => {
 });
 
 function _tocarMP3(nome) {
-    if (_mutado || !_mp3[nome]) return;
+    if (!_mp3[nome]) return;
     try { _mp3[nome].currentTime = 0; _mp3[nome].play().catch(() => {}); }
     catch(e) {}
 }
@@ -142,7 +141,17 @@ function tocarSomFinal() {
 // ─── MÚSICA DE FUNDO ─────────────────────────────────────────────
 function gerenciarMusicaFundo(nivel) {
     if (!_desbloq) { _pendente = nivel; return; }
-    if (_nivelAtual === nivel) return;
+    if (_nivelAtual === nivel) {
+        // Mesmo nível, mas podemos aplicar variação sonora sutil a cada fase (ex: se nivel for numérico >= 1)
+        if (typeof nivel === 'number' && _trilhaAtiva) {
+            try {
+                // Variação sutil de playbackRate baseada na fase (entre 0.96 e 1.05) para enriquecer a ambientação
+                const rate = 1.0 + Math.sin(nivel * 0.5) * 0.05;
+                _trilhaAtiva.playbackRate = Math.max(0.9, Math.min(1.1, rate));
+            } catch(e) {}
+        }
+        return;
+    }
     _nivelAtual = nivel;
 
     // Fade out da trilha atual
@@ -156,16 +165,30 @@ function gerenciarMusicaFundo(nivel) {
         }, 50);
     }
 
-    const key  = nivel === 'home' ? 'home' : `fundo${nivel}`;
-    const nova = _mp3[key];
+    // Mapeamento de fase / nível para arquivos existentes
+    let key = 'fundo1';
+    if (nivel === 'home') {
+        key = 'home';
+    } else if (typeof nivel === 'number') {
+        if (nivel <= 10) key = 'fundo1';
+        else if (nivel <= 20) key = 'fundo2';
+        else key = 'fundo3';
+    } else {
+        key = `fundo${nivel}`;
+    }
+
+    const nova = _mp3[key] || _mp3['fundo1'];
     if (!nova) return;
 
     _trilhaAtiva  = nova;
     nova.volume   = 0;
     nova.currentTime = 0;
+    try {
+        const rate = (typeof nivel === 'number') ? (1.0 + Math.sin(nivel * 0.5) * 0.05) : 1.0;
+        nova.playbackRate = Math.max(0.9, Math.min(1.1, rate));
+    } catch(e) {}
 
     setTimeout(() => {
-        if (_mutado) return;
         nova.play().catch(() => {});
         let v = 0;
         const fo = setInterval(() => {
@@ -176,15 +199,43 @@ function gerenciarMusicaFundo(nivel) {
     }, 300);
 }
 
-// ─── MUDO ────────────────────────────────────────────────────────
-function toggleMudo() {
-    _mutado = !_mutado;
-    localStorage.setItem('mutado', _mutado);
-    if (_mutado && _trilhaAtiva) { try { _trilhaAtiva.pause(); } catch(e) {} }
-    else if (!_mutado && _trilhaAtiva) { _trilhaAtiva.play().catch(() => {}); }
-    return _mutado;
+// ─── DUCKING SUAVE PARA VOZ E MÚSICA (COEXISTÊNCIA NO iPHONE) ─────
+let _duckingTimeout = null;
+function aplicarDuckingMusica(falando) {
+    if (!_trilhaAtiva) return;
+    try {
+        if (falando) {
+            if (_duckingTimeout) clearTimeout(_duckingTimeout);
+            // Ducking suave: reduz o volume da música de fundo para 0.03 durante a fala
+            _trilhaAtiva.volume = 0.03;
+        } else {
+            // Retorna gradualmente ao volume normal (0.12) após a fala
+            if (_duckingTimeout) clearTimeout(_duckingTimeout);
+            _duckingTimeout = setTimeout(() => {
+                if (_trilhaAtiva) {
+                    _trilhaAtiva.volume = 0.12;
+                }
+            }, 300);
+        }
+    } catch(e) {}
 }
-function getMutado() { return _mutado; }
+
+// ─── ÁUDIO PERMANENTE E DEFINITIVO ──────────────────────────────
+function toggleMudo() { const m=!getMutado(); localStorage.setItem('mutado',String(m)); Object.values(_mp3).forEach(a=>a.muted=m); return m; }
+function getMutado() { return localStorage.getItem('mutado')==='true'; }
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        getMutado,
+        toggleMudo,
+        tocarSom,
+        tocarSomAcerto,
+        tocarSomErro,
+        tocarSomClique,
+        tocarSomBonus,
+        liberarAudio
+    };
+}
 
 // ─── Compatibilidade legada ──────────────────────────────────────
 const sons = { sair: { play: () => Promise.resolve(tocarSomClique()) } };

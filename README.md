@@ -1,131 +1,60 @@
-# Create a Quiz App with HTML, CSS, and JavaScript
+# Mundo dos Amigos — Matemática 2.0
 
-![Home Screen](./img/quizApp.png)
+Jogo educativo infantil acessível, gratuito, sem anúncios, sem cadastro e sem APIs externas durante o uso.
 
-***
-To Test the project directly use the link bellow :
-  * https://said-bachar.github.io/Quiz-App-/ 
-***
-Build a Quiz App with HTML, CSS, and JavaScript to improve your Core Web Dev.
+**Jogar:** https://09891001.github.io/mundo-dos-amigos_Jogo_matematica/
 
-Want to improve your **core Web Dev skills**? Want to improve your knowledge of **HTML, CSS, and JavaScript**? In this simple project, you're going to learn how to build a Quiz application **without the assistance of libraries or frameworks**. Here are some of the topic we will cover!
+## Aventuras
 
--   Save high scores in Local Storage
--   Create a progress bar
--   Create a spinning loader icon
--   Dynamically generate HTML in JavaScript
--   Fetch trivia questions from Open Trivia DB API
+Quatro operações e 16 atividades: balões, bolhas, contagem de frutas, alimentar animais, cesta da subtração, jardim da adição, grupos iguais, divisão de doces, trem, sequências, pescaria, quebra-cabeça, memória, números escondidos, corrida sem cronômetro e desafio clássico de 30 fases.
 
--   JavaScript - Array Functions (splice, map, sort), Local Storage, Fetch API
--   ES6 JavaScript Features - Arrow Functions, the Spread Operator, Const and Let, Template Literals
--   CSS - Flexbox, Animtations, and REM units
+Números expressivos, personagens, efeitos e música originais. Biblioteca de 353 falas brasileiras geradas localmente com Kokoro `pf_dora`, incluindo perguntas completas da faixa inicial. Elas são **síntese neural**, não gravações de uma pessoa. Perguntas maiores combinam os arquivos locais; nomes personalizados podem usar a síntese do dispositivo. Não há pagamento nem chamada de IA durante o jogo.
 
-## Course Intro and Resources
+## Acessibilidade e responsáveis
 
-Welcome to "Quiz App with Pure HTML, CSS, and JS". 
+Todas as interações usam HTML semântico e botões reais. Há navegação por teclado, alternativa a arrastar, movimento reduzido, controle da narração, volumes separados e opção de não avançar automaticamente. Os modos de fala são explícitos: não se tenta detectar leitores de tela.
 
-In this Project, i'm going to use fundamental HTML, CSS, and JavaScript skills to build a quiz application. This application will be able to load questions from a 3rd party API, track and display high scores, and so much more! You'll learn how to use Local Storage, create animations, use modern ES6 JavaScript features, and more.
+O objetivo de conformidade é WCAG 2.2 AA. Testes automatizados não equivalem a homologação com NVDA, JAWS, TalkBack ou VoiceOver, nem com Safari em iPhone físico. Veja [validação manual](docs/VALIDACAO-IPHONE.md).
 
-## 1. Create and Style the Home Page
+## Dados e compatibilidade
 
-In this Part, I created the home page along with a good chunk of the necessary CSS. The home page will consist of a few links for the Game and High Scores pages. We will also create helper CSS classes for Flexbox, buttons, and hiding elements.
-I encourage you all to take a look at Emmet snippets for generating HTML and CSS.
+Nome, foto, progresso, estrelas e conquistas ficam no navegador. A importação inicial preserva as chaves da versão anterior. Fotos são redimensionadas localmente e nunca são enviadas. A exportação JSON contém dados do perfil; guarde-a como arquivo privado. Não a adicione ao Git.
 
-## 2. Create and Style the Game Page
+O serviço de hospedagem recebe as requisições normais do site. Não há analytics no novo jogo. Os arquivos legados de Firebase foram preservados, mas não são importados pela nova aplicação.
 
-In this Part, I created the Game Page and display static question and answer information. Eventually, we will load questions from an API, but for now, we will hard code one question so to establish styling.
+Safari e aplicativos da tela inicial podem descartar armazenamento sob pressão de espaço. Use a exportação para manter uma cópia do progresso.
 
-## 3. Display Hard Coded Question and Answers
+## PWA e versões
 
-In this Part, i loaded questions from a hard coded array and iterate through available questions as the use answers them. We will use custom data attributes, the ES6 spread operator, and JavaScript arrow functions.
+No Safari: Compartilhar → Adicionar à Tela de Início. Na área dos responsáveis, escolha **Baixar todas as aventuras e vozes** e aguarde a conclusão. O download é opcional; o jogo também funciona online.
 
-Resources
+Cada versão utiliza uma pasta imutável em `releases/`. O HTML aponta para os arquivos da mesma versão. O service worker prepara os arquivos essenciais antes de disponibilizar uma atualização. **Verificar atualizações** consulta novas versões; a ativação disponível preserva os dados locais. Não limpe os dados do Safari para atualizar.
 
--   [Creating Code Snippets in Visual Studio Code](https://www.youtube.com/watch?v=K3gLlZm-m_8)
--   [Using Data Attributes](https://developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes)
--   [Document Query Selector](https://developer.mozilla.org/en-US/docs/Web/API/Document_object_model/Locating_DOM_elements_using_selectors)
--   [Document Get by ID](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById)
--   [Spread Operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)
--   [Arrow Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
+Em novas publicações, crie outra pasta de versão e atualize a referência no service worker e no gerador. Não altere uma pasta que já foi publicada como imutável.
 
-## 4. Display Feedback for Correct/Incorrect Answers
+## Desenvolvimento
 
-In this Part, we checked the user's answer for correctness and display feedback to the user before loading the next question.
+O jogo não precisa de build nem de Node no dispositivo da criança. Para desenvolver, sirva a raiz por HTTP local. Os caminhos funcionam sob `/mundo-dos-amigos_Jogo_matematica/`.
 
-Resources
+Ferramentas de desenvolvimento, não necessárias para jogar:
 
--   [Bootstrap 4 Colors](https://www.w3schools.com/bootstrap4/bootstrap_colors.asp)
--   [Triple vs Double Equals](https://codeburst.io/javascript-double-equals-vs-triple-equals-61d4ce5a121a)
+```text
+npm install
+npm test
+npx playwright install chromium webkit
+npm run test:e2e
+```
 
-## 5. Create a HUD (Head's Up Display)
+O teste de navegador serve o jogo no subdiretório real, percorre as atividades, reproduz áudio, verifica persistência, offline e axe-core. No Windows desta implementação, os navegadores foram instalados em `%LOCALAPPDATA%/ms-playwright`; ajuste `PLAYWRIGHT_BROWSERS_PATH` se necessário.
 
-In this Part, I created a Heads Up Display (HUD) for our quiz app. This will display the user's score and current question number.
+`node tools/build-release.mjs` monta os pontos de entrada e o inventário SHA-256. Execute após finalizar os recursos. A biblioteca de voz pode ser reproduzida com `tools/voice-catalog.mjs` e `tools/generate-voices.py`, seguindo [a documentação de áudio](docs/AUDIO.md).
 
-Resources
+## Publicação e recuperação
 
--   [ES6 Template Literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)
+O GitHub Pages utiliza o repositório existente e o endereço acima. Não publique `node_modules`, modelos de voz, ambientes Python, backups de perfil ou resultados temporários de teste.
 
-## 6. Create a Progress Bar
+Antes da atualização foi preservado um checkpoint do trabalho local. O código legado permanece no repositório; as novas páginas usam o motor modular. Para reverter, reverta o commit de publicação ou publique outra versão a partir de um commit estável. Não use `reset --hard` nem force push. Preserve a nova chave `mundoAmigos.v2` e as chaves legadas durante a recuperação.
 
-In this Part, we take our HUD one step further by creating a visual progress bar to track the user's progress through the questions.
+## Recursos e licenças
 
-## 7. Create and Style the End Page
-
-In this Part, we will create our End page where we will display the user's achieved score. This screen will provide a form for saving the score and links for playing again or going home.
-
-Resources
-
--   [Local Storage](https://www.w3schools.com/jsref/prop_win_localstorage.asp)
-
-## 8. Save High Scores in Local Storage
-
-In this Part, we save and maintain a high scores array in Local Storage. To do this, we will need to JSON.stringify() and JSON.parse() to convert our high score array to a string and visa versa.
-
-Resources
-
--   [Local Storage](https://www.w3schools.com/jsref/prop_win_localstorage.asp)
-
-## 9. Load and Display High Scores from Local Storage
-
-In this Part, we will create our High Scores page. We will have to load the high scores from Local Storage, iterate through them, and display them on the screen.
-
-Resources
-
--   [JSON Parse and Stringify](https://alligator.io/js/json-parse-stringify/)
--   [Array Sort](https://www.w3schools.com/js/js_array_sort.asp)
--   [Array Map](https://www.w3schools.com/jsref/jsref_map.asp)
--   [Array Join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join)
-
-## 10. Fetch API to Load Questions From Local JSON File
-
-In this Part, we move our sample questions from a hard coded array to an external .json file.
-
-Resources
-
--   [How to Use the Fetch API](https://scotch.io/tutorials/how-to-use-the-javascript-fetch-api-to-get-data)
--   [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise_)
-
-## 11. Fetch API to Load Questions from Open Trivia API
-
-In this Part, we use Fetch to request a list of questions from the Open Trivia DB API.
-
-Reources
-
--   [How to Use the Fetch API](https://scotch.io/tutorials/how-to-use-the-javascript-fetch-api-to-get-data)
--   [Open Trivia DB](https://opentdb.com/)
--   [Array Map](https://www.w3schools.com/jsref/jsref_map.asp)
--   [Array For Each](https://www.w3schools.com/jsref/jsref_foreach.asp)
-
-## 12. Create a Spinning Loader
-
-In this Final Part, we create a simple spinning loader in CSS that will be displayed until we are finished requesting/loading questions from the API.
-
-Resources
-
--   [Create a CSS Loader](https://www.w3schools.com/howto/howto_css_loader.asp)
-
-## 13. Closing
-
-Thank you so much for reading this Project. I truly hope that you enjoyed it and that you have improved your core Web Dev skills!!.
-
-Any advice or comment please..
+Veja [ATTRIBUTION.md](ATTRIBUTION.md). As referências comerciais inspiram somente a experiência. Não foram copiados seus personagens, gravações ou marcas. O código de GameSpace não foi incorporado. O README anterior está preservado em `docs/README-ANTERIOR.md`.

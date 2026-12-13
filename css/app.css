@@ -131,17 +131,7 @@ input[type="text"]:focus {
     color:var(--text-l);text-align:center;width:100%;box-shadow:var(--sh1);
 }
 
-/* Botão mudo */
-#btn-mudo {
-    position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:16px;
-    background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border:1.5px solid var(--border);border-radius:50%;
-    width:42px;height:42px;
-    display:flex;align-items:center;justify-content:center;
-    font-size:1.35rem;cursor:pointer;box-shadow:var(--sh1);z-index:100;
-    transition:transform .15s ease;
-}
-#btn-mudo:active { transform:scale(0.88); }
+
 
 @media(max-width:380px){
     h1.titulo-home{font-size:2.2rem;}

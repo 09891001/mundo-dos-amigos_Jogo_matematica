@@ -1,0 +1,1767 @@
+{
+  "welcome": {
+    "text": "Olá! Vamos brincar com os números? Escolha uma aventura!",
+    "file": "welcome.mp3",
+    "duration": 3.264
+  },
+  "start": {
+    "text": "Vamos começar! Você pode ouvir a pergunta novamente quando quiser.",
+    "file": "start.mp3",
+    "duration": 4.032
+  },
+  "correct1": {
+    "text": "Muito bem! Você conseguiu!",
+    "file": "correct1.mp3",
+    "duration": 1.877
+  },
+  "correct2": {
+    "text": "Uau! Que descoberta incrível!",
+    "file": "correct2.mp3",
+    "duration": 1.749
+  },
+  "correct3": {
+    "text": "Parabéns! Vamos continuar brincando!",
+    "file": "correct3.mp3",
+    "duration": 2.197
+  },
+  "retry1": {
+    "text": "Está quase lá! Vamos tentar novamente?",
+    "file": "retry1.mp3",
+    "duration": 2.517
+  },
+  "retry2": {
+    "text": "Tudo bem! Vamos descobrir juntos.",
+    "file": "retry2.mp3",
+    "duration": 2.155
+  },
+  "retry3": {
+    "text": "Você pode contar os objetos com calma.",
+    "file": "retry3.mp3",
+    "duration": 2.517
+  },
+  "achievement": {
+    "text": "Você ganhou uma medalha! Que aventura!",
+    "file": "achievement.mp3",
+    "duration": 2.283
+  },
+  "star": {
+    "text": "Uau! Você ganhou uma estrela!",
+    "file": "star.mp3",
+    "duration": 1.792
+  },
+  "sticker": {
+    "text": "Você ganhou um novo adesivo para sua coleção!",
+    "file": "sticker.mp3",
+    "duration": 2.837
+  },
+  "finish": {
+    "text": "Que aventura divertida! Vamos guardar suas descobertas.",
+    "file": "finish.mp3",
+    "duration": 3.584
+  },
+  "bye": {
+    "text": "Até a próxima aventura! Seu progresso está guardado neste dispositivo.",
+    "file": "bye.mp3",
+    "duration": 4.501
+  },
+  "quanto": {
+    "text": "Quanto é",
+    "file": "quanto.mp3",
+    "duration": 0.629
+  },
+  "soma": {
+    "text": "mais",
+    "file": "soma.mp3",
+    "duration": 0.619
+  },
+  "subtracao": {
+    "text": "menos",
+    "file": "subtracao.mp3",
+    "duration": 0.704
+  },
+  "multiplicacao": {
+    "text": "vezes",
+    "file": "multiplicacao.mp3",
+    "duration": 0.768
+  },
+  "divisao": {
+    "text": "dividido por",
+    "file": "divisao.mp3",
+    "duration": 1.193
+  },
+  "numbers": {
+    "text": "Vamos brincar com os números!",
+    "file": "numbers.mp3",
+    "duration": 1.877
+  },
+  "collection": {
+    "text": "Vamos ver suas conquistas e seus adesivos!",
+    "file": "collection.mp3",
+    "duration": 2.709
+  },
+  "parents": {
+    "text": "Área dos responsáveis. Aqui você pode ajustar o jogo.",
+    "file": "parents.mp3",
+    "duration": 3.392
+  },
+  "help": {
+    "text": "Você pode contar os objetos, ouvir novamente e tentar com calma.",
+    "file": "help.mp3",
+    "duration": 4.16
+  },
+  "confirm": {
+    "text": "Confira sua quantidade e toque em confirmar.",
+    "file": "confirm.mp3",
+    "duration": 2.859
+  },
+  "next": {
+    "text": "Vamos para a próxima descoberta!",
+    "file": "next.mp3",
+    "duration": 1.963
+  },
+  "laugh": {
+    "text": "Ha, ha, ha! Que brincadeira divertida!",
+    "file": "laugh.mp3",
+    "duration": 2.197
+  },
+  "rabbit": {
+    "text": "Olá! Eu sou o coelho. Vamos contar minhas cenouras?",
+    "file": "rabbit.mp3",
+    "duration": 2.987
+  },
+  "dog": {
+    "text": "Au, au! Vamos brincar!",
+    "file": "dog.mp3",
+    "duration": 1.557
+  },
+  "cat": {
+    "text": "Miau! Que bom ver você!",
+    "file": "cat.mp3",
+    "duration": 1.579
+  },
+  "tutorial": {
+    "text": "Ouça a instrução. Explore os objetos. Escolha sua resposta. Cada descoberta ganha estrelas!",
+    "file": "tutorial.mp3",
+    "duration": 5.269
+  },
+  "pause": {
+    "text": "A aventura está pausada. Toque em continuar quando quiser.",
+    "file": "pause.mp3",
+    "duration": 3.627
+  },
+  "resume": {
+    "text": "Vamos continuar nossa aventura!",
+    "file": "resume.mp3",
+    "duration": 2.027
+  },
+  "update": {
+    "text": "Uma nova versão está pronta. Você pode atualizar ao terminar a atividade.",
+    "file": "update.mp3",
+    "duration": 4.629
+  },
+  "n0": {
+    "text": "zero",
+    "file": "n0.mp3",
+    "duration": 0.597
+  },
+  "n1": {
+    "text": "um",
+    "file": "n1.mp3",
+    "duration": 0.512
+  },
+  "n2": {
+    "text": "dois",
+    "file": "n2.mp3",
+    "duration": 0.619
+  },
+  "n3": {
+    "text": "três",
+    "file": "n3.mp3",
+    "duration": 0.64
+  },
+  "n4": {
+    "text": "quatro",
+    "file": "n4.mp3",
+    "duration": 0.661
+  },
+  "n5": {
+    "text": "cinco",
+    "file": "n5.mp3",
+    "duration": 0.661
+  },
+  "n6": {
+    "text": "seis",
+    "file": "n6.mp3",
+    "duration": 0.555
+  },
+  "n7": {
+    "text": "sete",
+    "file": "n7.mp3",
+    "duration": 0.64
+  },
+  "n8": {
+    "text": "oito",
+    "file": "n8.mp3",
+    "duration": 0.64
+  },
+  "n9": {
+    "text": "nove",
+    "file": "n9.mp3",
+    "duration": 0.619
+  },
+  "n10": {
+    "text": "dez",
+    "file": "n10.mp3",
+    "duration": 0.576
+  },
+  "n11": {
+    "text": "onze",
+    "file": "n11.mp3",
+    "duration": 0.64
+  },
+  "n12": {
+    "text": "doze",
+    "file": "n12.mp3",
+    "duration": 0.661
+  },
+  "n13": {
+    "text": "treze",
+    "file": "n13.mp3",
+    "duration": 0.747
+  },
+  "n14": {
+    "text": "quatorze",
+    "file": "n14.mp3",
+    "duration": 0.896
+  },
+  "n15": {
+    "text": "quinze",
+    "file": "n15.mp3",
+    "duration": 0.699
+  },
+  "n16": {
+    "text": "dezesseis",
+    "file": "n16.mp3",
+    "duration": 0.917
+  },
+  "n17": {
+    "text": "dezessete",
+    "file": "n17.mp3",
+    "duration": 1.024
+  },
+  "n18": {
+    "text": "dezoito",
+    "file": "n18.mp3",
+    "duration": 0.875
+  },
+  "n19": {
+    "text": "dezenove",
+    "file": "n19.mp3",
+    "duration": 0.939
+  },
+  "n20": {
+    "text": "vinte",
+    "file": "n20.mp3",
+    "duration": 0.683
+  },
+  "n21": {
+    "text": "vinte e um",
+    "file": "n21.mp3",
+    "duration": 0.975
+  },
+  "n22": {
+    "text": "vinte e dois",
+    "file": "n22.mp3",
+    "duration": 1.088
+  },
+  "n23": {
+    "text": "vinte e três",
+    "file": "n23.mp3",
+    "duration": 1.067
+  },
+  "n24": {
+    "text": "vinte e quatro",
+    "file": "n24.mp3",
+    "duration": 1.131
+  },
+  "n25": {
+    "text": "vinte e cinco",
+    "file": "n25.mp3",
+    "duration": 1.067
+  },
+  "n26": {
+    "text": "vinte e seis",
+    "file": "n26.mp3",
+    "duration": 1.024
+  },
+  "n27": {
+    "text": "vinte e sete",
+    "file": "n27.mp3",
+    "duration": 1.131
+  },
+  "n28": {
+    "text": "vinte e oito",
+    "file": "n28.mp3",
+    "duration": 1.088
+  },
+  "n29": {
+    "text": "vinte e nove",
+    "file": "n29.mp3",
+    "duration": 1.088
+  },
+  "n30": {
+    "text": "trinta",
+    "file": "n30.mp3",
+    "duration": 0.811
+  },
+  "n31": {
+    "text": "trinta e um",
+    "file": "n31.mp3",
+    "duration": 1.003
+  },
+  "n32": {
+    "text": "trinta e dois",
+    "file": "n32.mp3",
+    "duration": 1.088
+  },
+  "n33": {
+    "text": "trinta e três",
+    "file": "n33.mp3",
+    "duration": 1.045
+  },
+  "n34": {
+    "text": "trinta e quatro",
+    "file": "n34.mp3",
+    "duration": 1.131
+  },
+  "n35": {
+    "text": "trinta e cinco",
+    "file": "n35.mp3",
+    "duration": 1.088
+  },
+  "n36": {
+    "text": "trinta e seis",
+    "file": "n36.mp3",
+    "duration": 1.045
+  },
+  "n37": {
+    "text": "trinta e sete",
+    "file": "n37.mp3",
+    "duration": 1.152
+  },
+  "n38": {
+    "text": "trinta e oito",
+    "file": "n38.mp3",
+    "duration": 1.088
+  },
+  "n39": {
+    "text": "trinta e nove",
+    "file": "n39.mp3",
+    "duration": 1.152
+  },
+  "n40": {
+    "text": "quarenta",
+    "file": "n40.mp3",
+    "duration": 0.832
+  },
+  "n41": {
+    "text": "quarenta e um",
+    "file": "n41.mp3",
+    "duration": 1.067
+  },
+  "n42": {
+    "text": "quarenta e dois",
+    "file": "n42.mp3",
+    "duration": 1.216
+  },
+  "n43": {
+    "text": "quarenta e três",
+    "file": "n43.mp3",
+    "duration": 1.237
+  },
+  "n44": {
+    "text": "quarenta e quatro",
+    "file": "n44.mp3",
+    "duration": 1.237
+  },
+  "n45": {
+    "text": "quarenta e cinco",
+    "file": "n45.mp3",
+    "duration": 1.259
+  },
+  "n46": {
+    "text": "quarenta e seis",
+    "file": "n46.mp3",
+    "duration": 1.152
+  },
+  "n47": {
+    "text": "quarenta e sete",
+    "file": "n47.mp3",
+    "duration": 1.301
+  },
+  "n48": {
+    "text": "quarenta e oito",
+    "file": "n48.mp3",
+    "duration": 1.216
+  },
+  "n49": {
+    "text": "quarenta e nove",
+    "file": "n49.mp3",
+    "duration": 1.216
+  },
+  "n50": {
+    "text": "cinquenta",
+    "file": "n50.mp3",
+    "duration": 0.981
+  },
+  "n51": {
+    "text": "cinquenta e um",
+    "file": "n51.mp3",
+    "duration": 1.216
+  },
+  "n52": {
+    "text": "cinquenta e dois",
+    "file": "n52.mp3",
+    "duration": 1.365
+  },
+  "n53": {
+    "text": "cinquenta e três",
+    "file": "n53.mp3",
+    "duration": 1.323
+  },
+  "n54": {
+    "text": "cinquenta e quatro",
+    "file": "n54.mp3",
+    "duration": 1.365
+  },
+  "n55": {
+    "text": "cinquenta e cinco",
+    "file": "n55.mp3",
+    "duration": 1.259
+  },
+  "n56": {
+    "text": "cinquenta e seis",
+    "file": "n56.mp3",
+    "duration": 1.195
+  },
+  "n57": {
+    "text": "cinquenta e sete",
+    "file": "n57.mp3",
+    "duration": 1.429
+  },
+  "n58": {
+    "text": "cinquenta e oito",
+    "file": "n58.mp3",
+    "duration": 1.259
+  },
+  "n59": {
+    "text": "cinquenta e nove",
+    "file": "n59.mp3",
+    "duration": 1.344
+  },
+  "n60": {
+    "text": "sessenta",
+    "file": "n60.mp3",
+    "duration": 0.917
+  },
+  "n61": {
+    "text": "sessenta e um",
+    "file": "n61.mp3",
+    "duration": 1.152
+  },
+  "n62": {
+    "text": "sessenta e dois",
+    "file": "n62.mp3",
+    "duration": 1.301
+  },
+  "n63": {
+    "text": "sessenta e três",
+    "file": "n63.mp3",
+    "duration": 1.259
+  },
+  "n64": {
+    "text": "sessenta e quatro",
+    "file": "n64.mp3",
+    "duration": 1.28
+  },
+  "n65": {
+    "text": "sessenta e cinco",
+    "file": "n65.mp3",
+    "duration": 1.28
+  },
+  "n66": {
+    "text": "sessenta e seis",
+    "file": "n66.mp3",
+    "duration": 1.195
+  },
+  "n67": {
+    "text": "sessenta e sete",
+    "file": "n67.mp3",
+    "duration": 1.323
+  },
+  "n68": {
+    "text": "sessenta e oito",
+    "file": "n68.mp3",
+    "duration": 1.216
+  },
+  "n69": {
+    "text": "sessenta e nove",
+    "file": "n69.mp3",
+    "duration": 1.216
+  },
+  "n70": {
+    "text": "setenta",
+    "file": "n70.mp3",
+    "duration": 0.917
+  },
+  "n71": {
+    "text": "setenta e um",
+    "file": "n71.mp3",
+    "duration": 1.109
+  },
+  "n72": {
+    "text": "setenta e dois",
+    "file": "n72.mp3",
+    "duration": 1.259
+  },
+  "n73": {
+    "text": "setenta e três",
+    "file": "n73.mp3",
+    "duration": 1.237
+  },
+  "n74": {
+    "text": "setenta e quatro",
+    "file": "n74.mp3",
+    "duration": 1.259
+  },
+  "n75": {
+    "text": "setenta e cinco",
+    "file": "n75.mp3",
+    "duration": 1.259
+  },
+  "n76": {
+    "text": "setenta e seis",
+    "file": "n76.mp3",
+    "duration": 1.195
+  },
+  "n77": {
+    "text": "setenta e sete",
+    "file": "n77.mp3",
+    "duration": 1.323
+  },
+  "n78": {
+    "text": "setenta e oito",
+    "file": "n78.mp3",
+    "duration": 1.195
+  },
+  "n79": {
+    "text": "setenta e nove",
+    "file": "n79.mp3",
+    "duration": 1.216
+  },
+  "n80": {
+    "text": "oitenta",
+    "file": "n80.mp3",
+    "duration": 0.917
+  },
+  "n81": {
+    "text": "oitenta e um",
+    "file": "n81.mp3",
+    "duration": 1.109
+  },
+  "n82": {
+    "text": "oitenta e dois",
+    "file": "n82.mp3",
+    "duration": 1.28
+  },
+  "n83": {
+    "text": "oitenta e três",
+    "file": "n83.mp3",
+    "duration": 1.259
+  },
+  "n84": {
+    "text": "oitenta e quatro",
+    "file": "n84.mp3",
+    "duration": 1.301
+  },
+  "n85": {
+    "text": "oitenta e cinco",
+    "file": "n85.mp3",
+    "duration": 1.28
+  },
+  "n86": {
+    "text": "oitenta e seis",
+    "file": "n86.mp3",
+    "duration": 1.195
+  },
+  "n87": {
+    "text": "oitenta e sete",
+    "file": "n87.mp3",
+    "duration": 1.323
+  },
+  "n88": {
+    "text": "oitenta e oito",
+    "file": "n88.mp3",
+    "duration": 1.259
+  },
+  "n89": {
+    "text": "oitenta e nove",
+    "file": "n89.mp3",
+    "duration": 1.28
+  },
+  "n90": {
+    "text": "noventa",
+    "file": "n90.mp3",
+    "duration": 0.896
+  },
+  "n91": {
+    "text": "noventa e um",
+    "file": "n91.mp3",
+    "duration": 1.088
+  },
+  "n92": {
+    "text": "noventa e dois",
+    "file": "n92.mp3",
+    "duration": 1.28
+  },
+  "n93": {
+    "text": "noventa e três",
+    "file": "n93.mp3",
+    "duration": 1.259
+  },
+  "n94": {
+    "text": "noventa e quatro",
+    "file": "n94.mp3",
+    "duration": 1.259
+  },
+  "n95": {
+    "text": "noventa e cinco",
+    "file": "n95.mp3",
+    "duration": 1.259
+  },
+  "n96": {
+    "text": "noventa e seis",
+    "file": "n96.mp3",
+    "duration": 1.195
+  },
+  "n97": {
+    "text": "noventa e sete",
+    "file": "n97.mp3",
+    "duration": 1.344
+  },
+  "n98": {
+    "text": "noventa e oito",
+    "file": "n98.mp3",
+    "duration": 1.216
+  },
+  "n99": {
+    "text": "noventa e nove",
+    "file": "n99.mp3",
+    "duration": 1.237
+  },
+  "n100": {
+    "text": "100",
+    "file": "n100.mp3",
+    "duration": 0.576
+  },
+  "game-baloes": {
+    "text": "Balões mágicos. Ouça a pergunta e estoure o balão com a resposta.",
+    "file": "game-baloes.mp3",
+    "duration": 3.819
+  },
+  "menu-baloes": {
+    "text": "Balões mágicos",
+    "file": "menu-baloes.mp3",
+    "duration": 1.259
+  },
+  "game-frutas": {
+    "text": "Pomar das frutas. Toque nas frutas para contar. Depois escolha a quantidade.",
+    "file": "game-frutas.mp3",
+    "duration": 4.352
+  },
+  "menu-frutas": {
+    "text": "Pomar das frutas",
+    "file": "menu-frutas.mp3",
+    "duration": 1.301
+  },
+  "game-animais": {
+    "text": "Lanche dos animais. Dê a quantidade pedida de cenouras ao coelho.",
+    "file": "game-animais.mp3",
+    "duration": 4.011
+  },
+  "menu-animais": {
+    "text": "Lanche dos animais",
+    "file": "menu-animais.mp3",
+    "duration": 1.365
+  },
+  "game-cesta": {
+    "text": "Cesta encantada. Retire as maçãs pedidas. Depois conte quantas ficaram.",
+    "file": "game-cesta.mp3",
+    "duration": 4.757
+  },
+  "menu-cesta": {
+    "text": "Cesta encantada",
+    "file": "menu-cesta.mp3",
+    "duration": 1.323
+  },
+  "game-jardim": {
+    "text": "Jardim da adição. Junte os dois grupos de flores. Quantas flores há ao todo?",
+    "file": "game-jardim.mp3",
+    "duration": 4.523
+  },
+  "menu-jardim": {
+    "text": "Jardim da adição",
+    "file": "menu-jardim.mp3",
+    "duration": 1.429
+  },
+  "game-grupos": {
+    "text": "Parque dos grupos. Monte os grupos pedidos e descubra o total de estrelas.",
+    "file": "game-grupos.mp3",
+    "duration": 4.437
+  },
+  "menu-grupos": {
+    "text": "Parque dos grupos",
+    "file": "menu-grupos.mp3",
+    "duration": 1.216
+  },
+  "game-doces": {
+    "text": "Festa dos doces. Distribua todos os doces, um por vez, igualmente entre os amigos.",
+    "file": "game-doces.mp3",
+    "duration": 5.056
+  },
+  "menu-doces": {
+    "text": "Festa dos doces",
+    "file": "menu-doces.mp3",
+    "duration": 1.301
+  },
+  "game-trem": {
+    "text": "Trem dos números. Escolha os números do menor para o maior para montar o trem.",
+    "file": "game-trem.mp3",
+    "duration": 4.459
+  },
+  "menu-trem": {
+    "text": "Trem dos números",
+    "file": "menu-trem.mp3",
+    "duration": 1.344
+  },
+  "game-sequencia": {
+    "text": "Caminho das sequências. Observe os números. Qual é o próximo da sequência?",
+    "file": "game-sequencia.mp3",
+    "duration": 4.288
+  },
+  "menu-sequencia": {
+    "text": "Caminho das sequências",
+    "file": "menu-sequencia.mp3",
+    "duration": 1.536
+  },
+  "game-pescaria": {
+    "text": "Pescaria dos números. Encontre o peixe com o número pedido.",
+    "file": "game-pescaria.mp3",
+    "duration": 3.605
+  },
+  "menu-pescaria": {
+    "text": "Pescaria dos números",
+    "file": "menu-pescaria.mp3",
+    "duration": 1.515
+  },
+  "game-puzzle": {
+    "text": "Quebra-cabeça numérico. Escolha uma peça com o número e depois o lugar com a mesma quantidade.",
+    "file": "game-puzzle.mp3",
+    "duration": 5.653
+  },
+  "menu-puzzle": {
+    "text": "Quebra-cabeça numérico",
+    "file": "menu-puzzle.mp3",
+    "duration": 1.536
+  },
+  "game-memoria": {
+    "text": "Memória das quantidades. Vire duas cartas. Encontre os pares de número e quantidade.",
+    "file": "game-memoria.mp3",
+    "duration": 5.355
+  },
+  "menu-memoria": {
+    "text": "Memória das quantidades",
+    "file": "menu-memoria.mp3",
+    "duration": 1.792
+  },
+  "game-bolhas": {
+    "text": "Bolhas brilhantes. Toque na bolha com a resposta. Vamos brincar!",
+    "file": "game-bolhas.mp3",
+    "duration": 3.755
+  },
+  "menu-bolhas": {
+    "text": "Bolhas brilhantes",
+    "file": "menu-bolhas.mp3",
+    "duration": 1.301
+  },
+  "game-escondidos": {
+    "text": "Números escondidos. Explore os esconderijos e encontre o número pedido.",
+    "file": "game-escondidos.mp3",
+    "duration": 4.437
+  },
+  "menu-escondidos": {
+    "text": "Números escondidos",
+    "file": "menu-escondidos.mp3",
+    "duration": 1.536
+  },
+  "game-corrida": {
+    "text": "Corrida dos números. Complete as sequências para levar o carrinho até a chegada. Não precisa correr!",
+    "file": "game-corrida.mp3",
+    "duration": 5.888
+  },
+  "menu-corrida": {
+    "text": "Corrida dos números",
+    "file": "menu-corrida.mp3",
+    "duration": 1.387
+  },
+  "game-classico": {
+    "text": "Desafio dos amigos. Resolva a pergunta e escolha a resposta. Você pode pedir uma dica.",
+    "file": "game-classico.mp3",
+    "duration": 5.312
+  },
+  "menu-classico": {
+    "text": "Desafio dos amigos",
+    "file": "menu-classico.mp3",
+    "duration": 1.429
+  },
+  "world-numeros": {
+    "text": "Mundo dos Números. Conte, descubra e organize",
+    "file": "world-numeros.mp3",
+    "duration": 2.731
+  },
+  "world-soma": {
+    "text": "Floresta da Adição. Junte e descubra o total",
+    "file": "world-soma.mp3",
+    "duration": 2.752
+  },
+  "world-subtracao": {
+    "text": "Reino da Subtração. Tire um pouco e conte",
+    "file": "world-subtracao.mp3",
+    "duration": 2.453
+  },
+  "world-multiplicacao": {
+    "text": "Parque da Multiplicação. Brinque com grupos iguais",
+    "file": "world-multiplicacao.mp3",
+    "duration": 3.093
+  },
+  "world-divisao": {
+    "text": "Ilha da Divisão. Reparta entre os amigos",
+    "file": "world-divisao.mp3",
+    "duration": 2.539
+  },
+  "world-baloes": {
+    "text": "Mundo dos Balões. Respostas que fazem plim!",
+    "file": "world-baloes.mp3",
+    "duration": 2.624
+  },
+  "q-soma-0-0": {
+    "text": "Quanto é zero mais zero?",
+    "file": "q-soma-0-0.mp3",
+    "duration": 1.6
+  },
+  "q-soma-0-1": {
+    "text": "Quanto é zero mais um?",
+    "file": "q-soma-0-1.mp3",
+    "duration": 1.472
+  },
+  "q-soma-0-2": {
+    "text": "Quanto é zero mais dois?",
+    "file": "q-soma-0-2.mp3",
+    "duration": 1.643
+  },
+  "q-soma-0-3": {
+    "text": "Quanto é zero mais três?",
+    "file": "q-soma-0-3.mp3",
+    "duration": 1.557
+  },
+  "q-soma-0-4": {
+    "text": "Quanto é zero mais quatro?",
+    "file": "q-soma-0-4.mp3",
+    "duration": 1.621
+  },
+  "q-soma-0-5": {
+    "text": "Quanto é zero mais cinco?",
+    "file": "q-soma-0-5.mp3",
+    "duration": 1.579
+  },
+  "q-soma-0-6": {
+    "text": "Quanto é zero mais seis?",
+    "file": "q-soma-0-6.mp3",
+    "duration": 1.536
+  },
+  "q-soma-0-7": {
+    "text": "Quanto é zero mais sete?",
+    "file": "q-soma-0-7.mp3",
+    "duration": 1.621
+  },
+  "q-soma-0-8": {
+    "text": "Quanto é zero mais oito?",
+    "file": "q-soma-0-8.mp3",
+    "duration": 1.643
+  },
+  "q-soma-0-9": {
+    "text": "Quanto é zero mais nove?",
+    "file": "q-soma-0-9.mp3",
+    "duration": 1.643
+  },
+  "q-soma-0-10": {
+    "text": "Quanto é zero mais dez?",
+    "file": "q-soma-0-10.mp3",
+    "duration": 1.6
+  },
+  "q-soma-1-0": {
+    "text": "Quanto é um mais zero?",
+    "file": "q-soma-1-0.mp3",
+    "duration": 1.365
+  },
+  "q-soma-1-1": {
+    "text": "Quanto é um mais um?",
+    "file": "q-soma-1-1.mp3",
+    "duration": 1.323
+  },
+  "q-soma-1-2": {
+    "text": "Quanto é um mais dois?",
+    "file": "q-soma-1-2.mp3",
+    "duration": 1.429
+  },
+  "q-soma-1-3": {
+    "text": "Quanto é um mais três?",
+    "file": "q-soma-1-3.mp3",
+    "duration": 1.344
+  },
+  "q-soma-1-4": {
+    "text": "Quanto é um mais quatro?",
+    "file": "q-soma-1-4.mp3",
+    "duration": 1.387
+  },
+  "q-soma-1-5": {
+    "text": "Quanto é um mais cinco?",
+    "file": "q-soma-1-5.mp3",
+    "duration": 1.344
+  },
+  "q-soma-1-6": {
+    "text": "Quanto é um mais seis?",
+    "file": "q-soma-1-6.mp3",
+    "duration": 1.323
+  },
+  "q-soma-1-7": {
+    "text": "Quanto é um mais sete?",
+    "file": "q-soma-1-7.mp3",
+    "duration": 1.429
+  },
+  "q-soma-1-8": {
+    "text": "Quanto é um mais oito?",
+    "file": "q-soma-1-8.mp3",
+    "duration": 1.451
+  },
+  "q-soma-1-9": {
+    "text": "Quanto é um mais nove?",
+    "file": "q-soma-1-9.mp3",
+    "duration": 1.408
+  },
+  "q-soma-2-0": {
+    "text": "Quanto é dois mais zero?",
+    "file": "q-soma-2-0.mp3",
+    "duration": 1.579
+  },
+  "q-soma-2-1": {
+    "text": "Quanto é dois mais um?",
+    "file": "q-soma-2-1.mp3",
+    "duration": 1.451
+  },
+  "q-soma-2-2": {
+    "text": "Quanto é dois mais dois?",
+    "file": "q-soma-2-2.mp3",
+    "duration": 1.621
+  },
+  "q-soma-2-3": {
+    "text": "Quanto é dois mais três?",
+    "file": "q-soma-2-3.mp3",
+    "duration": 1.515
+  },
+  "q-soma-2-4": {
+    "text": "Quanto é dois mais quatro?",
+    "file": "q-soma-2-4.mp3",
+    "duration": 1.664
+  },
+  "q-soma-2-5": {
+    "text": "Quanto é dois mais cinco?",
+    "file": "q-soma-2-5.mp3",
+    "duration": 1.536
+  },
+  "q-soma-2-6": {
+    "text": "Quanto é dois mais seis?",
+    "file": "q-soma-2-6.mp3",
+    "duration": 1.451
+  },
+  "q-soma-2-7": {
+    "text": "Quanto é dois mais sete?",
+    "file": "q-soma-2-7.mp3",
+    "duration": 1.579
+  },
+  "q-soma-2-8": {
+    "text": "Quanto é dois mais oito?",
+    "file": "q-soma-2-8.mp3",
+    "duration": 1.579
+  },
+  "q-soma-3-0": {
+    "text": "Quanto é três mais zero?",
+    "file": "q-soma-3-0.mp3",
+    "duration": 1.621
+  },
+  "q-soma-3-1": {
+    "text": "Quanto é três mais um?",
+    "file": "q-soma-3-1.mp3",
+    "duration": 1.493
+  },
+  "q-soma-3-2": {
+    "text": "Quanto é três mais dois?",
+    "file": "q-soma-3-2.mp3",
+    "duration": 1.643
+  },
+  "q-soma-3-3": {
+    "text": "Quanto é três mais três?",
+    "file": "q-soma-3-3.mp3",
+    "duration": 1.579
+  },
+  "q-soma-3-4": {
+    "text": "Quanto é três mais quatro?",
+    "file": "q-soma-3-4.mp3",
+    "duration": 1.664
+  },
+  "q-soma-3-5": {
+    "text": "Quanto é três mais cinco?",
+    "file": "q-soma-3-5.mp3",
+    "duration": 1.557
+  },
+  "q-soma-3-6": {
+    "text": "Quanto é três mais seis?",
+    "file": "q-soma-3-6.mp3",
+    "duration": 1.515
+  },
+  "q-soma-3-7": {
+    "text": "Quanto é três mais sete?",
+    "file": "q-soma-3-7.mp3",
+    "duration": 1.621
+  },
+  "q-soma-4-0": {
+    "text": "Quanto é quatro mais zero?",
+    "file": "q-soma-4-0.mp3",
+    "duration": 1.621
+  },
+  "q-soma-4-1": {
+    "text": "Quanto é quatro mais um?",
+    "file": "q-soma-4-1.mp3",
+    "duration": 1.536
+  },
+  "q-soma-4-2": {
+    "text": "Quanto é quatro mais dois?",
+    "file": "q-soma-4-2.mp3",
+    "duration": 1.685
+  },
+  "q-soma-4-3": {
+    "text": "Quanto é quatro mais três?",
+    "file": "q-soma-4-3.mp3",
+    "duration": 1.621
+  },
+  "q-soma-4-4": {
+    "text": "Quanto é quatro mais quatro?",
+    "file": "q-soma-4-4.mp3",
+    "duration": 1.685
+  },
+  "q-soma-4-5": {
+    "text": "Quanto é quatro mais cinco?",
+    "file": "q-soma-4-5.mp3",
+    "duration": 1.621
+  },
+  "q-soma-4-6": {
+    "text": "Quanto é quatro mais seis?",
+    "file": "q-soma-4-6.mp3",
+    "duration": 1.557
+  },
+  "q-soma-5-0": {
+    "text": "Quanto é cinco mais zero?",
+    "file": "q-soma-5-0.mp3",
+    "duration": 1.643
+  },
+  "q-soma-5-1": {
+    "text": "Quanto é cinco mais um?",
+    "file": "q-soma-5-1.mp3",
+    "duration": 1.557
+  },
+  "q-soma-5-2": {
+    "text": "Quanto é cinco mais dois?",
+    "file": "q-soma-5-2.mp3",
+    "duration": 1.728
+  },
+  "q-soma-5-3": {
+    "text": "Quanto é cinco mais três?",
+    "file": "q-soma-5-3.mp3",
+    "duration": 1.643
+  },
+  "q-soma-5-4": {
+    "text": "Quanto é cinco mais quatro?",
+    "file": "q-soma-5-4.mp3",
+    "duration": 1.664
+  },
+  "q-soma-5-5": {
+    "text": "Quanto é cinco mais cinco?",
+    "file": "q-soma-5-5.mp3",
+    "duration": 1.6
+  },
+  "q-soma-6-0": {
+    "text": "Quanto é seis mais zero?",
+    "file": "q-soma-6-0.mp3",
+    "duration": 1.621
+  },
+  "q-soma-6-1": {
+    "text": "Quanto é seis mais um?",
+    "file": "q-soma-6-1.mp3",
+    "duration": 1.493
+  },
+  "q-soma-6-2": {
+    "text": "Quanto é seis mais dois?",
+    "file": "q-soma-6-2.mp3",
+    "duration": 1.685
+  },
+  "q-soma-6-3": {
+    "text": "Quanto é seis mais três?",
+    "file": "q-soma-6-3.mp3",
+    "duration": 1.6
+  },
+  "q-soma-6-4": {
+    "text": "Quanto é seis mais quatro?",
+    "file": "q-soma-6-4.mp3",
+    "duration": 1.685
+  },
+  "q-soma-7-0": {
+    "text": "Quanto é sete mais zero?",
+    "file": "q-soma-7-0.mp3",
+    "duration": 1.643
+  },
+  "q-soma-7-1": {
+    "text": "Quanto é sete mais um?",
+    "file": "q-soma-7-1.mp3",
+    "duration": 1.6
+  },
+  "q-soma-7-2": {
+    "text": "Quanto é sete mais dois?",
+    "file": "q-soma-7-2.mp3",
+    "duration": 1.771
+  },
+  "q-soma-7-3": {
+    "text": "Quanto é sete mais três?",
+    "file": "q-soma-7-3.mp3",
+    "duration": 1.621
+  },
+  "q-soma-8-0": {
+    "text": "Quanto é oito mais zero?",
+    "file": "q-soma-8-0.mp3",
+    "duration": 1.557
+  },
+  "q-soma-8-1": {
+    "text": "Quanto é oito mais um?",
+    "file": "q-soma-8-1.mp3",
+    "duration": 1.493
+  },
+  "q-soma-8-2": {
+    "text": "Quanto é oito mais dois?",
+    "file": "q-soma-8-2.mp3",
+    "duration": 1.643
+  },
+  "q-soma-9-0": {
+    "text": "Quanto é nove mais zero?",
+    "file": "q-soma-9-0.mp3",
+    "duration": 1.621
+  },
+  "q-soma-9-1": {
+    "text": "Quanto é nove mais um?",
+    "file": "q-soma-9-1.mp3",
+    "duration": 1.515
+  },
+  "q-soma-10-0": {
+    "text": "Quanto é dez mais zero?",
+    "file": "q-soma-10-0.mp3",
+    "duration": 1.579
+  },
+  "q-subtracao-0-0": {
+    "text": "Quanto é zero menos zero?",
+    "file": "q-subtracao-0-0.mp3",
+    "duration": 1.6
+  },
+  "q-subtracao-1-0": {
+    "text": "Quanto é um menos zero?",
+    "file": "q-subtracao-1-0.mp3",
+    "duration": 1.387
+  },
+  "q-subtracao-1-1": {
+    "text": "Quanto é um menos um?",
+    "file": "q-subtracao-1-1.mp3",
+    "duration": 1.301
+  },
+  "q-subtracao-2-0": {
+    "text": "Quanto é dois menos zero?",
+    "file": "q-subtracao-2-0.mp3",
+    "duration": 1.536
+  },
+  "q-subtracao-2-1": {
+    "text": "Quanto é dois menos um?",
+    "file": "q-subtracao-2-1.mp3",
+    "duration": 1.536
+  },
+  "q-subtracao-2-2": {
+    "text": "Quanto é dois menos dois?",
+    "file": "q-subtracao-2-2.mp3",
+    "duration": 1.621
+  },
+  "q-subtracao-3-0": {
+    "text": "Quanto é três menos zero?",
+    "file": "q-subtracao-3-0.mp3",
+    "duration": 1.621
+  },
+  "q-subtracao-3-1": {
+    "text": "Quanto é três menos um?",
+    "file": "q-subtracao-3-1.mp3",
+    "duration": 1.579
+  },
+  "q-subtracao-3-2": {
+    "text": "Quanto é três menos dois?",
+    "file": "q-subtracao-3-2.mp3",
+    "duration": 1.685
+  },
+  "q-subtracao-3-3": {
+    "text": "Quanto é três menos três?",
+    "file": "q-subtracao-3-3.mp3",
+    "duration": 1.6
+  },
+  "q-subtracao-4-0": {
+    "text": "Quanto é quatro menos zero?",
+    "file": "q-subtracao-4-0.mp3",
+    "duration": 1.6
+  },
+  "q-subtracao-4-1": {
+    "text": "Quanto é quatro menos um?",
+    "file": "q-subtracao-4-1.mp3",
+    "duration": 1.579
+  },
+  "q-subtracao-4-2": {
+    "text": "Quanto é quatro menos dois?",
+    "file": "q-subtracao-4-2.mp3",
+    "duration": 1.685
+  },
+  "q-subtracao-4-3": {
+    "text": "Quanto é quatro menos três?",
+    "file": "q-subtracao-4-3.mp3",
+    "duration": 1.664
+  },
+  "q-subtracao-4-4": {
+    "text": "Quanto é quatro menos quatro?",
+    "file": "q-subtracao-4-4.mp3",
+    "duration": 1.728
+  },
+  "q-subtracao-5-0": {
+    "text": "Quanto é cinco menos zero?",
+    "file": "q-subtracao-5-0.mp3",
+    "duration": 1.643
+  },
+  "q-subtracao-5-1": {
+    "text": "Quanto é cinco menos um?",
+    "file": "q-subtracao-5-1.mp3",
+    "duration": 1.6
+  },
+  "q-subtracao-5-2": {
+    "text": "Quanto é cinco menos dois?",
+    "file": "q-subtracao-5-2.mp3",
+    "duration": 1.728
+  },
+  "q-subtracao-5-3": {
+    "text": "Quanto é cinco menos três?",
+    "file": "q-subtracao-5-3.mp3",
+    "duration": 1.707
+  },
+  "q-subtracao-5-4": {
+    "text": "Quanto é cinco menos quatro?",
+    "file": "q-subtracao-5-4.mp3",
+    "duration": 1.685
+  },
+  "q-subtracao-5-5": {
+    "text": "Quanto é cinco menos cinco?",
+    "file": "q-subtracao-5-5.mp3",
+    "duration": 1.621
+  },
+  "q-subtracao-6-0": {
+    "text": "Quanto é seis menos zero?",
+    "file": "q-subtracao-6-0.mp3",
+    "duration": 1.621
+  },
+  "q-subtracao-6-1": {
+    "text": "Quanto é seis menos um?",
+    "file": "q-subtracao-6-1.mp3",
+    "duration": 1.557
+  },
+  "q-subtracao-6-2": {
+    "text": "Quanto é seis menos dois?",
+    "file": "q-subtracao-6-2.mp3",
+    "duration": 1.685
+  },
+  "q-subtracao-6-3": {
+    "text": "Quanto é seis menos três?",
+    "file": "q-subtracao-6-3.mp3",
+    "duration": 1.643
+  },
+  "q-subtracao-6-4": {
+    "text": "Quanto é seis menos quatro?",
+    "file": "q-subtracao-6-4.mp3",
+    "duration": 1.707
+  },
+  "q-subtracao-6-5": {
+    "text": "Quanto é seis menos cinco?",
+    "file": "q-subtracao-6-5.mp3",
+    "duration": 1.621
+  },
+  "q-subtracao-6-6": {
+    "text": "Quanto é seis menos seis?",
+    "file": "q-subtracao-6-6.mp3",
+    "duration": 1.621
+  },
+  "q-subtracao-7-0": {
+    "text": "Quanto é sete menos zero?",
+    "file": "q-subtracao-7-0.mp3",
+    "duration": 1.685
+  },
+  "q-subtracao-7-1": {
+    "text": "Quanto é sete menos um?",
+    "file": "q-subtracao-7-1.mp3",
+    "duration": 1.6
+  },
+  "q-subtracao-7-2": {
+    "text": "Quanto é sete menos dois?",
+    "file": "q-subtracao-7-2.mp3",
+    "duration": 1.771
+  },
+  "q-subtracao-7-3": {
+    "text": "Quanto é sete menos três?",
+    "file": "q-subtracao-7-3.mp3",
+    "duration": 1.707
+  },
+  "q-subtracao-7-4": {
+    "text": "Quanto é sete menos quatro?",
+    "file": "q-subtracao-7-4.mp3",
+    "duration": 1.728
+  },
+  "q-subtracao-7-5": {
+    "text": "Quanto é sete menos cinco?",
+    "file": "q-subtracao-7-5.mp3",
+    "duration": 1.707
+  },
+  "q-subtracao-7-6": {
+    "text": "Quanto é sete menos seis?",
+    "file": "q-subtracao-7-6.mp3",
+    "duration": 1.685
+  },
+  "q-subtracao-7-7": {
+    "text": "Quanto é sete menos sete?",
+    "file": "q-subtracao-7-7.mp3",
+    "duration": 1.728
+  },
+  "q-subtracao-8-0": {
+    "text": "Quanto é oito menos zero?",
+    "file": "q-subtracao-8-0.mp3",
+    "duration": 1.6
+  },
+  "q-subtracao-8-1": {
+    "text": "Quanto é oito menos um?",
+    "file": "q-subtracao-8-1.mp3",
+    "duration": 1.579
+  },
+  "q-subtracao-8-2": {
+    "text": "Quanto é oito menos dois?",
+    "file": "q-subtracao-8-2.mp3",
+    "duration": 1.643
+  },
+  "q-subtracao-8-3": {
+    "text": "Quanto é oito menos três?",
+    "file": "q-subtracao-8-3.mp3",
+    "duration": 1.643
+  },
+  "q-subtracao-8-4": {
+    "text": "Quanto é oito menos quatro?",
+    "file": "q-subtracao-8-4.mp3",
+    "duration": 1.707
+  },
+  "q-subtracao-8-5": {
+    "text": "Quanto é oito menos cinco?",
+    "file": "q-subtracao-8-5.mp3",
+    "duration": 1.643
+  },
+  "q-subtracao-8-6": {
+    "text": "Quanto é oito menos seis?",
+    "file": "q-subtracao-8-6.mp3",
+    "duration": 1.621
+  },
+  "q-subtracao-8-7": {
+    "text": "Quanto é oito menos sete?",
+    "file": "q-subtracao-8-7.mp3",
+    "duration": 1.685
+  },
+  "q-subtracao-8-8": {
+    "text": "Quanto é oito menos oito?",
+    "file": "q-subtracao-8-8.mp3",
+    "duration": 1.707
+  },
+  "q-subtracao-9-0": {
+    "text": "Quanto é nove menos zero?",
+    "file": "q-subtracao-9-0.mp3",
+    "duration": 1.621
+  },
+  "q-subtracao-9-1": {
+    "text": "Quanto é nove menos um?",
+    "file": "q-subtracao-9-1.mp3",
+    "duration": 1.557
+  },
+  "q-subtracao-9-2": {
+    "text": "Quanto é nove menos dois?",
+    "file": "q-subtracao-9-2.mp3",
+    "duration": 1.707
+  },
+  "q-subtracao-9-3": {
+    "text": "Quanto é nove menos três?",
+    "file": "q-subtracao-9-3.mp3",
+    "duration": 1.643
+  },
+  "q-subtracao-9-4": {
+    "text": "Quanto é nove menos quatro?",
+    "file": "q-subtracao-9-4.mp3",
+    "duration": 1.685
+  },
+  "q-subtracao-9-5": {
+    "text": "Quanto é nove menos cinco?",
+    "file": "q-subtracao-9-5.mp3",
+    "duration": 1.643
+  },
+  "q-subtracao-9-6": {
+    "text": "Quanto é nove menos seis?",
+    "file": "q-subtracao-9-6.mp3",
+    "duration": 1.643
+  },
+  "q-subtracao-9-7": {
+    "text": "Quanto é nove menos sete?",
+    "file": "q-subtracao-9-7.mp3",
+    "duration": 1.685
+  },
+  "q-subtracao-9-8": {
+    "text": "Quanto é nove menos oito?",
+    "file": "q-subtracao-9-8.mp3",
+    "duration": 1.707
+  },
+  "q-subtracao-9-9": {
+    "text": "Quanto é nove menos nove?",
+    "file": "q-subtracao-9-9.mp3",
+    "duration": 1.707
+  },
+  "q-subtracao-10-0": {
+    "text": "Quanto é dez menos zero?",
+    "file": "q-subtracao-10-0.mp3",
+    "duration": 1.6
+  },
+  "q-subtracao-10-1": {
+    "text": "Quanto é dez menos um?",
+    "file": "q-subtracao-10-1.mp3",
+    "duration": 1.472
+  },
+  "q-subtracao-10-2": {
+    "text": "Quanto é dez menos dois?",
+    "file": "q-subtracao-10-2.mp3",
+    "duration": 1.621
+  },
+  "q-subtracao-10-3": {
+    "text": "Quanto é dez menos três?",
+    "file": "q-subtracao-10-3.mp3",
+    "duration": 1.6
+  },
+  "q-subtracao-10-4": {
+    "text": "Quanto é dez menos quatro?",
+    "file": "q-subtracao-10-4.mp3",
+    "duration": 1.664
+  },
+  "q-subtracao-10-5": {
+    "text": "Quanto é dez menos cinco?",
+    "file": "q-subtracao-10-5.mp3",
+    "duration": 1.621
+  },
+  "q-subtracao-10-6": {
+    "text": "Quanto é dez menos seis?",
+    "file": "q-subtracao-10-6.mp3",
+    "duration": 1.579
+  },
+  "q-subtracao-10-7": {
+    "text": "Quanto é dez menos sete?",
+    "file": "q-subtracao-10-7.mp3",
+    "duration": 1.621
+  },
+  "q-subtracao-10-8": {
+    "text": "Quanto é dez menos oito?",
+    "file": "q-subtracao-10-8.mp3",
+    "duration": 1.621
+  },
+  "q-subtracao-10-9": {
+    "text": "Quanto é dez menos nove?",
+    "file": "q-subtracao-10-9.mp3",
+    "duration": 1.685
+  },
+  "q-subtracao-10-10": {
+    "text": "Quanto é dez menos dez?",
+    "file": "q-subtracao-10-10.mp3",
+    "duration": 1.579
+  },
+  "q-multiplicacao-1-1": {
+    "text": "Quanto é um vezes um?",
+    "file": "q-multiplicacao-1-1.mp3",
+    "duration": 1.344
+  },
+  "q-multiplicacao-1-2": {
+    "text": "Quanto é um vezes dois?",
+    "file": "q-multiplicacao-1-2.mp3",
+    "duration": 1.493
+  },
+  "q-multiplicacao-1-3": {
+    "text": "Quanto é um vezes três?",
+    "file": "q-multiplicacao-1-3.mp3",
+    "duration": 1.429
+  },
+  "q-multiplicacao-1-4": {
+    "text": "Quanto é um vezes quatro?",
+    "file": "q-multiplicacao-1-4.mp3",
+    "duration": 1.515
+  },
+  "q-multiplicacao-1-5": {
+    "text": "Quanto é um vezes cinco?",
+    "file": "q-multiplicacao-1-5.mp3",
+    "duration": 1.451
+  },
+  "q-multiplicacao-2-1": {
+    "text": "Quanto é dois vezes um?",
+    "file": "q-multiplicacao-2-1.mp3",
+    "duration": 1.557
+  },
+  "q-multiplicacao-2-2": {
+    "text": "Quanto é dois vezes dois?",
+    "file": "q-multiplicacao-2-2.mp3",
+    "duration": 1.707
+  },
+  "q-multiplicacao-2-3": {
+    "text": "Quanto é dois vezes três?",
+    "file": "q-multiplicacao-2-3.mp3",
+    "duration": 1.621
+  },
+  "q-multiplicacao-2-4": {
+    "text": "Quanto é dois vezes quatro?",
+    "file": "q-multiplicacao-2-4.mp3",
+    "duration": 1.707
+  },
+  "q-multiplicacao-2-5": {
+    "text": "Quanto é dois vezes cinco?",
+    "file": "q-multiplicacao-2-5.mp3",
+    "duration": 1.579
+  },
+  "q-multiplicacao-3-1": {
+    "text": "Quanto é três vezes um?",
+    "file": "q-multiplicacao-3-1.mp3",
+    "duration": 1.536
+  },
+  "q-multiplicacao-3-2": {
+    "text": "Quanto é três vezes dois?",
+    "file": "q-multiplicacao-3-2.mp3",
+    "duration": 1.707
+  },
+  "q-multiplicacao-3-3": {
+    "text": "Quanto é três vezes três?",
+    "file": "q-multiplicacao-3-3.mp3",
+    "duration": 1.6
+  },
+  "q-multiplicacao-3-4": {
+    "text": "Quanto é três vezes quatro?",
+    "file": "q-multiplicacao-3-4.mp3",
+    "duration": 1.707
+  },
+  "q-multiplicacao-3-5": {
+    "text": "Quanto é três vezes cinco?",
+    "file": "q-multiplicacao-3-5.mp3",
+    "duration": 1.6
+  },
+  "q-multiplicacao-4-1": {
+    "text": "Quanto é quatro vezes um?",
+    "file": "q-multiplicacao-4-1.mp3",
+    "duration": 1.557
+  },
+  "q-multiplicacao-4-2": {
+    "text": "Quanto é quatro vezes dois?",
+    "file": "q-multiplicacao-4-2.mp3",
+    "duration": 1.749
+  },
+  "q-multiplicacao-4-3": {
+    "text": "Quanto é quatro vezes três?",
+    "file": "q-multiplicacao-4-3.mp3",
+    "duration": 1.621
+  },
+  "q-multiplicacao-4-4": {
+    "text": "Quanto é quatro vezes quatro?",
+    "file": "q-multiplicacao-4-4.mp3",
+    "duration": 1.728
+  },
+  "q-multiplicacao-4-5": {
+    "text": "Quanto é quatro vezes cinco?",
+    "file": "q-multiplicacao-4-5.mp3",
+    "duration": 1.664
+  },
+  "q-multiplicacao-5-1": {
+    "text": "Quanto é cinco vezes um?",
+    "file": "q-multiplicacao-5-1.mp3",
+    "duration": 1.579
+  },
+  "q-multiplicacao-5-2": {
+    "text": "Quanto é cinco vezes dois?",
+    "file": "q-multiplicacao-5-2.mp3",
+    "duration": 1.749
+  },
+  "q-multiplicacao-5-3": {
+    "text": "Quanto é cinco vezes três?",
+    "file": "q-multiplicacao-5-3.mp3",
+    "duration": 1.643
+  },
+  "q-multiplicacao-5-4": {
+    "text": "Quanto é cinco vezes quatro?",
+    "file": "q-multiplicacao-5-4.mp3",
+    "duration": 1.728
+  },
+  "q-multiplicacao-5-5": {
+    "text": "Quanto é cinco vezes cinco?",
+    "file": "q-multiplicacao-5-5.mp3",
+    "duration": 1.685
+  },
+  "q-divisao-1-1": {
+    "text": "Quanto é um dividido por um?",
+    "file": "q-divisao-1-1.mp3",
+    "duration": 1.643
+  },
+  "q-divisao-2-1": {
+    "text": "Quanto é dois dividido por um?",
+    "file": "q-divisao-2-1.mp3",
+    "duration": 1.877
+  },
+  "q-divisao-2-2": {
+    "text": "Quanto é dois dividido por dois?",
+    "file": "q-divisao-2-2.mp3",
+    "duration": 2.155
+  },
+  "q-divisao-3-1": {
+    "text": "Quanto é três dividido por um?",
+    "file": "q-divisao-3-1.mp3",
+    "duration": 1.941
+  },
+  "q-divisao-3-3": {
+    "text": "Quanto é três dividido por três?",
+    "file": "q-divisao-3-3.mp3",
+    "duration": 2.176
+  },
+  "q-divisao-4-1": {
+    "text": "Quanto é quatro dividido por um?",
+    "file": "q-divisao-4-1.mp3",
+    "duration": 1.92
+  },
+  "q-divisao-4-2": {
+    "text": "Quanto é quatro dividido por dois?",
+    "file": "q-divisao-4-2.mp3",
+    "duration": 2.176
+  },
+  "q-divisao-4-4": {
+    "text": "Quanto é quatro dividido por quatro?",
+    "file": "q-divisao-4-4.mp3",
+    "duration": 2.176
+  },
+  "q-divisao-5-1": {
+    "text": "Quanto é cinco dividido por um?",
+    "file": "q-divisao-5-1.mp3",
+    "duration": 1.941
+  },
+  "q-divisao-5-5": {
+    "text": "Quanto é cinco dividido por cinco?",
+    "file": "q-divisao-5-5.mp3",
+    "duration": 2.176
+  },
+  "q-divisao-6-2": {
+    "text": "Quanto é seis dividido por dois?",
+    "file": "q-divisao-6-2.mp3",
+    "duration": 2.176
+  },
+  "q-divisao-6-3": {
+    "text": "Quanto é seis dividido por três?",
+    "file": "q-divisao-6-3.mp3",
+    "duration": 2.155
+  },
+  "q-divisao-8-2": {
+    "text": "Quanto é oito dividido por dois?",
+    "file": "q-divisao-8-2.mp3",
+    "duration": 2.197
+  },
+  "q-divisao-8-4": {
+    "text": "Quanto é oito dividido por quatro?",
+    "file": "q-divisao-8-4.mp3",
+    "duration": 2.197
+  },
+  "q-divisao-9-3": {
+    "text": "Quanto é nove dividido por três?",
+    "file": "q-divisao-9-3.mp3",
+    "duration": 2.155
+  },
+  "q-divisao-10-2": {
+    "text": "Quanto é dez dividido por dois?",
+    "file": "q-divisao-10-2.mp3",
+    "duration": 2.112
+  },
+  "q-divisao-10-5": {
+    "text": "Quanto é dez dividido por cinco?",
+    "file": "q-divisao-10-5.mp3",
+    "duration": 2.155
+  },
+  "q-divisao-12-3": {
+    "text": "Quanto é doze dividido por três?",
+    "file": "q-divisao-12-3.mp3",
+    "duration": 2.197
+  },
+  "q-divisao-15-3": {
+    "text": "Quanto é quinze dividido por três?",
+    "file": "q-divisao-15-3.mp3",
+    "duration": 2.197
+  },
+  "q-divisao-12-4": {
+    "text": "Quanto é doze dividido por quatro?",
+    "file": "q-divisao-12-4.mp3",
+    "duration": 2.219
+  },
+  "q-divisao-16-4": {
+    "text": "Quanto é dezesseis dividido por quatro?",
+    "file": "q-divisao-16-4.mp3",
+    "duration": 2.453
+  },
+  "q-divisao-20-4": {
+    "text": "Quanto é vinte dividido por quatro?",
+    "file": "q-divisao-20-4.mp3",
+    "duration": 2.176
+  },
+  "q-divisao-15-5": {
+    "text": "Quanto é quinze dividido por cinco?",
+    "file": "q-divisao-15-5.mp3",
+    "duration": 2.197
+  },
+  "q-divisao-20-5": {
+    "text": "Quanto é vinte dividido por cinco?",
+    "file": "q-divisao-20-5.mp3",
+    "duration": 2.197
+  },
+  "q-divisao-25-5": {
+    "text": "Quanto é vinte e cinco dividido por cinco?",
+    "file": "q-divisao-25-5.mp3",
+    "duration": 2.688
+  }
+}

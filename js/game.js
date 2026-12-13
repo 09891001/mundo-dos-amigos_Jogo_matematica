@@ -153,11 +153,42 @@ document.addEventListener('DOMContentLoaded', function() {
     var EMOJIS = ['🍎','🦋','⭐','🌸','🎈','🚀','🍕','🎸','🐶','🌈','🦄','🎯','🍦','🌺','🎀'];
 
     // ─ Início ────────────────────────────────────────────────
-    // Música de fundo: inicia quando usuário tocar
+    // Música de fundo: inicia imediatamente na Home e em qualquer toque, clique, foco ou toque móvel
+    function iniciarMusicaHome() {
+        if (typeof gerenciarMusicaFundo === 'function') {
+            gerenciarMusicaFundo('home');
+        }
+    }
+
     document.addEventListener('pointerdown', function inicMusica() {
         document.removeEventListener('pointerdown', inicMusica);
-        if (typeof gerenciarMusicaFundo === 'function') gerenciarMusicaFundo(1);
-    });
+        iniciarMusicaHome();
+    }, { once: true });
+
+    document.addEventListener('touchstart', function inicMusicaTouch() {
+        document.removeEventListener('touchstart', inicMusicaTouch);
+        iniciarMusicaHome();
+    }, { once: true });
+
+    document.addEventListener('click', function inicMusicaClick() {
+        document.removeEventListener('click', inicMusicaClick);
+        iniciarMusicaHome();
+    }, { once: true });
+
+    const nomeInputEl = document.getElementById('nomeJogador');
+    if (nomeInputEl) {
+        nomeInputEl.addEventListener('focus', function inicMusicaFocus() {
+            nomeInputEl.removeEventListener('focus', inicMusicaFocus);
+            iniciarMusicaHome();
+        }, { once: true });
+        nomeInputEl.addEventListener('input', function inicMusicaInput() {
+            nomeInputEl.removeEventListener('input', inicMusicaInput);
+            iniciarMusicaHome();
+        }, { once: true });
+    }
+
+    // Tenta iniciar a música logo no carregamento (se permitido pelo browser/Safari)
+    setTimeout(iniciarMusicaHome, 200);
 
     // ─ Utilitários ───────────────────────────────────────────
 
@@ -222,24 +253,27 @@ document.addEventListener('DOMContentLoaded', function() {
     // ─ Renderizar objetos ────────────────────────────────────
     /**
      * Renderiza os objetos de ajuda visual na área central.
-     * SEMPRE visíveis, tamanho adaptativo.
-     * destaque: true quando em modo apoio (2ª tentativa+)
+     * Ocultos por padrão (visíveis apenas quando errosQuestao > 3, ou seja, a partir do 4º erro).
+     * destaque: true quando em modo apoio (errosQuestao > 3)
      */
     function renderizarObjetos(destaque) {
         var area = N.ajuda;
         area.innerHTML = '';
         area.className = 'area-ajuda-base' + (destaque ? ' area-ajuda-destaque' : '');
 
-        // Máximo objetos que cabem na área
-        // Mobile pequeno: max 8, normal: max 10
-        var maxItens = window.innerWidth < 380 ? 6 : (window.innerWidth < 500 ? 8 : 10);
-        var n1Show   = Math.min(S.n1, maxItens);
+        // Ocultar objetos por padrão até que errosQuestao > 3
+        if (!destaque && (S.errosQuestao === undefined || S.errosQuestao <= 3)) {
+            area.style.display = 'none';
+            return;
+        }
+        area.style.display = 'flex';
+
+        // Exibir exatamente a quantidade matemática exata da operação sem cortes de maxItens
+        var g1 = S.n1;
+        var g2 = S.n2;
 
         if (S.op === 'soma') {
             // Dois grupos separados por "+"
-            var g1 = Math.min(S.n1, maxItens);
-            var g2 = Math.min(S.n2, maxItens);
-
             var row = document.createElement('div');
             row.className = 'obj-row';
 
@@ -279,7 +313,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } else if (S.op === 'subtracao') {
             var row2 = document.createElement('div'); row2.className='obj-row';
             var box  = document.createElement('div'); box.className='obj-box obj-box-sub';
-            for (var k=0; k<n1Show; k++) {
+            for (var k=0; k<S.n1; k++) {
                 var spk = document.createElement('span');
                 var riscado = (k >= (S.n1 - S.n2));
                 spk.className = 'obj-emoji' + (riscado?' obj-riscado':'') + (destaque&&!riscado?' obj-destaque':'');
@@ -292,8 +326,8 @@ document.addEventListener('DOMContentLoaded', function() {
             row2.appendChild(box); area.appendChild(row2);
 
         } else { // divisão
-            var numGrupos  = Math.min(S.n2, 4);
-            var perGrupo   = Math.min(Math.ceil(S.n1 / S.n2), 4);
+            var numGrupos  = S.n2;
+            var perGrupo   = Math.round(S.n1 / S.n2);
             var rowD = document.createElement('div'); rowD.className='obj-row obj-row-div';
 
             for (var g=0; g<numGrupos; g++) {
@@ -331,6 +365,8 @@ document.addEventListener('DOMContentLoaded', function() {
         var n1, n2, resp, sim;
         if (S.op === 'subtracao') {
             n1=~~(Math.random()*9)+2; n2=~~(Math.random()*(n1-1))+1; resp=n1-n2; sim='−';
+        } else if (S.op === 'multiplicacao') {
+            n1=~~(Math.random()*5)+1; n2=~~(Math.random()*5)+1; resp=n1*n2; sim='×';
         } else if (S.op === 'divisao') {
             n2=~~(Math.random()*4)+1; resp=~~(Math.random()*5)+1; n1=n2*resp; sim='÷';
         } else {
@@ -386,18 +422,20 @@ document.addEventListener('DOMContentLoaded', function() {
                 var t2=e.touches?e.touches[0]:e;
                 particulaClique(t2.clientX,t2.clientY);
                 desbloq();
+                if(typeof liberarVoz==='function')liberarVoz();
                 if(typeof tocarSomClique==='function') tocarSomClique();
 
                 if (!S.vozOk) {
                     // Primeiro toque do jogador: desbloqueia e fala prioritariamente
                     S.vozOk = true;
                     falarAcao('Vamos começar! ' + N.pergunta.textContent, 'festa');
+                    responder(btn, t2.clientX, t2.clientY);
                 } else {
                     responder(btn, t2.clientX, t2.clientY);
                 }
             }
-            btn.onmousedown  = function(e){ if(e.button===0) handle(e); };
-            btn.ontouchstart = handle;
+            btn.onclick = handle;
+            if(btn.tagName!=='BUTTON')btn.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();btn.click();}};
         });
     }
 
@@ -414,7 +452,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (ok) {
             // ── ACERTO ──────────────────────────────────────
-            btn.classList.add('correta','acerto-animado');
+            btn.classList.add('correta','acerto-animado','comemorar-realista');
             soltarConfete(S.combo>=5?2:1);
 
             // Som de parabéns
@@ -484,8 +522,8 @@ document.addEventListener('DOMContentLoaded', function() {
             setTimeout(function() {
                 document.body.classList.remove('shake');
 
-                // A partir do 2º erro: mostra objetos visuais + painel de instrução
-                if (S.errosQuestao >= 2) {
+                // A partir do 4º erro (errosQuestao > 3): mostra objetos visuais + painel de instrução
+                if (S.errosQuestao > 3) {
                     renderizarObjetos(true);
                     if (typeof _mostrarPainelInstrucao === 'function') {
                         _mostrarPainelInstrucao(S.n1, S.n2, S.emoji, S.op);
@@ -542,8 +580,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if(typeof resetarApoio==='function') resetarApoio();
             gerarQuestao();
         }
-        btn.onmousedown=(e)=>{ if(e.button===0) hm(e); };
-        btn.ontouchstart=hm;
+        btn.onclick=hm;
     });
 
     // ─ Start ─────────────────────────────────────────────────

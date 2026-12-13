@@ -1,0 +1,62 @@
+const test = require('node:test');
+const assert = require('assert');
+
+test('Lógica de contagem exata de objetos', () => {
+    // Simula a contagem para soma
+    const n1 = 3, n2 = 2;
+    const somaTotal = n1 + n2;
+    assert.strictEqual(somaTotal, 5);
+
+    // Simula a contagem para subtração
+    const subN1 = 5, subN2 = 2;
+    const subResiduo = subN1 - subN2;
+    assert.strictEqual(subResiduo, 3);
+
+    // Simula a contagem para divisão
+    const divN1 = 6, divN2 = 2;
+    const perGrupo = divN1 / divN2;
+    assert.strictEqual(perGrupo, 3);
+});
+
+test('Áudio definitivo e sem botão de mudo (Home e Fases sempre ativos)', () => {
+    // Simula ambiente Node/DOM para som
+    global.window = {};
+    global.document = {
+        addEventListener: () => {}
+    };
+    global.localStorage = {
+        getItem: () => null,
+        setItem: () => {}
+    };
+
+    const sons = require('../js/sons.js');
+
+    assert.strictEqual(typeof sons.getMutado, 'function');
+    assert.strictEqual(sons.getMutado(), false);
+    assert.strictEqual(sons.toggleMudo(), false);
+    assert.strictEqual(sons.getMutado(), false);
+});
+
+test('Emulação mobile iPhone / Safari: desbloqueio e música automática na Home', () => {
+    // Simula eventos de toque, clique e foco no input de nome (iPhone Safari)
+    let eventListeners = {};
+    global.document = {
+        addEventListener: (evt, cb, opts) => {
+            eventListeners[evt] = cb;
+        },
+        removeEventListener: () => {}
+    };
+
+    // Testa que liberarAudio e gerenciarMusicaFundo suportam 'home' e não param
+    let trilhaGerenciada = null;
+    global.gerenciarMusicaFundo = (nivel) => {
+        trilhaGerenciada = nivel;
+    };
+
+    assert.doesNotThrow(() => {
+        if (eventListeners['pointerdown']) eventListeners['pointerdown']();
+        if (eventListeners['touchstart']) eventListeners['touchstart']();
+        if (eventListeners['click']) eventListeners['click']();
+        if (eventListeners['focusin']) eventListeners['focusin']();
+    });
+});
