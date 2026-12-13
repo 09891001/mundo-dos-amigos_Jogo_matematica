@@ -1,6 +1,6 @@
 from pathlib import Path
 import numpy as np, soundfile as sf, imageio_ffmpeg, subprocess
-out=Path(__file__).resolve().parents[1]/'releases/2.0.0/audio'; sr=24000
+out=Path(__file__).resolve().parents[1]/'releases/2.0.1/audio'; sr=24000
 def tone(freq,duration=.16,volume=.22,slide=None):
     t=np.arange(int(sr*duration))/sr
     freq=np.linspace(freq,slide or freq,len(t))

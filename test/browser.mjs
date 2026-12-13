@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {resolve,extname} from 'node:path';
 import assert from 'node:assert/strict';
-import {words,GAMES} from '../releases/2.0.0/core.js';
+import {words,GAMES} from '../releases/2.0.1/core.js';
 const root=resolve(new URL('..',import.meta.url).pathname.replace(/^\/(\w:)/,'$1'));
 const basePath='/mundo-dos-amigos_Jogo_matematica/';
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.css':'text/css','.png':'image/png','.mp3':'audio/mpeg','.ico':'image/x-icon'};

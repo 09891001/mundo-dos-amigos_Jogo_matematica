@@ -1,6 +1,6 @@
 /* Cada HTML referencia somente uma pasta imutável de versão. */
-importScripts('./releases/2.0.0/precache.js');
-const VERSION='2.0.0',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
+importScripts('./releases/2.0.1/precache.js');
+const VERSION='2.0.1',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
 const url=path=>new URL(path,ROOT).href;
 const known=new Set(self.MUNDO_RESOURCES.map(x=>url(x.path)));
 const essential=self.MUNDO_RESOURCES.filter(x=>x.essential).map(x=>url(x.path));

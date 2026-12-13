@@ -1,4 +1,4 @@
-# Validação da versão 2.0.0
+# Validação das versões 2.0.0 e 2.0.1
 
 Data: 13 de dezembro de 2026. Todos os perfis, nomes e arquivos usados nos testes são fictícios ou recursos do próprio jogo.
 
@@ -23,3 +23,7 @@ Foi corrigida uma corrida em que a última mensagem de progresso do download sub
 Não houve homologação física de iPhone/Safari, VoiceOver, NVDA, JAWS ou TalkBack. WebKit automatizado não substitui Safari no aparelho. A avaliação subjetiva da interpretação da voz e do volume percebido continua dependente de escuta pelo responsável. Não se declara que um teste de início/fim de áudio comprova naturalidade de voz.
 
 O roteiro está em [VALIDACAO-IPHONE.md](VALIDACAO-IPHONE.md). Os resultados de navegador são produzidos em `test-results/`, ignorado pelo Git. Para reproduzir, consulte o README.
+
+## Atualização 2.0.1
+
+A conferência pública da 2.0.0 confirmou que os arquivos servidos correspondem ao commit Git. Três hashes do inventário tinham sido calculados antes da normalização CRLF → LF feita pelo Git. A 2.0.1 corrige a geração do inventário para calcular os hashes dos bytes publicados. A pasta 2.0.0 foi preservada; não há mudança nas regras matemáticas nem nos dados de progresso.
