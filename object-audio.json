@@ -1,0 +1,322 @@
+[
+  {
+    "key": "object-drawing-house",
+    "label": "Casa falante"
+  },
+  {
+    "key": "object-part-house-wall",
+    "label": "Parede da casa"
+  },
+  {
+    "key": "object-part-house-roof",
+    "label": "Telhado"
+  },
+  {
+    "key": "object-part-house-door",
+    "label": "Porta"
+  },
+  {
+    "key": "object-part-house-window1",
+    "label": "Janela esquerda"
+  },
+  {
+    "key": "object-part-house-window2",
+    "label": "Janela direita"
+  },
+  {
+    "key": "object-part-house-sun",
+    "label": "Sol"
+  },
+  {
+    "key": "object-drawing-parrot",
+    "label": "Papagaio falante"
+  },
+  {
+    "key": "object-part-parrot-tail",
+    "label": "Cauda"
+  },
+  {
+    "key": "object-part-parrot-body",
+    "label": "Corpo do papagaio"
+  },
+  {
+    "key": "object-part-parrot-head",
+    "label": "Cabeça"
+  },
+  {
+    "key": "object-part-parrot-wing",
+    "label": "Asa"
+  },
+  {
+    "key": "object-part-parrot-beak",
+    "label": "Bico"
+  },
+  {
+    "key": "object-part-parrot-branch",
+    "label": "Galho"
+  },
+  {
+    "key": "object-drawing-car",
+    "label": "Carro sorridente"
+  },
+  {
+    "key": "object-part-car-body",
+    "label": "Carroceria do carro"
+  },
+  {
+    "key": "object-part-car-window",
+    "label": "Janela do carro"
+  },
+  {
+    "key": "object-part-car-wheel1",
+    "label": "Roda da frente"
+  },
+  {
+    "key": "object-part-car-wheel2",
+    "label": "Roda de trás"
+  },
+  {
+    "key": "object-part-car-lamp",
+    "label": "Farol do carro"
+  },
+  {
+    "key": "object-drawing-dino",
+    "label": "Dinossauro amigo"
+  },
+  {
+    "key": "object-part-dino-tail",
+    "label": "Cauda do dinossauro"
+  },
+  {
+    "key": "object-part-dino-body",
+    "label": "Corpo do dinossauro"
+  },
+  {
+    "key": "object-part-dino-neck",
+    "label": "Pescoço e cabeça"
+  },
+  {
+    "key": "object-part-dino-leg1",
+    "label": "Pata da frente"
+  },
+  {
+    "key": "object-part-dino-leg2",
+    "label": "Pata de trás"
+  },
+  {
+    "key": "object-part-dino-spots",
+    "label": "Manchas do dinossauro"
+  },
+  {
+    "key": "object-drawing-rocket",
+    "label": "Foguete das estrelas"
+  },
+  {
+    "key": "object-part-rocket-flame",
+    "label": "Chama do foguete"
+  },
+  {
+    "key": "object-part-rocket-fin1",
+    "label": "Asa esquerda"
+  },
+  {
+    "key": "object-part-rocket-fin2",
+    "label": "Asa direita"
+  },
+  {
+    "key": "object-part-rocket-body",
+    "label": "Corpo do foguete"
+  },
+  {
+    "key": "object-part-rocket-nose",
+    "label": "Ponta do foguete"
+  },
+  {
+    "key": "object-part-rocket-window",
+    "label": "Janela do foguete"
+  },
+  {
+    "key": "object-part-rocket-star",
+    "label": "Estrela ao lado"
+  },
+  {
+    "key": "object-drawing-castle",
+    "label": "Castelo das cores"
+  },
+  {
+    "key": "object-part-castle-main",
+    "label": "Parede do castelo"
+  },
+  {
+    "key": "object-part-castle-tower1",
+    "label": "Torre esquerda"
+  },
+  {
+    "key": "object-part-castle-tower2",
+    "label": "Torre direita"
+  },
+  {
+    "key": "object-part-castle-roof1",
+    "label": "Telhado esquerdo"
+  },
+  {
+    "key": "object-part-castle-roof2",
+    "label": "Telhado direito"
+  },
+  {
+    "key": "object-part-castle-gate",
+    "label": "Portão do castelo"
+  },
+  {
+    "key": "object-part-castle-flag",
+    "label": "Bandeira"
+  },
+  {
+    "key": "object-drawing-fruit",
+    "label": "Maçã do pomar"
+  },
+  {
+    "key": "object-part-fruit-apple",
+    "label": "Corpo da maçã"
+  },
+  {
+    "key": "object-part-fruit-leaf",
+    "label": "Folha da maçã"
+  },
+  {
+    "key": "object-part-fruit-stem",
+    "label": "Cabinho da maçã"
+  },
+  {
+    "key": "object-drawing-balloons",
+    "label": "Balões de festa"
+  },
+  {
+    "key": "object-part-balloons-balloon1",
+    "label": "Balão esquerdo"
+  },
+  {
+    "key": "object-part-balloons-balloon2",
+    "label": "Balão do meio"
+  },
+  {
+    "key": "object-part-balloons-balloon3",
+    "label": "Balão direito"
+  },
+  {
+    "key": "object-part-balloons-star",
+    "label": "Estrela da festa"
+  },
+  {
+    "key": "object-drawing-forest",
+    "label": "Floresta tranquila"
+  },
+  {
+    "key": "object-part-forest-hill",
+    "label": "Colina"
+  },
+  {
+    "key": "object-part-forest-trunk",
+    "label": "Tronco da árvore"
+  },
+  {
+    "key": "object-part-forest-crown",
+    "label": "Copa da árvore"
+  },
+  {
+    "key": "object-part-forest-sun",
+    "label": "Sol da floresta"
+  },
+  {
+    "key": "object-part-forest-cloud",
+    "label": "Nuvem"
+  },
+  {
+    "key": "object-piece-house",
+    "label": "Casa"
+  },
+  {
+    "key": "object-piece-tree",
+    "label": "Árvore"
+  },
+  {
+    "key": "object-piece-dog",
+    "label": "Cachorro"
+  },
+  {
+    "key": "object-piece-car",
+    "label": "Carrinho"
+  },
+  {
+    "key": "object-piece-castle",
+    "label": "Castelo"
+  },
+  {
+    "key": "object-piece-pond",
+    "label": "Lago"
+  },
+  {
+    "key": "object-piece-flowers",
+    "label": "Flores"
+  },
+  {
+    "key": "object-piece-rocket",
+    "label": "Foguete"
+  },
+  {
+    "key": "object-scene-sun",
+    "label": "Sol"
+  },
+  {
+    "key": "object-scene-moon",
+    "label": "Lua"
+  },
+  {
+    "key": "object-scene-tree",
+    "label": "Árvore"
+  },
+  {
+    "key": "object-scene-house",
+    "label": "Casa"
+  },
+  {
+    "key": "object-scene-puddle",
+    "label": "Poça de água"
+  },
+  {
+    "key": "object-scene-star",
+    "label": "Estrela"
+  },
+  {
+    "key": "object-scene-ball",
+    "label": "Bola"
+  },
+  {
+    "key": "object-scene-food",
+    "label": "Comida"
+  },
+  {
+    "key": "object-scene-water",
+    "label": "Água"
+  },
+  {
+    "key": "object-scene-bed",
+    "label": "Cama"
+  },
+  {
+    "key": "object-scene-dog",
+    "label": "Cachorro"
+  },
+  {
+    "key": "object-scene-cat",
+    "label": "Gato"
+  },
+  {
+    "key": "object-scene-bird",
+    "label": "Passarinho"
+  },
+  {
+    "key": "object-scene-bear",
+    "label": "Ursinho"
+  }
+]

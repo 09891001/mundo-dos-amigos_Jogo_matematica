@@ -1,6 +1,6 @@
 {
   "name": "mundo-dos-amigos-matematica",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,7 @@
     "test:e2e": "node test/simple-home.mjs",
     "test:extended": "node test/extended.mjs",
     "test:offline": "node test/simple-home-update.mjs",
-    "test:audio": "node test/simple-home.mjs"
+    "test:audio": "node test/object-audio.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

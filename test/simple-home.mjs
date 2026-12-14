@@ -1,4 +1,4 @@
-import {serve,launch,devices} from './support.mjs';import {freshState,GAMES} from '../releases/2.4.0/core.js';import assert from 'node:assert/strict';import {writeFileSync,mkdirSync} from 'node:fs';
+import {serve,launch,devices} from './support.mjs';import {freshState,GAMES} from '../releases/2.5.0/core.js';import assert from 'node:assert/strict';import {writeFileSync,mkdirSync} from 'node:fs';
 const root=new URL('..',import.meta.url).pathname.replace(/^\/(\w:)/,'$1'),{server,url}=await serve(root,4208),out=root+'/test-results/simple-home';mkdirSync(out,{recursive:true});const report=[];let b,p;
 const saved=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('mundoAmigos.v2')));
 const clean=async()=>assert.equal(await p.getByRole('button',{name:/Como jogar|Como brincar|Tutorial|Uma dica|Ouvir|Ligar.*som|Desligar.*som/i}).count(),0);

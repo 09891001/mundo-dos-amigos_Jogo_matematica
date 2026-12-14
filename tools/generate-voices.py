@@ -17,7 +17,7 @@ opts=ort.SessionOptions();opts.intra_op_num_threads=4;opts.inter_op_num_threads=
 session=ort.InferenceSession(model,sess_options=opts,providers=['CPUExecutionProvider'])
 tts=Kokoro.from_session(session,voices)
 catalog=json.loads((ROOT/'voice-catalog.json').read_text(encoding='utf-8'))
-out=ROOT/'releases/2.4.0/audio';out.mkdir(parents=True,exist_ok=True)
+out=ROOT/'releases/2.5.0/audio';out.mkdir(parents=True,exist_ok=True)
 manifest={}
 if (out/'catalog.json').exists():manifest=json.loads((out/'catalog.json').read_text(encoding='utf-8'))
 ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()

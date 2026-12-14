@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {makeQuestion,choices,Progress,sanitize,advanceLevel,words,GAMES} from '../releases/2.4.0/core.js';
+import {makeQuestion,choices,Progress,sanitize,advanceLevel,words,GAMES} from '../releases/2.5.0/core.js';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 class MemoryStorage{map=new Map();getItem(k){return this.map.get(k)??null;}setItem(k,v){this.map.set(k,String(v));}removeItem(k){this.map.delete(k);}}

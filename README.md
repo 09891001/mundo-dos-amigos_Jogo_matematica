@@ -1,4 +1,4 @@
-# Mundo dos Amigos — Personagens e Matemática 2.4
+# Mundo dos Amigos — Personagens e Matemática 2.5
 
 **Jogar:** https://09891001.github.io/mundo-dos-amigos_Jogo_matematica/
 
@@ -8,7 +8,7 @@ O ateliê permite escolher casa, papagaio e outros desenhos: a voz anuncia a esc
 
 A aventura tem 150 fases e 900 telas de brincadeiras; não representa mais uma hora exclusivamente matemática. As quatro operações permanecem disponíveis separadamente nos balões. Perfil, fotos, estrelas, conquistas e progresso são preservados, com migração das sessões antigas.
 
-Biblioteca de 492 falas neurais brasileiras geradas localmente, músicas e efeitos originais. As 450 falas anteriores foram preservadas. Veja [a interface simplificada, referências e testes](docs/HOME-2.4.md) e [as preferências permanentes](docs/EXPERIENCIA-2.2.md).
+Biblioteca de 559 falas brasileiras geradas localmente, músicas e efeitos originais. Cada desenho, parte pintável e objeto interativo tem seu efeito próprio: 80 novos sons distintos. Veja [sons por objeto e limites dos testes no iPhone](docs/SONS-2.5.md). As 450 falas anteriores foram preservadas. Veja [a interface simplificada, referências e testes](docs/HOME-2.4.md) e [as preferências permanentes](docs/EXPERIENCIA-2.2.md).
 
 ## Som automático
 
