@@ -28,3 +28,7 @@ Código, dez desenhos SVG, peças da vila, 14 novas músicas e 24 efeitos: autor
 ## Recursos originais 2.2.0
 
 Cenários, bichinhos vetoriais, blocos com pinos, casa e papagaio: desenhos e código originais, sob MIT da release. Não foram usados marca ou recursos de LEGO. As 42 novas falas seguem a mesma proveniência Kokoro/pf_dora documentada; nenhuma voz humana clonada ou dado de perfil enviado para síntese. Preferências e retirada dos jogos anteriores em docs/EXPERIENCIA-2.2.md.
+
+## Menu e interface 2.4.0
+
+Ícones de blocos, pares, cuidados, pintura, parque, casinha e operações: SVG e composição originais, sob MIT da release. GCompris e RV AppStudios foram referências de organização visual, sem incorporação de código, marcas ou desenhos. Fontes e decisões em docs/HOME-2.4.md. Quatro novas falas curtas foram geradas com o mesmo modelo/voz local já documentados; as 492 anteriores foram preservadas.

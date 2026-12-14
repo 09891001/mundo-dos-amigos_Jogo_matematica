@@ -1,0 +1,72 @@
+{
+  "menu": {
+    "file": "music-menu.mp3",
+    "seconds": 24.96,
+    "beat": 0.39
+  },
+  "intro": {
+    "file": "music-intro.mp3",
+    "seconds": 21.76,
+    "beat": 0.34
+  },
+  "soma": {
+    "file": "music-soma.mp3",
+    "seconds": 23.04,
+    "beat": 0.36
+  },
+  "subtracao": {
+    "file": "music-subtracao.mp3",
+    "seconds": 27.52,
+    "beat": 0.43
+  },
+  "multiplicacao": {
+    "file": "music-multiplicacao.mp3",
+    "seconds": 21.76,
+    "beat": 0.34
+  },
+  "divisao": {
+    "file": "music-divisao.mp3",
+    "seconds": 26.88,
+    "beat": 0.42
+  },
+  "balloons": {
+    "file": "music-balloons.mp3",
+    "seconds": 22.4,
+    "beat": 0.35
+  },
+  "painting": {
+    "file": "music-painting.mp3",
+    "seconds": 35.2,
+    "beat": 0.55
+  },
+  "minigames": {
+    "file": "music-minigames.mp3",
+    "seconds": 24.32,
+    "beat": 0.38
+  },
+  "transition": {
+    "file": "music-transition.mp3",
+    "seconds": 7.68,
+    "beat": 0.24
+  },
+  "win": {
+    "file": "music-win.mp3",
+    "seconds": 7.68,
+    "beat": 0.24
+  },
+  "achievement": {
+    "file": "music-achievement.mp3",
+    "seconds": 9.28,
+    "beat": 0.29
+  },
+  "special": {
+    "file": "music-special.mp3",
+    "seconds": 28.8,
+    "beat": 0.45
+  },
+  "finish": {
+    "file": "music-finish.mp3",
+    "seconds": 30.72,
+    "beat": 0.48
+  }
+}

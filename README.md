@@ -1,14 +1,14 @@
-# Mundo dos Amigos — Personagens e Matemática 2.3
+# Mundo dos Amigos — Personagens e Matemática 2.4
 
 **Jogar:** https://09891001.github.io/mundo-dos-amigos_Jogo_matematica/
 
-Brincadeiras gratuitas, sem anúncios, cadastro ou compras. Agora o início oferece blocos de encaixe, memória com figuras, bicho virtual e parque de personagens, com passagem automática entre telas. Trem de ordenação e tarefas numéricas abstratas semelhantes foram retirados da experiência atual.
+Brincadeiras gratuitas, sem anúncios, cadastro ou compras. A home agora usa seis cartões ilustrados, nomes curtos e entrada direta: Blocos, Bichinho, Memória, Pintar, Parque e Casinha. Não há tutoriais, Como brincar ou botões de dica na interface infantil. Agora o início oferece blocos de encaixe, memória com figuras, bicho virtual e parque de personagens, com passagem automática entre telas. Trem de ordenação e tarefas numéricas abstratas semelhantes foram retirados da experiência atual.
 
 O ateliê permite escolher casa, papagaio e outros desenhos: a voz anuncia a escolha e as cores, e o personagem reage e fala ao receber a pintura. Há desfazer e alternativas por teclado.
 
 A aventura tem 150 fases e 900 telas de brincadeiras; não representa mais uma hora exclusivamente matemática. As quatro operações permanecem disponíveis separadamente nos balões. Perfil, fotos, estrelas, conquistas e progresso são preservados, com migração das sessões antigas.
 
-Biblioteca de 492 falas neurais brasileiras geradas localmente, músicas e efeitos originais. As 450 falas anteriores foram preservadas. Veja [mudanças, preferências permanentes e testes da versão 2.2](docs/EXPERIENCIA-2.2.md).
+Biblioteca de 492 falas neurais brasileiras geradas localmente, músicas e efeitos originais. As 450 falas anteriores foram preservadas. Veja [a interface simplificada, referências e testes](docs/HOME-2.4.md) e [as preferências permanentes](docs/EXPERIENCIA-2.2.md).
 
 ## Som automático
 

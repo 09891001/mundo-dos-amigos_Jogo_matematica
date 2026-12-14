@@ -1,3 +1,9 @@
+# Verificação 2.4.0 — home e jogos sem tutoriais
+
+simple-home.mjs aprovou dez grupos em Chromium/WebKit: seis acessos diretos, quatro operações sem submenu, ausência de tutoriais/dicas/controles de áudio, retomada de cartas após reload, voz e avanço do cuidado, pintura, vila, pausa, axe e reflow 200%. Capturas de SE retrato/paisagem e viewport grande foram vistas. Os seis cartões principais terminam até y=543 em 320x568 CSS. Testes puros: 15 aprovados, incluindo 16 mil questões e preservação de recursos anteriores. simple-home-update.mjs confirma atualização 2.3→2.4 e reabertura offline com progresso preservado. simple-home-break.mjs confirma retorno automático do intervalo e migração de peças antigas.
+
+---
+
 # Verificação 2.3.0 — som automático
 
 Testes de núcleo atualizados para a migração de mudo para som ativo; os demais dados continuam preservados. always-sound.mjs verifica música, efeitos, duas telas narradas sem botão de repetição, reabertura e pintura falante em Chromium/WebKit, partindo de perfis com mudo, volumes zero e fala manual/leitor. Os controles de som foram removidos do cabeçalho, fases, tutoriais, coleção, responsáveis e pintura. O teste de atualização/offline usa a versão atual.
