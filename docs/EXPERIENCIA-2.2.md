@@ -1,4 +1,4 @@
-# Personagens, blocos e pintura falante — 2.2.0
+# Personagens, blocos e pintura falante — 2.2.1
 
 Esta atualização substitui a aventura baseada em tarefas numéricas abstratas, conforme a preferência expressa para a criança. Trem de ordenação, sequências, corrida numérica, encaixe de numerais e contagem de cenouras do coelho deixam os menus e o percurso atual. São preservados apenas como código histórico nas releases anteriores, sem entrada na experiência atual. Sessões salvas dessas modalidades migram para uma brincadeira compatível, preservando perfil, foto, saldo, conquistas e posição no percurso.
 
@@ -28,3 +28,5 @@ Percurso simulado completo: 900 telas, quatro brincadeiras e 37 intervalos, sem 
 Capturas de telefone pequeno em retrato/paisagem foram efetivamente inspecionadas, incluindo bichinho, blocos, cartas, parque, casa e papagaio. Axe e teclado verificam parte da acessibilidade. Reprodução real dos MP3 confirmou término das falas da casa, papagaio, cor e cuidado antes do avanço.
 
 Emulação não equivale a Safari/PWA em iPhone físico. Não houve sessão real com VoiceOver, NVDA, JAWS ou TalkBack, nem avaliação subjetiva do conforto da criança. O checklist físico permanece em VALIDACAO-IPHONE.md. Não se declara certificação WCAG a partir de testes automáticos.
+
+A correção 2.2.1 separa o desempenho das brincadeiras com personagens da dificuldade matemática: brincar não sobe ou desce o nível das contas. O histórico matemático anterior é preservado.
