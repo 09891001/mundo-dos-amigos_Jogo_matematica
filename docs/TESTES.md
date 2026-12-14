@@ -1,3 +1,15 @@
+# Verificação 2.1.0
+
+Percurso completo: 900 desafios e 37 intervalos aprovados em Chromium com relógio simulado, sem repetição imediata. Contador de matemática: 3.726.521 ms, cerca de 62 minutos, com quatro segundos simulados de resolução por desafio; não mede o tempo de uma criança. Verificação adicional em WebKit: pintura sem violações axe e texto ampliado em 200% após correção da paleta responsiva.
+
+13/12/2026. Núcleo e fluxo: 13 grupos aprovados; 16 mil questões aritméticas e preservação byte a byte das 353 vozes anteriores. Suíte principal: 44 grupos Chromium/WebKit. Extensão: oito grupos, incluindo perfil/foto, importação/exportação e atualização do worker. Aventura: 40 grupos, incluindo retomada de onze modalidades, oito intervalos com pausa/extensão/retorno e pintura/vila por teclado. Áudio real: dois navegadores esperaram fala e efeito antes do avanço.
+
+Capturas: oito combinações de modelo/orientação/motor, sem rolagem horizontal; galeria de dez desenhos e estados efetivamente inspecionados. Auditoria técnica: 136 arquivos de áudio (97 falas, 14 músicas novas, uma música anterior e 24 efeitos), pico máximo -1,92 dBFS, sem silêncio integral ou saturação. Não equivale a avaliação auditiva subjetiva.
+
+Comandos adicionais: `node --test test/adventure.test.mjs`, `node test/adventure-browser.mjs`, `node test/audio-transition.mjs`, `node test/visual.mjs`, `node test/long-journey.mjs`. Relatórios temporários e capturas são ignorados no Git. Limites de emulação/leitores em [AVENTURAS-2.1.md](AVENTURAS-2.1.md).
+
+---
+
 # Validação das versões 2.0.0 e 2.0.1
 
 Data: 13 de dezembro de 2026. Todos os perfis, nomes e arquivos usados nos testes são fictícios ou recursos do próprio jogo.

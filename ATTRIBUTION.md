@@ -20,3 +20,7 @@ Imagens, arquivos de áudio em `sons/`, scripts em `js/` e estilos anteriores fo
 - GCompris: https://gcompris.net/
 
 Não foram incorporados código ou arquivos desses jogos. A implementação utiliza soluções originais para manter a integração com o progresso, a acessibilidade e o áudio existentes.
+
+## Recursos originais 2.1.0
+
+Código, dez desenhos SVG, peças da vila, 14 novas músicas e 24 efeitos: autoria original para este projeto, sob a licença MIT da release. As 97 novas falas usam o mesmo modelo/voz local documentado acima; 353 falas anteriores permanecem inalteradas. Nenhum recurso dos aplicativos comerciais ou código de MindCraft foi incorporado. Referências e limites etários em [AVENTURAS-2.1.md](docs/AVENTURAS-2.1.md).

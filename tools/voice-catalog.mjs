@@ -1,4 +1,4 @@
-import {GAMES,WORLDS,words} from '../releases/2.0.1/core.js';
+import {GAMES,WORLDS,words} from '../releases/2.1.0/core.js';
 import {writeFileSync} from 'node:fs';
 const catalog={
  welcome:'Olá! Vamos brincar com os números? Escolha uma aventura!',

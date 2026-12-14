@@ -1,7 +1,7 @@
 from pathlib import Path
 import json, urllib.request, subprocess, os, time
 ROOT=Path(__file__).resolve().parents[1]
-CACHE=ROOT/'voice-model'; CACHE.mkdir(exist_ok=True)
+CACHE=Path(os.environ.get('MUNDO_VOICE_MODEL_DIR',str(ROOT/'voice-model'))); CACHE.mkdir(exist_ok=True)
 def download(url,name):
     dest=CACHE/name
     if not dest.exists():
@@ -17,7 +17,7 @@ opts=ort.SessionOptions();opts.intra_op_num_threads=4;opts.inter_op_num_threads=
 session=ort.InferenceSession(model,sess_options=opts,providers=['CPUExecutionProvider'])
 tts=Kokoro.from_session(session,voices)
 catalog=json.loads((ROOT/'voice-catalog.json').read_text(encoding='utf-8'))
-out=ROOT/'releases/2.0.1/audio';out.mkdir(parents=True,exist_ok=True)
+out=ROOT/'releases/2.1.0/audio';out.mkdir(parents=True,exist_ok=True)
 manifest={}
 if (out/'catalog.json').exists():manifest=json.loads((out/'catalog.json').read_text(encoding='utf-8'))
 ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()

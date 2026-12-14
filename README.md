@@ -1,14 +1,16 @@
-# Mundo dos Amigos — Matemática 2.0
+# Mundo dos Amigos — Matemática 2.1
 
 Jogo educativo infantil acessível, gratuito, sem anúncios, sem cadastro e sem APIs externas durante o uso.
 
 **Jogar:** https://09891001.github.io/mundo-dos-amigos_Jogo_matematica/
 
+Veja [a versão 2.1.0, evidências e limites](docs/AVENTURAS-2.1.md). A aventura principal oferece 150 fases, 900 desafios e intervalos recreativos a cada quatro fases. O ateliê tem dez desenhos para pintar; a Vila dos Amigos permite construir e explorar livremente.
+
 ## Aventuras
 
-Quatro operações e 16 atividades: balões, bolhas, contagem de frutas, alimentar animais, cesta da subtração, jardim da adição, grupos iguais, divisão de doces, trem, sequências, pescaria, quebra-cabeça, memória, números escondidos, corrida sem cronômetro e desafio clássico de 30 fases.
+Quatro operações e 18 atividades, incluindo comparação de quantidades e histórias matemáticas, além de: balões, bolhas, contagem de frutas, alimentar animais, cesta da subtração, jardim da adição, grupos iguais, divisão de doces, trem, sequências, pescaria, quebra-cabeça, memória, números escondidos, corrida sem cronômetro e desafio clássico de 30 fases.
 
-Números expressivos, personagens, efeitos e música originais. Biblioteca de 353 falas brasileiras geradas localmente com Kokoro `pf_dora`, incluindo perguntas completas da faixa inicial. Elas são **síntese neural**, não gravações de uma pessoa. Perguntas maiores combinam os arquivos locais; nomes personalizados podem usar a síntese do dispositivo. Não há pagamento nem chamada de IA durante o jogo.
+Números expressivos, personagens, efeitos e música originais. Biblioteca de 450 falas brasileiras geradas localmente com Kokoro `pf_dora`, incluindo perguntas completas da faixa inicial. Elas são **síntese neural**, não gravações de uma pessoa. Perguntas maiores combinam os arquivos locais; nomes personalizados usam somente vozes declaradas locais pelo dispositivo. Não há pagamento nem chamada de IA durante o jogo.
 
 ## Acessibilidade e responsáveis
 

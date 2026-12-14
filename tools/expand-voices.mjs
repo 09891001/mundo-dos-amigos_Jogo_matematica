@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {PHRASES,phraseText} from '../releases/2.1.0/narrator.js';
+import {PALETTE,PIECES} from '../releases/2.1.0/art.js';
+const existing=JSON.parse(readFileSync(new URL('../releases/2.1.0/audio/catalog.json',import.meta.url)));
+const add={bird:'Piu, piu! Vamos brincar no jardim!', 'new-drawing':'Vamos pintar outro desenho!',built:'Você construiu um desenho!','village-play':'Que vila divertida!','compare-first':'Primeiro grupo.','compare-second':'Segundo grupo.','compare-question':'Qual grupo tem mais objetos?','story-have':'A coelha tem','story-add':'cenouras e ganha','story-remove':'cenouras e dá','story-question':'Com quantas cenouras ela ficou?'};
+for(const [type,list] of Object.entries(PHRASES))list.forEach((text,index)=>{add[`enc-${type}-${index}`]=phraseText(text);if(text.includes('{nome}'))add[`pt-joao-${type}-${index}`]=phraseText(text,'João');});
+for(const [id,label] of PALETTE)add['color-'+id]=label+'.';
+for(const [id,label] of PIECES)add['piece-'+id]=label+'.';
+const catalog={...Object.fromEntries(Object.entries(existing).map(([id,item])=>[id,item.text])),...add};
+writeFileSync(new URL('../voice-catalog.json',import.meta.url),JSON.stringify(catalog,null,2));
+console.log(JSON.stringify({preserved:Object.keys(existing).length,added:Object.keys(add).length,total:Object.keys(catalog).length}));
