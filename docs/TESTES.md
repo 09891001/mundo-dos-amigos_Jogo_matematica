@@ -1,3 +1,11 @@
+# Verificação 2.2.0
+
+Suítes atuais: core/adventure/experience (geradores das quatro operações, perfil, migração e seleção permanente de jogos); characters.mjs (quatro jogos, retomada, pausa, avanço, pintura, axe e capturas em Chromium/WebKit); characters-journey.mjs (900 telas e 37 intervalos aprovados); characters-offline.mjs (worker 2.1 para 2.2, migração do trem, download completo e reabertura sem rede); characters-audio.mjs (reprodução real de casa, papagaio, cor e cuidado do pet em dois motores).
+
+Resultados antigos abaixo são históricos e não significam que os jogos retirados continuem no menu. Veja os limites de homologação em [EXPERIENCIA-2.2.md](EXPERIENCIA-2.2.md).
+
+---
+
 # Verificação 2.1.0
 
 Percurso completo: 900 desafios e 37 intervalos aprovados em Chromium com relógio simulado, sem repetição imediata. Contador de matemática: 3.726.521 ms, cerca de 62 minutos, com quatro segundos simulados de resolução por desafio; não mede o tempo de uma criança. Verificação adicional em WebKit: pintura sem violações axe e texto ampliado em 200% após correção da paleta responsiva.

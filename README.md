@@ -1,16 +1,14 @@
-# Mundo dos Amigos — Matemática 2.1
-
-Jogo educativo infantil acessível, gratuito, sem anúncios, sem cadastro e sem APIs externas durante o uso.
+# Mundo dos Amigos — Personagens e Matemática 2.2
 
 **Jogar:** https://09891001.github.io/mundo-dos-amigos_Jogo_matematica/
 
-Veja [a versão 2.1.0, evidências e limites](docs/AVENTURAS-2.1.md). A aventura principal oferece 150 fases, 900 desafios e intervalos recreativos a cada quatro fases. O ateliê tem dez desenhos para pintar; a Vila dos Amigos permite construir e explorar livremente.
+Brincadeiras gratuitas, sem anúncios, cadastro ou compras. Agora o início oferece blocos de encaixe, memória com figuras, bicho virtual e parque de personagens, com passagem automática entre telas. Trem de ordenação e tarefas numéricas abstratas semelhantes foram retirados da experiência atual.
 
-## Aventuras
+O ateliê permite escolher casa, papagaio e outros desenhos: a voz anuncia a escolha e as cores, e o personagem reage e fala ao receber a pintura. Há desfazer e alternativas por teclado.
 
-Quatro operações e 18 atividades, incluindo comparação de quantidades e histórias matemáticas, além de: balões, bolhas, contagem de frutas, alimentar animais, cesta da subtração, jardim da adição, grupos iguais, divisão de doces, trem, sequências, pescaria, quebra-cabeça, memória, números escondidos, corrida sem cronômetro e desafio clássico de 30 fases.
+A aventura tem 150 fases e 900 telas de brincadeiras; não representa mais uma hora exclusivamente matemática. As quatro operações permanecem disponíveis separadamente nos balões. Perfil, fotos, estrelas, conquistas e progresso são preservados, com migração das sessões antigas.
 
-Números expressivos, personagens, efeitos e música originais. Biblioteca de 450 falas brasileiras geradas localmente com Kokoro `pf_dora`, incluindo perguntas completas da faixa inicial. Elas são **síntese neural**, não gravações de uma pessoa. Perguntas maiores combinam os arquivos locais; nomes personalizados usam somente vozes declaradas locais pelo dispositivo. Não há pagamento nem chamada de IA durante o jogo.
+Biblioteca de 492 falas neurais brasileiras geradas localmente, músicas e efeitos originais. As 450 falas anteriores foram preservadas. Veja [mudanças, preferências permanentes e testes da versão 2.2](docs/EXPERIENCIA-2.2.md).
 
 ## Acessibilidade e responsáveis
 

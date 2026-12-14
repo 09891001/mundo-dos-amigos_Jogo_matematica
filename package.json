@@ -1,14 +1,16 @@
 {
   "name": "mundo-dos-amigos-matematica",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/core.test.mjs test/adventure.test.mjs",
-    "test:adventure": "node test/adventure-browser.mjs",
-    "test:journey": "node test/long-journey.mjs",
-    "test:e2e": "node test/browser.mjs",
-    "test:extended": "node test/extended.mjs"
+    "test": "node --test test/core.test.mjs test/adventure.test.mjs test/experience.test.mjs",
+    "test:adventure": "node test/characters.mjs",
+    "test:journey": "node test/characters-journey.mjs",
+    "test:e2e": "node test/characters.mjs",
+    "test:extended": "node test/extended.mjs",
+    "test:offline": "node test/characters-offline.mjs",
+    "test:audio": "node test/characters-audio.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

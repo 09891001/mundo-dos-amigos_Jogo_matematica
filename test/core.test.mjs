@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {makeQuestion,choices,Progress,sanitize,advanceLevel,words,GAMES} from '../releases/2.1.0/core.js';
+import {makeQuestion,choices,Progress,sanitize,advanceLevel,words,GAMES} from '../releases/2.2.0/core.js';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 class MemoryStorage{map=new Map();getItem(k){return this.map.get(k)??null;}setItem(k,v){this.map.set(k,String(v));}removeItem(k){this.map.delete(k);}}
@@ -24,7 +24,7 @@ test('recompensas acumulam e conquistas antigas permanecem',()=>{
  const p=new Progress(new MemoryStorage());p.state.stars=42;p.state.badges=['completo'];for(let i=0;i<5;i++)p.reward('baloes','subtracao',i!==2);assert.equal(p.state.stars,55);assert.equal(p.state.completed,5);assert.equal(p.state.stickers.length,1);assert.ok(p.state.badges.includes('completo'));assert.equal(new Set(p.state.badges).size,p.state.badges.length);
 });
 test('adaptação sobe e desce sem ultrapassar limites',()=>{assert.equal(advanceLevel(Array(8).fill(true),1),2);assert.equal(advanceLevel(Array(8).fill(true),4),4);assert.equal(advanceLevel([false,false,true,false],3),2);assert.equal(advanceLevel([false,false,false,false],1),1);});
-test('importação valida valores e rejeita URLs de foto externas',()=>{const p=sanitize({name:'x'.repeat(100),photo:'https://tracker.invalid/photo',stars:-4,settings:{music:9,narration:'invalid'},session:{game:'missing'}});assert.equal(p.name.length,30);assert.equal(p.photo,'');assert.equal(p.stars,0);assert.equal(p.settings.music,1);assert.equal(p.session,null);assert.equal(GAMES.length,18);assert.equal(words(29),'vinte e nove');});
+test('importação valida valores e rejeita URLs de foto externas',()=>{const p=sanitize({name:'x'.repeat(100),photo:'https://tracker.invalid/photo',stars:-4,settings:{music:9,narration:'invalid'},session:{game:'missing'}});assert.equal(p.name.length,30);assert.equal(p.photo,'');assert.equal(p.stars,0);assert.equal(p.settings.music,1);assert.equal(p.session,null);assert.equal(GAMES.length,7);assert.equal(words(29),'vinte e nove');});
 test('correção inicial: operadores por extenso, fila e cancelamento tardio',async()=>{
  const spoken=[],listeners={},synthesis={getVoices:()=>[{lang:'pt-BR'}],speak:m=>spoken.push(m),cancel:()=>{},resume:()=>{}};
  const ctx={window:{speechSynthesis:synthesis},SpeechSynthesisUtterance:function(text){this.text=text;},document:{addEventListener:(e,f)=>listeners[e]=f},localStorage:{getItem:()=>null},setTimeout,clearTimeout,queueMicrotask};
