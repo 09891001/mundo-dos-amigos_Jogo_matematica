@@ -1,3 +1,11 @@
+# Verificação 2.3.0 — som automático
+
+Testes de núcleo atualizados para a migração de mudo para som ativo; os demais dados continuam preservados. always-sound.mjs verifica música, efeitos, duas telas narradas sem botão de repetição, reabertura e pintura falante em Chromium/WebKit, partindo de perfis com mudo, volumes zero e fala manual/leitor. Os controles de som foram removidos do cabeçalho, fases, tutoriais, coleção, responsáveis e pintura. O teste de atualização/offline usa a versão atual.
+
+Os testes antigos que usavam áudio silenciado e relógio congelado são históricos. A política atual não contém um modo oculto de silenciar o som para testes.
+
+---
+
 # Verificação 2.2.0
 
 Suítes atuais: core/adventure/experience (geradores das quatro operações, perfil, migração e seleção permanente de jogos); characters.mjs (quatro jogos, retomada, pausa, avanço, pintura, axe e capturas em Chromium/WebKit); characters-journey.mjs (900 telas e 37 intervalos aprovados); characters-offline.mjs (worker 2.1 para 2.2, migração do trem, download completo e reabertura sem rede); characters-audio.mjs (reprodução real de casa, papagaio, cor e cuidado do pet em dois motores).

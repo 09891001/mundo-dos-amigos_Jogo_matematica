@@ -30,3 +30,7 @@ Capturas de telefone pequeno em retrato/paisagem foram efetivamente inspecionada
 Emulação não equivale a Safari/PWA em iPhone físico. Não houve sessão real com VoiceOver, NVDA, JAWS ou TalkBack, nem avaliação subjetiva do conforto da criança. O checklist físico permanece em VALIDACAO-IPHONE.md. Não se declara certificação WCAG a partir de testes automáticos.
 
 A correção 2.2.1 separa o desempenho das brincadeiras com personagens da dificuldade matemática: brincar não sobe ou desce o nível das contas. O histórico matemático anterior é preservado.
+
+## Preferência posterior — som sempre ativo (2.3.0)
+
+Por solicitação explícita, os controles de mudo, volumes, modos de fala e botões de repetição foram retirados. A pintura fala ao escolher e pintar, sem botão de alto-falante. Preferências antigas de silêncio são substituídas por volumes fixos positivos e narração automática. Essa escolha substitui as opções sonoras descritas nas versões anteriores. O áudio continua suspenso durante pausa/segundo plano; a política de reprodução automática do navegador e o volume do sistema operacional permanecem sob controle do navegador/usuário.

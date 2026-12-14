@@ -1,4 +1,4 @@
-# Mundo dos Amigos — Personagens e Matemática 2.2
+# Mundo dos Amigos — Personagens e Matemática 2.3
 
 **Jogar:** https://09891001.github.io/mundo-dos-amigos_Jogo_matematica/
 
@@ -10,9 +10,13 @@ A aventura tem 150 fases e 900 telas de brincadeiras; não representa mais uma h
 
 Biblioteca de 492 falas neurais brasileiras geradas localmente, músicas e efeitos originais. As 450 falas anteriores foram preservadas. Veja [mudanças, preferências permanentes e testes da versão 2.2](docs/EXPERIENCIA-2.2.md).
 
+## Som automático
+
+Na versão 2.3.0, música, voz e efeitos permanecem ativos. Não há controles de mudo, volume, repetição de áudio ou modo de fala no jogo. Preferências antigas de silêncio são migradas automaticamente, sem apagar o perfil. O navegador pode exigir o primeiro toque normal em Vamos brincar para liberar o áudio; o jogo não altera o volume ou o mudo do sistema operacional. Pausar a aventura ou colocar a aba em segundo plano continua suspendendo a reprodução.
+
 ## Acessibilidade e responsáveis
 
-Todas as interações usam HTML semântico e botões reais. Há navegação por teclado, alternativa a arrastar, movimento reduzido, controle da narração, volumes separados e opção de não avançar automaticamente. Os modos de fala são explícitos: não se tenta detectar leitores de tela.
+Todas as interações usam HTML semântico e botões reais. Há navegação por teclado, alternativa a arrastar, movimento reduzido, narração automática e opção de não avançar automaticamente. A preferência atual do responsável mantém a narração do jogo automática; não se tenta detectar leitores de tela.
 
 O objetivo de conformidade é WCAG 2.2 AA. Testes automatizados não equivalem a homologação com NVDA, JAWS, TalkBack ou VoiceOver, nem com Safari em iPhone físico. Veja [validação manual](docs/VALIDACAO-IPHONE.md).
 
