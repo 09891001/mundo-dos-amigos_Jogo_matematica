@@ -1,6 +1,6 @@
 /* Cada HTML referencia somente uma pasta imutável de versão. */
 importScripts('./releases/2.5.0/precache.js');
-const VERSION='2.6.0',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
+const VERSION='2.6.1',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
 const url=path=>new URL(path,ROOT).href;
 const known=new Set(self.MUNDO_RESOURCES.map(x=>url(x.path)));
 const essential=self.MUNDO_RESOURCES.filter(x=>x.essential).map(x=>url(x.path));
@@ -21,6 +21,17 @@ self.addEventListener('fetch',event=>{
  const target=new URL(event.request.url);if(target.origin!==ROOT.origin||!target.pathname.startsWith(ROOT.pathname))return;
  if(target.href===ROOT.href)target.pathname+='index.html';
  target.search='';target.hash='';
+ if(target.href===url('releases/2.5.0/app.js')){
+  event.respondWith((async()=>{
+   const cache=await caches.open(CACHE);
+   try{
+    const response=await fetch(target.href,{cache:'no-cache'});
+    if(response.ok){await cache.put(target.href,response.clone());return response;}
+    return (await cache.match(target.href))||response;
+   }catch(error){const cached=await cache.match(target.href);if(cached)return cached;throw error;}
+  })());
+  return;
+ }
  if(!known.has(target.href)){
   if(target.pathname.startsWith(ROOT.pathname+'releases/'))event.respondWith(caches.match(target.href).then(cached=>cached||fetch(event.request)));
   return;
