@@ -1,6 +1,6 @@
 import {MENU_GAMES,menuArt} from './menu-art.js';
 import {CharacterGames,CHARACTER_IDS,newCharacterState,petArt} from './characters.js';
-import {VERSION as baseVersion,OPS,GAMES,WORLDS,BADGES,LEGACY_BADGES,STICKERS,Progress,makeQuestion,choices,rand,shuffle,words,advanceLevel,sanitize} from './core.js';
+import {OPS,GAMES,WORLDS,BADGES,LEGACY_BADGES,STICKERS,Progress,makeQuestion,choices,rand,shuffle,words,advanceLevel,sanitize} from './core.js';
 import {AudioEngine} from './audio.js';
 import {Soundscape} from './soundscape.js';
 import {Narrator} from './narrator.js';
@@ -8,7 +8,7 @@ import {Playroom,Village} from './playroom.js';
 import {tileArt,drawingSVG} from './art.js';
 import {JOURNEY_PHASES,JOURNEY_TASKS,TASKS_PER_PHASE,BREAK_ROTATION,seededRandom,phaseActivity,phasePlan,journeyPhase,questionKey,TransitionGate,safeRound} from './flow.js';
 
-const VERSION='2.6.1';
+const VERSION='2.6.2';
 const $=s=>document.querySelector(s), main=$('#main'), live=$('#live');
 let storage;try{if(new URLSearchParams(location.search).get('teste')==='mobile'){
  const data=new Map();storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
@@ -403,6 +403,9 @@ body[data-route=island] footer{display:none}
  .isle .hint{margin:3px;padding:3px;font-size:14px}
  .isle p{font-size:18px}
  .isle .islandAnswers{margin:6px}
+ .isle:has(.orb) svg{float:none;margin:0 auto;width:min(38%,55svh)}
+ .isle .orb{width:min(17%,17svh);margin:1%;padding:0;min-height:0}
+ .isle:has(.orb) .islandNav{margin:5px}
  .isle:has(canvas){display:grid;grid-template-columns:minmax(0,1fr) 28%;gap:6px;align-items:center;max-width:95vw}
  .isle:has(canvas) .islandNav{grid-column:1/-1}
  .isle:has(canvas) canvas{grid-area:2/1/5/2;width:100%;max-width:131svh;justify-self:center}
@@ -442,7 +445,7 @@ function panel(label,step=''){
 function later(fn,ms=850){const timer=setTimeout(fn,ms);islandCleanup=()=>{clearTimeout(timer);islandCleanup=()=>{}}}
 function prize(label,replay){
  const box=panel('Você conseguiu!',label);
- box.append(panorama('prize'),node('p',{},'★  ★  ★'),button('Jogar de novo',replay));
+ box.append(panorama('prize'),node('p',{},label.startsWith('6 ')?'★ ★ ★ ★ ★ ★':'★  ★  ★'),button('Jogar de novo',replay));
  audio.effect('success');
 }
 function interlude(resume,paint){
