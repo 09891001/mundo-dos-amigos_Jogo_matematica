@@ -1,12 +1,13 @@
 /* Cada HTML referencia somente uma pasta imutável de versão. */
 importScripts('./releases/2.5.0/precache.js');
-const VERSION='2.5.0',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
+const VERSION='2.6.0',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
 const url=path=>new URL(path,ROOT).href;
 const known=new Set(self.MUNDO_RESOURCES.map(x=>url(x.path)));
 const essential=self.MUNDO_RESOURCES.filter(x=>x.essential).map(x=>url(x.path));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(essential.map(u=>new Request(u,{cache:'reload'})));
+ await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  const keys=await caches.keys();
