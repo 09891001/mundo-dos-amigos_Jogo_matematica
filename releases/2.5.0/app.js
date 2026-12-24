@@ -8,7 +8,7 @@ import {Playroom,Village} from './playroom.js';
 import {tileArt,drawingSVG} from './art.js';
 import {JOURNEY_PHASES,JOURNEY_TASKS,TASKS_PER_PHASE,BREAK_ROTATION,seededRandom,phaseActivity,phasePlan,journeyPhase,questionKey,TransitionGate,safeRound} from './flow.js';
 
-const VERSION='3.0.0';
+const VERSION='3.0.1';
 const $=s=>document.querySelector(s), main=$('#main'), live=$('#live');
 let storage;try{if(new URLSearchParams(location.search).get('teste')==='mobile'){
  const data=new Map();storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
@@ -68,7 +68,7 @@ function renderHome(){
  b.append(menuArt(op),node('strong',{},label));mathGrid.append(b)}
  numbers.append(mathGrid);
  const extras=el('dock',button('Blocos clássicos',()=>startChosenGame('blocos')),button('Bichinho',()=>startChosenGame('bichinho')));
- main.append(numbers,extras,node('p',{style:'text-align:center;font-weight:bold'},'Criado por Ugo Ventura • 3.0'));
+ main.append(numbers,extras,node('p',{style:'text-align:center;font-weight:bold'},'Criado por Ugo Ventura • 3.0.1'));
 
 }
 async function startChosenGame(id){
@@ -407,12 +407,12 @@ body[data-route=island] footer{display:none}
  .isle:has(.orb) svg{float:none;margin:0 auto;width:min(38%,55svh)}
  .isle .orb{width:min(17%,17svh);margin:1%;padding:0;min-height:0}
  .isle:has(.orb) .islandNav{margin:5px}
- .isle:has(canvas){display:grid;grid-template-columns:minmax(0,1fr) 28%;gap:6px;align-items:center;max-width:95vw}
- .isle:has(canvas) .islandNav{grid-column:1/-1}
- .isle:has(canvas) canvas{grid-area:2/1/5/2;width:100%;max-width:131svh;justify-self:center}
- .isle:has(canvas) .islandNav strong{display:none}
- .isle:has(canvas) h1{font-size:19px}
- .isle:has(canvas)>button{background:#116e81;min-height:60px}
+ .isle:not(.world):has(canvas){display:grid;grid-template-columns:minmax(0,1fr) 28%;gap:6px;align-items:center;max-width:95vw}
+ .isle:not(.world):has(canvas) .islandNav{grid-column:1/-1}
+ .isle:not(.world):has(canvas) canvas{grid-area:2/1/5/2;width:100%;max-width:131svh;justify-self:center}
+ .isle:not(.world):has(canvas) .islandNav strong{display:none}
+ .isle:not(.world):has(canvas) h1{font-size:19px}
+ .isle:not(.world):has(canvas)>button{background:#116e81;min-height:60px}
  .isle:has(.tiles) .tiles{max-width:49svh}
  .isle:has(.tiles) .sample{max-width:32svh}
 }
@@ -439,7 +439,7 @@ function islandStart(fn){
  audio.unlock().then(()=>{if(stamp!==scene)return;navigate('home');route='island';renderHeader();audio.setScene('minigames');fn()});
 }
 function panel(label,step=''){
- islandCleanup();window.scrollTo(0,0);
+ islandCleanup();window.scrollTo(0,0);document.title=label+' — Mundo dos Amigos';
  const box=node('section',{class:'isle'},node('div',{class:'islandNav'},button('‹ Início',()=>navigate('home')),node('strong',{style:'align-self:center'},step)),node('h1',{},label));
  main.replaceChildren(box);return box;
 }
@@ -557,7 +557,7 @@ body[data-route=home]{background:linear-gradient(#b9e9ff,#ecfcff 40%,#fff0d3);ba
 .archipelago i{display:grid;place-items:center;height:90px;font-size:54px;font-style:normal;background:radial-gradient(ellipse 40% 10% at 50% 88%,#1c315331,transparent),radial-gradient(circle at 76% 20%,#fffff77a 0 8%,transparent 9%),linear-gradient(145deg,var(--tile),#fff7d9)}
 .archipelago button:active,.dock button:active,.gamebar button:active{transform:scale(.95)}
 .archipelago em{position:absolute;right:6px;top:6px;background:#15345f;color:#ffdb55;padding:4px;border-radius:30px;font-size:13px}
-.isle .gamebar button,.isle .offers button{padding:8px 13px;background:#136d75;box-shadow:0 4px #104354;min-height:48px;font-size:18px}
+.isle .gamebar button{min-width:46px}.isle .gamebar button,.isle .offers button{padding:8px 13px;background:#136d75;box-shadow:0 4px #104354;min-height:48px;font-size:18px}
 .isle button[aria-pressed=true]{outline:4px solid #ffb62d;outline-offset:1px}
 .isle canvas.playfield{width:100%;max-width:56svh;margin:auto;touch-action:none;border-radius:22px}
 .isle .sceneText{font-size:clamp(16px,4vw,22px);margin:8px 0}
@@ -572,7 +572,7 @@ body[data-route=home]{background:linear-gradient(#b9e9ff,#ecfcff 40%,#fff0d3);ba
 @media(min-width:760px){.archipelago{grid-template-columns:repeat(4,1fr)}.atlas>svg{max-height:315px}.atlas{background:linear-gradient(90deg,#173d83 40%,#2cbede)}}
 @media(orientation:landscape) and (max-height:520px){
  .isle.world{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3px 12px;max-width:96vw}
- .world .islandNav,.world h1{margin:0}.world .stage{grid-column:1;grid-row:2/8;align-self:center}
+ .world .islandNav,.world h1{margin:0;grid-row:1}.world .islandNav{grid-column:1}.world h1{grid-column:2}.world .stage{grid-column:1;grid-row:2/8;align-self:center}
  .world .side{grid-column:2;grid-row:2/8}.isle.world canvas.playfield,.isle.world .pizzaArt,.isle.world .tilefield{width:min(100%,69svh);max-width:none;float:none;margin:auto}
  .world .gamebar,.world .offers{margin:6px auto;gap:6px}.isle.world .gamebar button{min-height:42px;padding:5px 10px}
  .isle.world .sceneText{font-size:16px}.world .feedbackLine{margin:4px}
@@ -752,7 +752,44 @@ function race(mode){
  side.append(status,el('gamebar',button('◀',()=>steer(-1),{'aria-label':'Esquerda'}),play,button('▶',()=>steer(1),{'aria-label':'Direita'})),msg);
  msg.textContent='Toque na pista para mudar de faixa. Evite '+hazard;hud();
  islandCleanup=()=>{ended=true;cancelAnimationFrame(frame);window.removeEventListener('keydown',keys);document.removeEventListener('visibilitychange',pause);islandCleanup=()=>{}};
- function sprite(icon,x,y,s){g.font=s+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(icon,x,y)}
+  function rider(x,y){
+ g.save();g.translate(x,y);g.rotate((lane-actual)*.13);
+ const dot=(x,y,w,h,c)=>oval(g,x,y,w,h,c);
+ const line=(pts,col)=>shape(g,pts,col);
+ const navy='#212449',cream='#fff5d7';
+ if(mode===0){
+ const swing=Math.sin(t*17)*10;
+ for(const j of [-1,1]){
+ dot(j*21,38+swing*j,14,13,navy);dot(j*21,36+swing*j,13,8,'#ed5b37');
+ dot(j*32,14-swing*j,10,15,'#ff9e32');
+ }
+ dot(0,14,29,27,'#ff842e');dot(0,16,18,21,cream);
+ line([[-18,3],[-66,1],[-49,13],[-70,22],[-18,18]],'#14a9ae');
+ for(const j of [-1,1]){
+ line([[j*42,-27],[j*44,-70],[j*8,-46]],'#ed6224');
+ line([[j*36,-37],[j*38,-60],[j*20,-45]],navy)}
+ dot(0,-24,47,38,'#ff8d2c');
+ for(const j of [-1,1]){dot(j*20,-14,24,19,cream);dot(j*17,-23,5,9,navy);dot(j*18,-26,2,3,'white')}
+ dot(0,-9,9,6,navy);dot(0,9,32,6,'#14a9ae')
+ }else if(mode===1){
+ for(const j of [-1,1]){dot(j*43,18,16,30,navy);dot(j*37,-24,13,23,navy)}
+ line([[-56,27],[-46,-25],[-31,-48],[31,-48],[46,-25],[56,27],[43,40],[-43,40]],'#ec3949');
+ line([[-33,-5],[-22,-37],[22,-37],[33,-5]],'#123457');
+ line([[-29,-9],[-19,-33],[16,-33],[-7,-9]],'#76cfe3');
+ for(const j of [-1,1])dot(j*34,14,14,7,'#ffe481');
+ g.fillStyle=cream;g.fillRect(-8,-4,16,41);g.fillStyle=navy;g.fillRect(-55,30,110,9)
+ }else if(mode===2){
+ dot(0,39,14,20+6*Math.sin(t*20),'#ff8e27');dot(0,35,8,15,'#fff99c');
+ line([[-47,37],[0,-42],[47,37],[0,23]],'#ee405a');dot(0,-12,24,47,cream);
+ line([[-19,-41],[0,-66],[19,-41]],'#ed445a');dot(0,-15,16,16,navy);dot(0,-15,12,12,'#3fc6d3')
+ }else{
+ line([[-53,21],[0,-20],[53,21],[0,8]],'#2878b8');line([[0,21],[-32,52],[0,44],[32,52]],'#255ca4');
+ dot(0,-7,34,48,'#3c95dd');dot(0,1,27,32,cream);dot(0,-7,13,7,'#2677a7');
+ for(const j of [-1,1])dot(j*17,-22,4,7,navy)
+ }
+ g.restore()
+ }
+ function sprite(icon,x,y,s){g.fillStyle='#fff';g.font=s+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(icon,x,y)}
  function draw(now){
  if(ended)return;
  const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
@@ -762,7 +799,7 @@ function race(mode){
  else if(Math.abs(actual-rock)<.45){lives--;msg.textContent='Cuidado com o obstáculo!'}
  else msg.textContent='A próxima estrela vem aí!';
  hud();if(score===8){star(title,3);prize('Chegada! +3 estrelas',()=>race(mode));return}
- if(!lives){playing=false;play.textContent='Tentar de novo';lives=3;score=0;msg.textContent='Vamos tentar outra vez?';hud()}
+ if(!lives){playing=false;play.textContent='Continuar';lives=3;msg.textContent='Pausa para descansar. Suas estrelas estão guardadas nesta corrida.';hud()}
  depth=0;target=rand(-1,1);rock=(target+1+rand(1,2))%3-1;
  }}
  sky(g,sky1,sky2);oval(g,480,94,54,54,mode===2?'#e8edff':'#ffec9b');
@@ -777,7 +814,7 @@ function race(mode){
  }
  const q=.12+.88*depth**1.8;
  for(const [pos,icon] of [[target,'⭐'],[rock,hazard]])sprite(icon,320+pos*180*q,206+290*q,32+54*q);
- oval(g,320+actual*180,558,64,15,'#14254477');sprite(vehicle,320+actual*180,505+4*Math.sin(t*9),104);
+ oval(g,320+actual*180,558,64,15,'#14254477');rider(320+actual*180,505+4*Math.sin(t*9));
  frame=requestAnimationFrame(draw);
  }
  frame=requestAnimationFrame(draw);
