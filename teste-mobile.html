@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Teste de tela • Mundo dos Amigos</title>
+<style>body{font:16px system-ui;background:#25365a;color:white}button{padding:10px}iframe{display:block;background:white;border:0;margin:8px 0;transform-origin:top left}</style>
+<button onclick="size(402,874)">Retrato</button>
+<button onclick="size(874,402)">Paisagem</button>
+<button onclick="size(375,667)">Compacto</button>
+<output></output>
+<iframe title="Jogo em teste" src="./index.html?teste=mobile"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+function size(w,h){
+ frame.width=w;frame.height=h;
+ frame.style.transform='scale('+Math.min(1,(innerHeight-65)/h,(innerWidth-20)/w)+')'
+}
+size(402,874);
+setInterval(()=>{
+ const doc=frame.contentDocument;
+ if(!doc?.body)return;
+ const w=doc.documentElement;
+ document.querySelector('output').textContent=w.clientWidth+' × '+w.clientHeight+' • '+(w.scrollWidth>w.clientWidth?'Excesso horizontal de '+(w.scrollWidth-w.clientWidth)+'px':'Largura OK');
+},500)
+</script></html>
