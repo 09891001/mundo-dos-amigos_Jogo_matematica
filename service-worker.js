@@ -2,7 +2,9 @@
 importScripts('./releases/2.5.0/precache.js');
 const VERSION='3.1.0',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
 const url=path=>new URL(path,ROOT).href;
-const extras=['classicos.html','parque-das-descobertas.html','trilha-dos-cristais.html','ilha-das-estrelas.html'];\nconst resources=[...self.MUNDO_RESOURCES,...extras.map(path=>({path,essential:true}))];\nconst known=new Set(resources.map(x=>url(x.path)));
+const extras=['classicos.html','parque-das-descobertas.html','trilha-dos-cristais.html','ilha-das-estrelas.html'];
+const resources=[...self.MUNDO_RESOURCES,...extras.map(path=>({path,essential:true}))];
+const known=new Set(resources.map(x=>url(x.path)));
 const essential=resources.filter(x=>x.essential).map(x=>url(x.path));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
@@ -20,7 +22,11 @@ self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET')return;
  const target=new URL(event.request.url);if(target.origin!==ROOT.origin||!target.pathname.startsWith(ROOT.pathname))return;
  if(target.href===ROOT.href)target.pathname+='index.html';
- target.search='';target.hash='';\n if(!known.has(target.href)&&known.has(target.href+'.html'))target.pathname+='.html';\n if(event.request.mode==='navigate'){\n  event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(event.request,{cache:'no-cache'});if(response.ok&&known.has(target.href))await cache.put(target.href,response.clone());return response;}catch(error){return (await cache.match(target.href))||(await cache.match(url('index.html')))||Response.error();}})());return;\n }
+ target.search='';target.hash='';
+ if(!known.has(target.href)&&known.has(target.href+'.html'))target.pathname+='.html';
+ if(event.request.mode==='navigate'){
+  event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(event.request,{cache:'no-cache'});if(response.ok&&known.has(target.href)){try{await cache.put(target.href,response.clone());}catch(_){}}return response;}catch(error){return (await cache.match(target.href))||(await cache.match(url('index.html')))||Response.error();}})());return;
+ }
  if(target.href===url('releases/2.5.0/app.js')){
   event.respondWith((async()=>{
    const cache=await caches.open(CACHE);
