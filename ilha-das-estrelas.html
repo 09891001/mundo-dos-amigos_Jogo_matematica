@@ -9,7 +9,7 @@
 header [data-sound]{min-width:42px;min-height:42px;border-radius:12px;background:#fff5dc;color:#264660;border:1px solid #c4d8dd;font-size:19px;padding:0}header{gap:7px}header .brand{font-size:10px;text-align:center}</style>
 </head>
 <body>
-<header><a class="back" href="./">‹ Voltar ao Mundo dos Amigos</a><span class="brand">MUNDO DOS AMIGOS</span><button data-sound type="button"></button></header>
+<header><a class="back" href="./">‹ Voltar ao Mundo dos Amigos</a><span class="brand">MUNDO DOS AMIGOS</span></header>
 <main>
 <section class="game" aria-labelledby="title">
 <div class="top"><div><p class="eyebrow">AVENTURA 3D</p><h1 id="title">Ilha das Estrelas</h1></div><div class="stats"><span id="stars">0 estrelas</span><span id="round">Fase 1 de 12</span></div></div>
@@ -24,22 +24,20 @@ header [data-sound]{min-width:42px;min-height:42px;border-radius:12px;background
 </section>
 </main><script type="module">
 /* Original non-musical effects. Low peak gain; no autoplay, no background loop. */
+/* Quiet original sound effects; sound follows the device volume, no extra controls. */
 const MundoSound=(()=>{
- const key='mundoAmigos.sound.v1';let enabled=true,ctx=null,master=null,last=0;
- try{enabled=localStorage.getItem(key)!=='off'}catch{}
- const effects={tap:[460,360,.07,.045],flip:[310,560,.11,.055],correct:[620,920,.18,.075],retry:[310,230,.12,.045],place:[220,440,.12,.065],jump:[280,670,.15,.055],gem:[850,1250,.15,.055],bump:[145,95,.13,.045],win:[440,880,.35,.075],phase:[510,770,.21,.065],splash:[520,190,.17,.055]};
- function unlock(){if(!enabled)return false;try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ctx=new C;master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume().catch(()=>{});return true}catch{return false}}
- function play(name){if(!enabled||!ctx||ctx.state!=='running'||document.hidden)return;const spec=effects[name];if(!spec)return;const now=ctx.currentTime;if(now-last<.055&&name==='tap')return;last=now;try{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(spec[0],now);o.frequency.exponentialRampToValueAtTime(spec[1],now+spec[2]);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(spec[3],now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+spec[2]);o.connect(g);g.connect(master);o.onended=()=>{o.disconnect();g.disconnect()};o.start(now);o.stop(now+spec[2]+.025)}catch{}}
- function sync(){document.querySelectorAll('[data-sound]').forEach(b=>{b.textContent=enabled?'🔊':'🔇';b.setAttribute('aria-label',enabled?'Desativar sons':'Ativar sons');b.setAttribute('aria-pressed',String(enabled));b.title=enabled?'Som ligado':'Som desligado'})}
- function toggle(){enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch{}if(master)master.gain.value=enabled?.55:0;if(enabled){unlock();play('tap')}sync()}
+ let ctx=null,master=null,last=0;
+ const effects={tap:[460,360,.07,.045],flip:[310,560,.11,.055],correct:[620,920,.18,.075],retry:[310,230,.12,.045],place:[220,440,.12,.065],jump:[280,670,.15,.055],gem:[850,1250,.15,.055],bump:[145,95,.13,.045],win:[440,880,.35,.075],phase:[510,770,.21,.065],splash:[520,190,.17,.055],pop:[640,120,.105,.075]};
+ function unlock(){try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ctx=new C;master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume().catch(()=>{});return true}catch{return false}}
+ function play(name){if(!ctx||ctx.state!=='running'||document.hidden)return;const spec=effects[name];if(!spec)return;const now=ctx.currentTime;if(now-last<.055&&name==='tap')return;last=now;try{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(spec[0],now);o.frequency.exponentialRampToValueAtTime(spec[1],now+spec[2]);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(spec[3],now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+spec[2]);o.connect(g);g.connect(master);o.onended=()=>{o.disconnect();g.disconnect()};o.start(now);o.stop(now+spec[2]+.025)}catch{}}
  document.addEventListener('pointerdown',unlock,{capture:true,passive:true});document.addEventListener('keydown',unlock,{capture:true});
- document.addEventListener('click',e=>{if(e.target.closest?.('[data-sound]'))toggle();else if(e.target.closest?.('button:not(:disabled), a')){unlock();if(e.target.closest('[data-theme], [data-game], a, #home, #reset, #restart, #play, #start'))play('tap')}},true);
+ document.addEventListener('click',e=>{if(e.target.closest?.('button:not(:disabled), a')){unlock();if(e.target.closest('[data-theme], [data-game], a, #home, #reset, #restart, #play, #start'))play('tap')}},true);
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&ctx?.state==='running')ctx.suspend().catch(()=>{})});
- window.addEventListener('storage',e=>{if(e.key===key){enabled=e.newValue!=='off';if(master)master.gain.value=enabled?.55:0;sync()}});
- return {play,sync,unlock};
+ return {play,unlock};
 })();
 
-MundoSound.sync();
+
+
 
 const TOTAL=12;
 const OPERATIONS=['Soma','Subtração','Multiplicação','Divisão'];
