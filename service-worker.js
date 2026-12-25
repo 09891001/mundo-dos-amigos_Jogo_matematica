@@ -1,9 +1,11 @@
 /* Cada HTML referencia somente uma pasta imutável de versão. */
 importScripts('./releases/2.5.0/precache.js');
-const VERSION='2.6.1',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
+const VERSION='3.1.0',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
 const url=path=>new URL(path,ROOT).href;
-const known=new Set(self.MUNDO_RESOURCES.map(x=>url(x.path)));
-const essential=self.MUNDO_RESOURCES.filter(x=>x.essential).map(x=>url(x.path));
+const extras=['classicos.html','parque-das-descobertas.html','trilha-dos-cristais.html','ilha-das-estrelas.html'];
+const resources=[...self.MUNDO_RESOURCES,...extras.map(path=>({path,essential:true}))];
+const known=new Set(resources.map(x=>url(x.path)));
+const essential=resources.filter(x=>x.essential).map(x=>url(x.path));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(essential.map(u=>new Request(u,{cache:'reload'})));
@@ -21,6 +23,10 @@ self.addEventListener('fetch',event=>{
  const target=new URL(event.request.url);if(target.origin!==ROOT.origin||!target.pathname.startsWith(ROOT.pathname))return;
  if(target.href===ROOT.href)target.pathname+='index.html';
  target.search='';target.hash='';
+ if(!known.has(target.href)&&known.has(target.href+'.html'))target.pathname+='.html';
+ if(event.request.mode==='navigate'){
+  event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(event.request,{cache:'no-cache'});if(response.ok&&known.has(target.href)){try{await cache.put(target.href,response.clone());}catch(_){}}return response;}catch(error){return (await cache.match(target.href))||(await cache.match(url('index.html')))||Response.error();}})());return;
+ }
  if(target.href===url('releases/2.5.0/app.js')){
   event.respondWith((async()=>{
    const cache=await caches.open(CACHE);
@@ -46,9 +52,9 @@ let downloading=null;
 async function broadcast(data){for(const client of await self.clients.matchAll({type:'window'}))client.postMessage(data);}
 async function downloadAll(){
  const cache=await caches.open(CACHE);let completed=0;
- for(const resource of self.MUNDO_RESOURCES){const target=url(resource.path);if(!await cache.match(target)){
+ for(const resource of resources){const target=url(resource.path);if(!await cache.match(target)){
   const response=await fetch(new Request(target,{cache:'reload'}));if(!response.ok)throw Error('Recurso indisponível');await cache.put(target,response);
- }completed++;if(completed%8===0||completed===self.MUNDO_RESOURCES.length)await broadcast({type:'OFFLINE_PROGRESS',percent:Math.round(completed/self.MUNDO_RESOURCES.length*100),text:`Baixando conteúdos: ${completed} de ${self.MUNDO_RESOURCES.length}.`});}
+ }completed++;if(completed%8===0||completed===resources.length)await broadcast({type:'OFFLINE_PROGRESS',percent:Math.round(completed/resources.length*100),text:`Baixando conteúdos: ${completed} de ${resources.length}.`});}
  return {done:true,version:VERSION};
 }
 self.addEventListener('message',event=>{

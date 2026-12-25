@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#163456">
+<title>Ilha das Estrelas | Mundo dos Amigos</title>
+<style>:root{font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;color:#163456;background:#e6f6ff;line-height:1.4;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 15% 0,#fffad9 0,transparent 42%),linear-gradient(160deg,#e2f5ff,#d8e8f1);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}header{max-width:1000px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.back{color:#163456;font-weight:800;text-decoration:none}.brand{font-size:12px;font-weight:900;letter-spacing:.12em;color:#345d79}main{padding:0 20px 26px}.game{max-width:960px;margin:auto;background:#fff;border:1px solid #ecf1f7;border-radius:30px;box-shadow:0 18px 55px #28567c24;overflow:hidden}.top{padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.16em;margin:0;color:#166451}h1{font-size:clamp(23px,4.5vw,37px);letter-spacing:-.04em;line-height:1.15;margin:3px 0}.stats{text-align:right;display:grid;gap:3px;font-weight:800;font-size:13px}.stats span:first-child{color:#875200}.world{position:relative;height:clamp(240px,46vw,464px);overflow:hidden;background:linear-gradient(#87d6ff,#d8f8ff 58%,#72e2e2 60%,#4abccc);isolation:isolate}canvas{width:100%;height:100%;display:block}.world-title{position:absolute;top:17px;left:20px;pointer-events:none;color:#123f5f;display:grid;line-height:1.15;text-shadow:0 1px 1px white}.world-title span{font-size:10px;font-weight:900;letter-spacing:.16em}.world-title strong{font-size:clamp(16px,3vw,24px)}#labels{position:absolute;inset:0;pointer-events:none}.gate-label{position:absolute;transform:translate(-50%,-50%);background:#fff9d4;color:#263e61;border:3px solid #fff;border-radius:14px;min-width:44px;padding:2px 9px;text-align:center;font-size:clamp(19px,5vw,35px);font-weight:1000;box-shadow:0 5px 0 #143e6a50}.visual-fallback{padding:24px;color:#163456;font-weight:bold}.challenge{padding:20px 24px 12px;text-align:center;min-height:235px}.progress{background:#e7edf3;height:8px;border-radius:20px;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#23b8a2,#6fc45c);transition:width .4s}.stage{font-size:12px;font-weight:900;color:#166451;margin:14px 0 0;letter-spacing:.09em;text-transform:uppercase}h2{font-size:clamp(28px,6vw,48px);line-height:1.1;margin:4px 0 8px;color:#1b3c62}#feedback{font-size:15px;color:#45617b;min-height:23px;margin:9px 0 15px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:630px;margin:auto}.choices button{font-size:clamp(24px,7vw,43px);border:0;border-radius:18px;background:#dceeff;color:#163b72;min-height:65px;font-weight:900;box-shadow:0 5px 0 #81b3e0;cursor:pointer}.choices button:nth-child(2){background:#ffe3a9;color:#714300;box-shadow:0 5px 0 #e9b756}.choices button:nth-child(3){background:#e7d8ff;color:#563480;box-shadow:0 5px 0 #bca0e7}button{font:inherit}button:focus-visible,a:focus-visible,h2:focus-visible{outline:4px solid #084d99;outline-offset:4px}button:disabled{cursor:default;opacity:.75}.choices button.correct{background:#c3f0c8;box-shadow:0 5px 0 #51a66e;color:#164d2a}.choices button.wrong{outline:3px solid #b94447;outline-offset:2px}button.next{background:#165e55;color:#fff;border:0;border-radius:12px;padding:12px 24px;font-weight:800;margin:12px 0 0;min-height:48px;cursor:pointer}.utility{display:flex;align-items:center;justify-content:center;gap:15px;padding:10px 18px 18px;flex-wrap:wrap}.utility button{border:0;background:transparent;color:#355e7f;font-size:13px;font-weight:750;padding:9px;cursor:pointer}button[aria-pressed=true]{text-decoration:underline}button[hidden],[hidden]{display:none!important}@media(max-width:480px){header{padding:11px 13px}.brand{display:none}main{padding:0 9px 14px}.game{border-radius:19px}.top{padding:13px 15px}.world{height:clamp(230px,42dvh,350px)}.world-title{top:9px;left:10px}.challenge{padding:12px 13px 6px;min-height:200px}.choices{gap:9px}.choices button{min-height:60px;border-radius:13px}.utility{padding:5px 9px 12px;gap:4px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="back" href="./">‹ Voltar ao Mundo dos Amigos</a><span class="brand">MUNDO DOS AMIGOS</span></header>
+<main>
+<section class="game" aria-labelledby="title">
+<div class="top"><div><p class="eyebrow">AVENTURA 3D</p><h1 id="title">Ilha das Estrelas</h1></div><div class="stats"><span id="stars">0 estrelas</span><span id="round">Fase 1 de 12</span></div></div>
+<div class="world">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="world-title" aria-hidden="true"><span>ARQUIPÉLAGO LUMI</span><strong>Trilha dos cristais</strong></div>
+<div id="labels" aria-hidden="true"></div>
+<div class="visual-fallback" hidden id="fallback">As escolhas abaixo continuam disponíveis mesmo sem gráficos 3D.</div>
+</div>
+<section class="challenge" aria-labelledby="question"><div class="progress"><div id="bar"></div></div><p id="stage" class="stage">Soma</p><h2 id="question" tabindex="-1">Preparando a aventura…</h2><p id="feedback" role="status" aria-live="polite">Escolha a resposta correta para atravessar o portal.</p><div class="choices" id="choices" role="group" aria-label="Respostas"></div><button type="button" class="next" id="next" hidden>Próxima fase</button></section>
+<div class="utility"><button type="button" id="restart">Recomeçar aventura</button><button type="button" id="motion" aria-pressed="false">Reduzir animações</button></div>
+</section>
+</main><script type="module">
+const TOTAL=12;
+const OPERATIONS=['Soma','Subtração','Multiplicação','Divisão'];
+function question(round, random=Math.random){
+ const op=Math.min(3,Math.floor(round/3)),level=round%3,rand=(a,b)=>a+Math.floor(random()*(b-a+1));let a,b,result,symbol;
+ if(op===0){a=rand(1,4+level*3);b=rand(1,4+level*3);result=a+b;symbol='+'}
+ else if(op===1){a=rand(4,8+level*3);b=rand(1,a);result=a-b;symbol='−'}
+ else if(op===2){a=rand(2,3+level);b=rand(2,3+level);result=a*b;symbol='×'}
+ else{b=rand(2,3+level);result=rand(1,4+level);a=b*result;symbol='÷'}
+ const options=[result];while(options.length<3){const candidate=Math.max(0,result+(options.length===1?-1:1)*(1+options.length));if(!options.includes(candidate))options.push(candidate);else options.push(result+options.length+2)}
+ for(let i=options.length-1;i>0;i--){const j=rand(0,i);[options[i],options[j]]=[options[j],options[i]]}
+ return {a,b,result,symbol,op:OPERATIONS[op],options,prompt:`${a} ${symbol} ${b} = ?`};
+}
+function validateSave(data){
+ if(!data||!Number.isInteger(data.round)||data.round<0||data.round>TOTAL||!Number.isInteger(data.stars)||data.stars<0||data.stars>data.round)return {round:0,stars:0};
+ return {round:data.round,stars:data.stars};
+}
+
+// Geometria original, sem bibliotecas externas. WebGL 1 com renderização perspectiva.
+const V=(x,y,z)=>[x,y,z], sub=(a,b)=>a.map((x,i)=>x-b[i]), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>{const d=Math.hypot(...a)||1;return a.map(x=>x/d)};
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o};
+const perspective=(f,asp,n,fz)=>{const t=1/Math.tan(f/2);return new Float32Array([t/asp,0,0,0,0,t,0,0,0,0,(fz+n)/(n-fz),-1,0,0,2*fz*n/(n-fz),0])};
+const view=(eye,focus)=>{const z=norm(sub(eye,focus)),x=norm(cross(V(0,1,0),z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1])};
+const model=(x,y,z,sx,sy,sz,ry=0)=>{const c=Math.cos(ry),s=Math.sin(ry);return new Float32Array([sx*c,0,-sx*s,0,0,sy,0,0,sz*s,0,sz*c,0,x,y,z,1])};
+const rgb=h=>[parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255];
+function meshData(kind){
+ const a=[],tri=(p,q,r,n)=>{for(const v of [p,q,r])a.push(...v,...n)};
+ if(kind==='box'){const faces=[[[1,0,0],[1,1,1],[1,-1,1],[1,-1,-1],[1,1,-1]],[[-1,0,0],[-1,1,-1],[-1,-1,-1],[-1,-1,1],[-1,1,1]],[[0,1,0],[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]],[[0,-1,0],[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]],[[0,0,1],[-1,1,1],[-1,-1,1],[1,-1,1],[1,1,1]],[[0,0,-1],[1,1,-1],[1,-1,-1],[-1,-1,-1],[-1,1,-1]]];for(const [n,p,q,r,s]of faces){tri(p,q,r,n);tri(p,r,s,n)}}
+ else if(kind==='sphere'){const p=(i,j)=>{const lat=Math.PI*i/10,lon=2*Math.PI*j/16;return [Math.sin(lat)*Math.cos(lon),Math.cos(lat),Math.sin(lat)*Math.sin(lon)]};const tr=(u,v,w)=>{for(const b of [u,v,w])a.push(...b,...b)};for(let i=0;i<10;i++)for(let j=0;j<16;j++){const u=p(i,j),v=p(i+1,j),w=p(i+1,j+1),x=p(i,j+1);tr(u,v,w);tr(u,w,x)}}
+ else{const cone=kind==='cone';for(let i=0;i<12;i++){const phi=i*2*Math.PI/12,next=(i+1)*2*Math.PI/12,p=[Math.cos(phi),-1,Math.sin(phi)],q=[Math.cos(next),-1,Math.sin(next)],c=cone?[0,1,0]:[p[0],1,p[2]],d=cone?c:[q[0],1,q[2]],n=norm([Math.cos((phi+next)/2),cone?.5:0,Math.sin((phi+next)/2)]);tri(p,q,d,n);if(!cone){tri(p,d,c,n);tri(c,d,[0,1,0],[0,1,0])}tri(p,[0,-1,0],q,[0,-1,0])}}
+ return new Float32Array(a);
+}
+function createScene(canvas,labels){
+ const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});if(!gl)throw Error('WebGL indisponível');
+ const vs='attribute vec3 aPosition;attribute vec3 aNormal;uniform mat4 uModel;uniform mat4 uVP;varying vec3 vN;varying vec3 vPos;void main(){vec4 p=uModel*vec4(aPosition,1.);vPos=p.xyz;vN=normalize(mat3(uModel)*aNormal);gl_Position=uVP*p;}';
+ const fs='precision mediump float;uniform vec3 uColor;varying vec3 vN;varying vec3 vPos;void main(){float l=.48+.52*max(0.,dot(normalize(vN),normalize(vec3(-.55,1.,.35))));vec3 c=uColor*l+vec3(.09,.12,.16)*(1.-l);float fog=clamp((-vPos.z-9.)/42.,0.,.67);gl_FragColor=vec4(mix(c,vec3(.72,.88,.95),fog),1.);}';
+ function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+ const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+ const attrP=gl.getAttribLocation(prog,'aPosition'),attrN=gl.getAttribLocation(prog,'aNormal'),uM=gl.getUniformLocation(prog,'uModel'),uVP=gl.getUniformLocation(prog,'uVP'),uC=gl.getUniformLocation(prog,'uColor');
+ const meshes={};for(const k of ['box','sphere','cone','cylinder']){const data=meshData(k),buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);meshes[k]={buffer,count:data.length/6}}
+ let vp,playerX=0,targetX=0,playerZ=3,targetZ=3,reduced=false,paused=false,raf=0,last=0,items=[],celebration=false,disposed=false;
+ const colors={green:'58b85e',grass:'8fce62',wood:'c8864b',gold:'ffcb45',water:'55b6d2',sand:'f1d29b',fox:'f29149',cream:'fff1d4',dark:'263b57'};
+ const lanes=[-2.65,0,2.65],gateColors=['54b8ed','f4ba50','a484de'];
+ function draw(k,x,y,z,sx,sy,sz,h,ry=0){const m=meshes[k];gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);gl.vertexAttribPointer(attrP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(attrN,3,gl.FLOAT,false,24,12);gl.enableVertexAttribArray(attrP);gl.enableVertexAttribArray(attrN);gl.uniformMatrix4fv(uM,false,model(x,y,z,sx,sy,sz,ry));gl.uniform3fv(uC,rgb(h));gl.drawArrays(gl.TRIANGLES,0,m.count)}
+ const box=(...args)=>draw('box',...args),sphere=(...args)=>draw('sphere',...args),cone=(...args)=>draw('cone',...args),cyl=(...args)=>draw('cylinder',...args);
+ function tree(x,z,scale){cyl(x,.55*scale,z,.25*scale,.55*scale,.25*scale,'976044');sphere(x,1.6*scale,z,.86*scale,1.05*scale,.86*scale,'44a97d');sphere(x+.42*scale,1.45*scale,z+.2,.56*scale,.63*scale,.57*scale,'78c987')}
+ function flower(x,z,col){cyl(x,.22,z,.045,.22,.045,'378c54');sphere(x,.47,z,.16,.16,.11,col)}
+ function shadow(x,z,s){cyl(x,.018,z,s,.012,s*.7,'75a557')}
+ function project(x,y,z){const v=[x,y,z,1],p=[0,0,0,0];for(let r=0;r<4;r++)for(let k=0;k<4;k++)p[r]+=vp[k*4+r]*v[k];return [(p[0]/p[3]+1)*50,(1-p[1]/p[3])*50]}
+ function render(time){
+  if(disposed||paused)return;const elapsed=Math.min(.04,Math.max(0,(time-last)/1000));last=time;const factor=reduced?1:1-Math.exp(-6*elapsed);playerX+=(targetX-playerX)*factor;playerZ+=(targetZ-playerZ)*factor;
+  const w=Math.max(1,Math.round(canvas.clientWidth*Math.min(devicePixelRatio||1,1.6))),h=Math.max(1,Math.round(canvas.clientHeight*Math.min(devicePixelRatio||1,1.6)));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const fov=w/h<1.1?1.03:.73;vp=mul(perspective(fov,w/h,.1,80),view([0,7.0,12.5],[0,.65,-4.5]));gl.uniformMatrix4fv(uVP,false,vp);
+  // Ilha flutuante e três trilhas arredondadas.
+  box(0,-.8,-7,4.8,.55,12,colors.sand);box(0,-.18,-7,4.8,.2,12,colors.grass);box(0,-.08,-7,4.1,.1,11.6,'e9d59d');
+  for(let z=-17;z<6;z+=1.5){for(let i=0;i<3;i++)box(lanes[i],.02,z,1.12,.07,.64,i===1?'f8e7be':'f5ddb0')}
+  for(let side of [-1,1]){for(let i=0;i<5;i++){let z=4-i*4.7;tree(side*(4.05+(i%2)*.3),z, .75+(i%3)*.14);if(i%2===0){flower(side*3.85,z-1,'ff8d99');flower(side*4.27,z-1.2,'ffda54')}}}
+  for(let i=0;i<7;i++){const z=-17-i*2;const x=(i%2?1:-1)*(7+i*.75);sphere(x,-.75,z,2.1,.6,1.35,'eddb9c');sphere(x,-.2,z,1.9,.32,1.2,'83c76b');tree(x,z,1.1)}
+  // Portais tridimensionais coloridos; os números são HTML projetado na cena.
+  lanes.forEach((x,i)=>{const col=gateColors[i],z=-5.1;shadow(x,z,1.08);box(x-1,.92,z,.19,.92,.31,col);box(x+1,.92,z,.19,.92,.31,col);box(x,1.9,z,1.18,.22,.36,col);sphere(x,2.25,z,.42,.42,.42,'fff2b8');for(let side of [-1,1])box(x+side,.1,z,.43,.11,.54,'e7bb76');const label=items[i];if(label){const [px,py]=project(x,1.86,z+.45);label.style.left=px+'%';label.style.top=py+'%'}});
+  // Lumi: personagem raposa de geometria original, com expressão e cauda.
+  let bob=reduced?0:Math.sin(time*.005)*.03;const x=playerX,z=playerZ,y=bob;shadow(x,z,.62);sphere(x,.65+y,z,.48,.62,.39,colors.fox);sphere(x,.77+y,z-.28,.34,.35,.13,colors.cream);sphere(x,1.31+y,z-.06,.52,.44,.43,colors.fox);
+  cone(x-.34,1.83+y,z-.04,.18,.38,.18,'e78845');cone(x+.34,1.83+y,z-.04,.18,.38,.18,'e78845');
+  sphere(x-.34,1.84+y,z-.11,.10,.21,.095,colors.cream);sphere(x+.34,1.84+y,z-.11,.10,.21,.095,colors.cream);
+  sphere(x-.28,.21+y,z+.06,.21,.23,.24,'d8673f');sphere(x+.28,.21+y,z+.06,.21,.23,.24,'d8673f');sphere(x,.74+y,z+.55,.28,.47,.26,colors.fox);sphere(x,.96+y,z+.7,.24,.24,.23,colors.cream);
+  // Mochila da exploradora e cristal luminoso.
+  sphere(x,.89+y,z+.35,.33,.39,.19,'3f92b4');sphere(x,1.04+y,z+.48,.13,.13,.12,'fff2ae');
+  if(celebration){for(let i=0;i<10;i++){let a=i*.628+(reduced?0:time*.001);sphere(x+Math.cos(a)*1.4,1.6+Math.sin(i)*.3,z+Math.sin(a)*1.4,.17,.17,.17,colors.gold)}}
+  raf=requestAnimationFrame(render);
+ }
+ raf=requestAnimationFrame(render);
+ return {reset(options){celebration=false;targetX=playerX=0;targetZ=playerZ=3;labels.replaceChildren();items=options.map(n=>{const e=document.createElement('span');e.className='gate-label';e.textContent=n;labels.append(e);return e})},choose(i,correct){targetX=lanes[i];targetZ=correct?-6:1.3;celebration=correct},celebrate(){celebration=true;targetX=0;targetZ=0;labels.replaceChildren();items=[]},motion(v){reduced=v},pause(v){paused=v;if(v)cancelAnimationFrame(raf);else{last=performance.now();raf=requestAnimationFrame(render)}},destroy(){disposed=true;cancelAnimationFrame(raf);for(const {buffer}of Object.values(meshes))gl.deleteBuffer(buffer);gl.deleteProgram(prog)}};
+}
+
+const $=id=>document.getElementById(id),KEY='mundoAmigos.island3d.v1';
+let progress;try{progress=validateSave(JSON.parse(localStorage.getItem(KEY)))}catch{progress={round:0,stars:0}}
+let q,chosen=false,timer,scene,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(progress))}catch{}}
+try{scene=createScene($('scene'),$('labels'))}catch(e){$('fallback').hidden=false;console.warn('Gráficos 3D indisponíveis:',e.message)}
+function setMotion(){scene?.motion(reduced);$('motion').setAttribute('aria-pressed',String(reduced));$('motion').textContent=reduced?'Animações reduzidas':'Reduzir animações'}
+setMotion();
+function stats(){ $('stars').textContent=`${progress.stars} de ${TOTAL} estrelas`; $('round').textContent=progress.round>=TOTAL?'Aventura concluída':`Fase ${progress.round+1} de ${TOTAL}`; $('bar').style.width=`${progress.round/TOTAL*100}%` }
+function render(focus=false){
+ chosen=false;clearTimeout(timer);stats();$('next').hidden=true;$('choices').replaceChildren();
+ if(progress.round>=TOTAL){$('stage').textContent='PARABÉNS!';$('question').textContent='Ilha conquistada!';$('feedback').textContent=`Você conquistou ${progress.stars} estrelas. Que aventura incrível!`;scene?.celebrate();if(focus)$('question').focus();return}
+ q=question(progress.round);$('stage').textContent=q.op;$('question').textContent=q.prompt;$('feedback').textContent='Escolha a resposta correta para atravessar o portal.';scene?.reset(q.options);
+ q.options.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-label',String(n));b.addEventListener('click',()=>answer(n,i,b));$('choices').append(b)});
+ if(focus)$('question').focus({preventScroll:true});
+}
+function advance(){clearTimeout(timer);render(true)}
+function answer(n,i,b){
+ if(chosen)return;scene?.choose(i,n===q.result);
+ if(n!==q.result){b.classList.add('wrong');$('feedback').textContent='Ainda não! Tente outra resposta.';return}
+ chosen=true;b.classList.add('correct');for(const el of $('choices').children)el.disabled=true;progress.round++;progress.stars++;save();stats();$('feedback').textContent='Acertou! Uma estrela conquistada.';$('next').hidden=false;$('next').focus();if(!reduced)timer=setTimeout(advance,1700)
+}
+$('next').addEventListener('click',advance);
+$('restart').addEventListener('click',()=>{clearTimeout(timer);progress={round:0,stars:0};save();render(true)});
+$('motion').addEventListener('click',()=>{reduced=!reduced;setMotion();if(reduced)clearTimeout(timer);else if(chosen)timer=setTimeout(advance,1700)});
+document.addEventListener('visibilitychange',()=>{scene?.pause(document.hidden);if(document.hidden)clearTimeout(timer);else if(chosen&&!reduced)timer=setTimeout(advance,1700)});
+render();
+</script>
+</body></html>
