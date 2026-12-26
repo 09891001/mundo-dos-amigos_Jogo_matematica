@@ -60,7 +60,7 @@ function makeGraphics(canvas){
 
  let vp;
  let usedMesh=null;const colorCache=new Map();gl.enableVertexAttribArray(attrP);gl.enableVertexAttribArray(attrN);function draw(k,x,y,z,sx,sy,sz,h,ry=0){const m=meshes[k];if(usedMesh!==m){usedMesh=m;gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);gl.vertexAttribPointer(attrP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(attrN,3,gl.FLOAT,false,24,12)}let col=colorCache.get(h);if(!col){col=new Float32Array(rgb(h));colorCache.set(h,col)}gl.uniformMatrix4fv(uM,false,model(x,y,z,sx,sy,sz,ry));gl.uniform3fv(uC,col);gl.drawArrays(gl.TRIANGLES,0,m.count)}
- function begin(){const w=Math.max(1,Math.round(canvas.clientWidth*Math.min(devicePixelRatio||1,1.5))),h=Math.max(1,Math.round(canvas.clientHeight*Math.min(devicePixelRatio||1,1.5)));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);vp=mul(perspective(w/h<.85?1.02:.82,w/h,.1,100),view([0,5.8,9],[0,.4,-10]));gl.uniformMatrix4fv(uVP,false,vp)}
+ function begin(){const w=Math.max(1,Math.round(canvas.clientWidth*Math.min(devicePixelRatio||1,1.5))),h=Math.max(1,Math.round(canvas.clientHeight*Math.min(devicePixelRatio||1,1.5)));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const aspect=w/h,vertical=Math.max(1.05,2*Math.atan(.57/aspect));vp=mul(perspective(vertical,aspect,.1,100),view([0,5.8,9],[0,.4,-10]));gl.uniformMatrix4fv(uVP,false,vp)}
  function project(x,y,z){const v=[x,y,z,1],p=[0,0,0,0];for(let r=0;r<4;r++)for(let k=0;k<4;k++)p[r]+=vp[k*4+r]*v[k];return [(p[0]/p[3]+1)*50,(1-p[1]/p[3])*50]}
  return {draw,begin,project};
 }
