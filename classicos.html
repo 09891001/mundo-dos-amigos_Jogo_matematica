@@ -12,7 +12,123 @@
  <link rel="apple-touch-icon" href="./img/icon-192.png">
  <link rel="icon" href="./favicon.ico">
  <link rel="stylesheet" href="./releases/2.5.0/app.css">
-<link rel="stylesheet" href="./releases/2.5.0/adventures.css"><link rel="stylesheet" href="./releases/2.5.0/characters.css"><link rel="stylesheet" href="./releases/2.5.0/simple-home.css"><style>.profile-control{display:none!important}.child-back{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:14px;background:#2d796e;color:#fff;font-weight:800;text-decoration:none;margin:8px 0 12px}</style></head>
+<link rel="stylesheet" href="./releases/2.5.0/adventures.css"><link rel="stylesheet" href="./releases/2.5.0/characters.css"><link rel="stylesheet" href="./releases/2.5.0/simple-home.css"><style>.profile-control{display:none!important}.child-back{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:14px;background:#2d796e;color:#fff;font-weight:800;text-decoration:none;margin:8px 0 12px}</style><style>
+/* 3.6 — acabamento comum para o catálogo clássico; preserva controles e estados originais. */
+body[data-route="home"] .shell{padding-inline:12px}
+body[data-route="home"] .topbar{min-height:49px}
+body[data-route="home"] .child-back{justify-content:flex-start;width:max-content;padding-inline:14px;min-height:40px;margin:4px 0 9px;border:0;background:#fff9ec;color:#285e63;box-shadow:0 3px #b2d4cf}
+body[data-route="home"] #main .simple-home-head{margin:5px 0 12px}
+body[data-route="home"] .atlas{box-shadow:0 5px #99b8ca;border:2px solid #f1fbff}.atlas small{display:none}
+body[data-route="home"] .regions{flex-wrap:wrap;justify-content:center;overflow:visible;padding:3px 1px;gap:7px;margin:9px 0 6px}
+body[data-route="home"] .regions::-webkit-scrollbar{display:none}
+body[data-route="home"] .regions button{flex:none;min-height:43px;padding:8px 13px;border-radius:16px;white-space:nowrap}
+body[data-route="home"] .archipelago{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:7px}
+body[data-route="home"] .archipelago button{background:#fffdf4!important;border:0!important;border-radius:21px!important;box-shadow:0 4px #bad0c5!important;color:#27495d!important;min-height:141px!important;padding:0;overflow:hidden;transition:transform .12s,box-shadow .12s}
+body[data-route="home"] .archipelago button>i{height:auto!important;aspect-ratio:16 / 9;background:#daeddf;border-radius:0!important;overflow:hidden;display:block}
+body[data-route="home"] .archipelago button>i canvas{width:100%;height:100%;display:block;object-fit:cover}
+body[data-route="home"] .archipelago button>b{font-size:clamp(13px,3.6vw,17px);line-height:1.14;padding:9px 8px 10px;min-height:42px;display:grid;place-items:center}
+body[data-route="home"] .archipelago button:active{transform:scale(.97);box-shadow:0 1px #bad0c5!important}
+body[data-route="island"] .topbar,body[data-route="island"] .child-back,body[data-route="island"] .footer{display:none}
+body[data-route="island"] .shell{padding-top:max(9px,env(safe-area-inset-top));padding-inline:12px}
+body[data-route="island"] .isle.world{position:relative;background:#fffaf0;border:0;border-radius:26px;box-shadow:0 6px #bacfc3;padding:15px;margin:0 auto;max-width:840px}
+body[data-route="island"] .isle.world .islandNav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 9px}
+body[data-route="island"] .isle.world .islandNav button{border:0;background:#edf7ec;color:#28596a;box-shadow:0 3px #b9d7cb;min-height:41px;border-radius:15px;padding:7px 12px}
+body[data-route="island"] .isle.world h1{font-size:clamp(20px,5.4vw,31px);letter-spacing:-.025em;line-height:1.14;margin:9px 0 12px}
+body[data-route="island"] .isle.world .stage{isolation:isolate;border-radius:24px;overflow:hidden;max-width:100%}
+body[data-route="island"] .isle.world .stage>canvas,body[data-route="island"] .isle.world .stage>svg{border-radius:23px;box-shadow:0 4px #c2d5ca}
+body[data-route="island"] .isle.world .sceneText{font-size:clamp(15px,3.9vw,20px);line-height:1.36}
+body[data-route="island"] .isle.world .offers button,body[data-route="island"] .isle.world .gamebar button:not(.plate){border:0;border-radius:17px;background:linear-gradient(#76bfae,#357f79);color:white;box-shadow:0 4px #2b6968;min-height:46px;font-weight:850}
+body[data-route="island"] .isle.world .offers button:active,body[data-route="island"] .isle.world .gamebar button:active{transform:translateY(2px);box-shadow:0 1px #2b6968}
+body[data-route="island"] .isle.world .offers button:disabled,body[data-route="island"] .isle.world .gamebar button:disabled{opacity:.58;transform:none}
+body[data-route="island"] .isle.world .feedbackLine{min-height:22px;margin:6px 0;color:#386d65}
+body[data-route="island"] .classic-care-art{width:100%;height:auto;max-height:48svh;object-fit:contain;display:block}
+@media(min-width:750px){body[data-route="home"] .archipelago{grid-template-columns:repeat(4,minmax(0,1fr))}.archipelago button>i{aspect-ratio:16/9}body[data-route="home"] .regions{justify-content:center}}
+@media(orientation:landscape) and (max-height:520px){body[data-route="island"] .isle.world{padding:7px 12px;gap:3px 12px}body[data-route="island"] .isle.world .islandNav{margin:0}body[data-route="island"] .isle.world h1{margin:0;font-size:19px}body[data-route="island"] .isle.world .sceneText{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.archipelago button{transition:none}}
+</style>
+<script>
+/* Ilustrações originais, produzidas para o Mundo dos Amigos. Não usam emojis, imagens externas ou recursos de jogos comerciais. */
+(function(){
+'use strict';
+const families=[
+ ['Pizzaria da Divisão','Fazenda da Soma','Piratas da Subtração','Fábrica da Multiplicação','Tabuada Espacial','Mercado','Castelo das Frações','Estação das Horas','Geometria','Problemas da ilha','Trem das Sequências','Laboratório'],
+ ['Corrida da Serra','Salto da Lumi','Rali do Sol','Órbita Lunar','Recife Azul','Mapa do Tesouro'],
+ ['Blocos 3D','Pintar','Desenho livre','Oficina de carros','Minha casa','Meu personagem'],
+ ['Meu cachorro','Fazendinha','Minha cidade','Cozinha','Parque','Hospital dos bichos'],
+ ['Memória','Quebra-cabeça','Mosaico mágico','Labirinto','Pares de cores','Balões']
+];
+const colorSets=[['#ffeab7','#f2a777','#d78d65'],['#bde5fa','#6fbbb6','#659e82'],['#e9e2fa','#b4a8db','#9b90c2'],['#d4f1c9','#82bf99','#69aa83'],['#ccecf7','#a8c3e7','#8aafc9']];
+function paint(canvas,key){
+ const c=canvas.getContext('2d');if(!c)return false;
+ const group=families.findIndex(f=>f.includes(key));if(group<0)return false;const idx=families[group].indexOf(key),pal=colorSets[group];
+ canvas.width=320;canvas.height=180;
+ function ell(x,y,rx,ry,col){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=col;c.fill()}
+ function poly(p,col){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=col;c.fill()}
+ function rr(x,y,w,h,r,col){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fillStyle=col;c.fill()}
+ function grad(y,h,a,b){let g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+ function line(p,col,w=6){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.stroke()}
+ function star(x,y,r,col){poly(Array.from({length:10},(_,i)=>{let a=i*Math.PI/5-Math.PI/2,k=i%2?r*.44:r;return [x+Math.cos(a)*k,y+Math.sin(a)*k]}),col)}
+ function cloud(x,y,k){ell(x,y,29*k,9*k,'#ffffffb9');ell(x-10*k,y-9*k,13*k,12*k,'#ffffffb9');ell(x+7*k,y-10*k,16*k,14*k,'#ffffffb9')}
+ function shadow(x,y,rx=48){ell(x,y,rx,9,'#2b4c5b26')}
+ function text(s,x,y,size,color='#254855'){c.font='900 '+size+'px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.fillText(s,x,y)}
+ function apple(x,y,k=1){ell(x,y+28*k,27*k,5*k,'#8b4b4d22');ell(x-12*k,y,19*k,26*k,grad(y-26*k,52*k,'#ff9283','#d84f61'));ell(x+12*k,y,19*k,26*k,grad(y-26*k,52*k,'#ff9886','#d94c61'));ell(x-15*k,y-10*k,7*k,11*k,'#ffd1a2a6');line([[x,y-21*k],[x+3*k,y-34*k]],'#8e5c40',4*k);ell(x+12*k,y-32*k,13*k,6*k,'#78b66e')}
+ function block(x,y,w,h,col,side){poly([[x,y],[x+13,y-12],[x+w+13,y-12],[x+w,y]],'#fff4cf');poly([[x+w,y],[x+w+13,y-12],[x+w+13,y+h-10],[x+w,y+h]],side);rr(x,y,w,h,8,col);for(let i=0;i<3;i++)ell(x+15+i*(w-24)/3,y-8,7,4,side)}
+ function coin(x,y){ell(x,y,22,25,'#d58b35');ell(x-3,y-3,22,24,grad(y-28,54,'#fff4a3','#f2ba4c'));ell(x-3,y-3,14,17,'#ffd468');star(x-3,y-3,10,'#fff5be')}
+ function pizza(x,y){shadow(x,y+55,65);ell(x,y+3,64,62,'#cf8145');ell(x,y-4,64,61,grad(y-65,122,'#ffeeb0','#eab45d'));ell(x,y-4,54,51,'#f8d37c');for(let i=0;i<7;i++){let a=i*2.4;ell(x+Math.cos(a)*34,y+Math.sin(a)*30,10,10,'#d95e55');ell(x+Math.cos(a)*34-2,y+Math.sin(a)*30-2,6,6,'#ee8a72')}for(let i=0;i<6;i++){let a=i*Math.PI/3;line([[x,y-4],[x+Math.cos(a)*57,y-4+Math.sin(a)*57]],'#fff2b7',2)}}
+ function rocket(x,y){shadow(x,y+67,47);poly([[x-22,y+28],[x-38,y+53],[x-18,y+49],[x-7,y+31]],'#dd6c68');poly([[x+22,y+28],[x+38,y+53],[x+18,y+49],[x+7,y+31]],'#dd6c68');poly([[x,y+63],[x-10,y+37],[x+10,y+37]],'#edb453');rr(x-25,y-35,50,80,23,grad(y-35,80,'#fff7e9','#aed6e6'));poly([[x-25,y-24],[x,y-69],[x+25,y-24]],'#e77f73');ell(x,y-9,14,14,'#507fa7');ell(x-3,y-13,6,6,'#d7f1fa')}
+ function robot(x,y){shadow(x,y+54,49);rr(x-31,y+3,62,43,12,grad(y,46,'#b5dfe1','#56a6b9'));rr(x-44,y-45,88,58,16,grad(y-45,58,'#d9f4f4','#74c0c4'));rr(x-32,y-35,64,35,12,'#375e78');for(let dx of [-15,15])ell(x+dx,y-17,7,8,'#bdeefe');line([[x,y-46],[x,y-59]],'#54748e',5);ell(x,y-62,8,8,'#f6c96a');for(let dx of [-41,41])rr(x+dx-8,y+8,16,30,6,'#8fbfda');rr(x-11,y+17,22,13,5,'#f6cd72')}
+ function car(x,y,col='#e77d6e'){shadow(x,y+39,77);rr(x-76,y-4,152,44,16,grad(y-5,45,col,'#b96669'));poly([[x-54,y-4],[x-26,y-38],[x+34,y-38],[x+61,y-4]],col);poly([[x-42,y-6],[x-22,y-29],[x-2,y-29],[x-2,y-6]],'#ddf3f8');poly([[x+5,y-6],[x+5,y-29],[x+29,y-29],[x+48,y-6]],'#ddf3f8');for(let dx of [-45,45]){ell(x+dx,y+32,20,20,'#355067');ell(x+dx,y+32,11,11,'#b7d1d2')}rr(x-71,y+9,17,10,4,'#ffedb0');rr(x+56,y+9,15,10,4,'#ffedb0')}
+ function house(x,y,k=1){shadow(x,y+56*k,57*k);rr(x-50*k,y-4*k,100*k,58*k,6*k,grad(y,58*k,'#fff1ce','#edbf94'));poly([[x-59*k,y],[x,y-62*k],[x+59*k,y]],'#d97670');rr(x-12*k,y+20*k,24*k,34*k,5*k,'#699da2');for(let dx of [-31,31]){rr(x+dx*k-12*k,y+9*k,24*k,22*k,5*k,'#a6dce9');line([[x+dx*k,y+12*k],[x+dx*k,y+28*k]],'#fffced',2*k)}}
+ function animal(x,y,type){let base=type==='dog'?'#bc865f':type==='cow'?'#f8f1de':type==='fox'?'#efa36c':'#dba1b1';shadow(x,y+55,51);ell(x,y+22,36,40,base);if(type==='dog'){ell(x-37,y-22,17,33,'#92684e');ell(x+37,y-22,17,33,'#92684e')}else if(type==='cow'){ell(x-36,y-35,18,13,'#b38a79');ell(x+36,y-35,18,13,'#b38a79')}else{poly([[x-43,y-18],[x-46,y-65],[x-11,y-43]],base);poly([[x+43,y-18],[x+46,y-65],[x+11,y-43]],base)}ell(x,y-13,44,40,base);ell(x,y+7,33,22,'#fff3dc');if(type==='cow')ell(x-28,y-23,16,13,'#7e6b66');for(let dx of [-16,16]){ell(x+dx,y-22,6,8,'#28475b');ell(x+dx-2,y-25,2,2,'#fff')}ell(x,y-3,8,6,'#395160');line([[x-7,y+10],[x,y+13],[x+7,y+10]],'#815e59',3);if(type==='cow'){ell(x,y+7,30,17,'#e9a3a5');for(let dx of [-9,9])ell(x+dx,y+7,3,4,'#956b70')}}
+ function fish(x,y,col='#63bdd4'){shadow(x,y+44,60);poly([[x-42,y],[x-80,y-32],[x-76,y+32]],col);ell(x,y,52,36,grad(y-36,72,'#b9e9ed',col));ell(x+27,y-7,9,10,'#fff');ell(x+30,y-7,4,5,'#2b536b');line([[x+33,y+12],[x+42,y+9]],'#356e85',3);star(x-12,y,13,'#fff3c1')}
+ function balloon(x,y,col){line([[x,y+38],[x-6,y+53],[x+5,y+66]],'#64908f',3);ell(x,y,31,38,col);ell(x-12,y-14,10,15,'#ffffff59');poly([[x-4,y+33],[x-10,y+43],[x+9,y+43]],col)}
+ function card(x,y,col,s){rr(x-37,y-49,74,98,13,col);rr(x-30,y-42,60,84,10,'#fff8e4');star(x,y,19,s)}
+ function clock(x,y){shadow(x,y+59,57);ell(x,y,58,58,'#c27a59');ell(x,y-5,58,58,'#f5cf79');ell(x,y-5,47,47,'#fffbeb');for(let a=0;a<12;a++){let r=a*Math.PI/6;ell(x+Math.cos(r)*37,y-5+Math.sin(r)*37,3,3,'#7296a4')}line([[x,y-5],[x+20,y-20]],'#335c73',7);line([[x,y-5],[x,y-37]],'#335c73',5);ell(x,y-5,5,5,'#e89970')}
+ function pencil(x,y,col){c.save();c.translate(x,y);c.rotate(.53);rr(-12,-64,24,105,6,col);poly([[-12,41],[12,41],[0,63]],'#e9bd85');poly([[-4,55],[4,55],[0,63]],'#435a67');rr(-12,-64,24,20,6,'#e99dad');c.restore()}
+ function map(x,y){shadow(x,y+55,73);poly([[x-75,y-46],[x-23,y-56],[x+25,y-44],[x+75,y-56],[x+75,y+47],[x+25,y+57],[x-23,y+41],[x-75,y+52]],'#fff0c6');line([[x-59,y+20],[x-29,y-20],[x+8,y+12],[x+42,y-17]],'#bc9c72',5);line([[x+42,y-28],[x+62,y-10]],'#d56c66',7);line([[x+62,y-28],[x+42,y-10]],'#d56c66',7)}
+ function mosaic(x,y){let cols=['#f2c370','#9bd6b5','#b6aae0','#ed9ca9'];shadow(x,y+59,69);rr(x-65,y-60,130,119,15,'#8e88c4');for(let i=0;i<9;i++)rr(x-54+(i%3)*37,y-49+Math.floor(i/3)*37,31,31,6,cols[(i*7+idx)%4]);}
+ c.fillStyle=grad(0,180,pal[0],pal[1]);c.fillRect(0,0,320,180);ell(246,31,31,31,'#fff9d58c');cloud(47,30,.8);cloud(275,68,.7);poly([[0,151],[44,115],[105,143],[176,107],[240,136],[320,101],[320,180],[0,180]],pal[2]);ell(160,170,160,26,'#ffffff24');
+ if(group===0){switch(idx){
+ case 0:pizza(160,89);break;
+ case 1:apple(112,89,1.1);apple(190,99,1);break;
+ case 2:shadow(160,143,65);rr(105,82,110,57,12,'#b57553');rr(101,64,118,32,15,'#e4b16d');rr(152,83,18,24,5,'#ffe18e');coin(117,129);coin(202,137);break;
+ case 3:robot(160,89);break;
+ case 4:rocket(160,84);star(235,48,16,'#fff5bc');break;
+ case 5:shadow(160,143,68);rr(103,85,114,57,14,'#ca9968');rr(97,77,126,13,6,'#f4d393');apple(129,71,.72);apple(183,67,.78);break;
+ case 6:shadow(160,145,62);ell(160,127,64,19,'#d38d73');rr(99,63,122,64,14,'#e4ac8e');ell(160,64,61,21,'#fff4d8');line([[160,46],[160,82]],'#d89681',4);line([[106,64],[213,64]],'#d89681',4);star(160,63,15,'#e6bb68');break;
+ case 7:clock(160,85);break;
+ case 8:shadow(160,144,75);rr(79,71,51,59,8,'#efc674');ell(167,91,32,32,'#77c1a8');poly([[224,52],[265,121],[185,121]],'#b6a7dc');break;
+ case 9:rr(84,48,76,92,13,'#f7edca');rr(160,48,76,92,13,'#fff7e5');line([[160,51],[160,141]],'#b59373',4);for(let y of [73,91,109]){line([[101,y],[142,y]],'#95c4b6',4);line([[177,y],[220,y]],'#d6a2a1',4)}star(122,64,10,'#eec96b');break;
+ case 10:shadow(160,138,101);for(let i=0;i<3;i++){rr(58+i*68,74,61,48,9,['#e1a370','#83c2a8','#b7a5d9'][i]);for(let x of [73,104])ell(x+i*68,125,11,11,'#465a6c');text(String(i+1),89+i*68,98,25,'#fff9de')}break;
+ case 11:shadow(160,145,56);rr(144,34,32,62,8,'#dbeff6');poly([[145,77],[101,135],[219,135],[176,77]],'#d1e8ec');poly([[135,92],[111,129],[209,129],[185,92]],'#88cab4');ell(145,109,9,9,'#fff9d8');ell(174,94,6,6,'#fff9d8');break;
+ }}else if(group===1){switch(idx){case 0:poly([[136,83],[185,83],[292,180],[27,180]],'#6c8291');line([[160,99],[160,160]],'#fff2c0',5);car(160,111);break;case 1:shadow(188,151,75);rr(80,139,160,24,12,'#a5cc98');animal(160,82,'fox');star(230,50,17,'#fff1b4');break;case 2:car(160,110,'#eaa66a');star(241,44,20,'#fff4bb');break;case 3:ell(225,46,31,32,'#f0ce87');rocket(146,85);break;case 4:fish(164,93);for(let j=0;j<3;j++){ell(235+j*15,37-j*9,7,7,'#ecfeffb8')}break;case 5:map(160,90);break}}
+ else if(group===2){switch(idx){case 0:block(87,99,68,35,'#f2c377','#d69b57');block(158,99,68,35,'#91c9b2','#609f8e');block(123,48,68,35,'#e6a3bc','#c27f9f');break;case 1:shadow(160,144,71);ell(145,94,65,48,'#fff3d1');for(let [x,y,h] of [[117,70,'#e58e9f'],[159,59,'#f1c66a'],[187,87,'#79bfa4'],[166,117,'#8da8db']])ell(x,y,13,13,h);pencil(213,91,'#a995d1');break;case 2:rr(86,43,141,104,12,'#fffced');star(142,86,27,'#ecc16e');pencil(207,91,'#80baa9');break;case 3:car(160,106,'#7fb8cd');break;case 4:house(160,92);break;case 5:animal(160,84,'cat');break}}
+ else if(group===3){switch(idx){case 0:animal(160,88,'dog');break;case 1:animal(160,86,'cow');break;case 2:house(105,99,.68);house(212,83,.85);break;case 3:shadow(160,147,68);ell(160,107,69,45,'#fff4d7');ell(160,103,58,35,'#b4d9a1');for(let i=0;i<6;i++)ell(118+i*16,99+(i%2)*15,11,10,['#e9977c','#ded482','#7dbd99'][i%3]);break;case 4:shadow(160,149,67);line([[126,143],[160,69],[194,143]],'#b18371',9);ell(160,75,57,57,'#e6b77b');ell(160,75,47,47,'#eef8df');for(let i=0;i<6;i++){let a=i*Math.PI/3;line([[160,75],[160+Math.cos(a)*51,75+Math.sin(a)*51]],'#9dafac',3);rr(150+Math.cos(a)*51,65+Math.sin(a)*51,20,20,5,['#e29bab','#87bae0','#f3ce75'][i%3])}break;case 5:animal(144,89,'cat');rr(204,85,49,44,8,'#fff4dd');rr(223,92,10,29,2,'#dc7c77');rr(213,102,30,10,2,'#dc7c77');break}}
+ else{switch(idx){case 0:card(128,88,'#9bc7ae','#edc56d');card(190,98,'#b2a7d6','#edc56d');break;case 1:mosaic(160,90);rr(145,76,31,31,6,'#fcf1ca');break;case 2:mosaic(160,90);break;case 3:shadow(160,150,65);rr(93,35,134,124,15,'#f3f5d6');for(let p of [[[112,49],[112,135],[151,135]],[[131,49],[205,49],[205,98],[165,98]],[[150,68],[150,116],[186,116],[186,139]],[[225,72],[186,72],[186,89]]])line(p,'#6daea2',9);star(207,144,11,'#dba956');break;case 4:for(let [x,y,col] of [[125,67,'#e58e9b'],[195,67,'#e8be69'],[125,124,'#e58e9b'],[195,124,'#e8be69']]){ell(x,y,25,25,col);ell(x-7,y-9,7,9,'#fff8d977')}break;case 5:balloon(113,78,'#eaa2b3');balloon(172,69,'#f0c46f');balloon(224,93,'#8fc6d9');break}}
+ return true;
+}
+function polish(){
+ const main=document.querySelector('#main');if(!main)return;
+ for(const button of main.querySelectorAll('.archipelago button')){
+  const art=button.querySelector('i[aria-hidden="true"]');if(!art||art.querySelector('canvas'))continue;
+  const name=button.getAttribute('aria-label'),c=document.createElement('canvas');c.setAttribute('aria-hidden','true');
+  if(paint(c,name))art.replaceChildren(c);
+ }
+ // The original care missions had a single emoji as their whole playfield. Replace only that static decoration.
+ const title=main.querySelector('.isle.world h1')?.textContent?.trim();if(['Meu cachorro','Fazendinha','Cozinha','Hospital dos bichos'].includes(title)){
+  const stage=main.querySelector('.isle.world .stage');const art=stage?.firstElementChild;
+  if(art?.tagName==='DIV'&&!art.children.length&&!art.classList.contains('classic-care-art')){
+   const canvas=document.createElement('canvas');canvas.className='classic-care-art';canvas.setAttribute('aria-hidden','true');
+   if(paint(canvas,title))art.replaceWith(canvas);
+  }
+ }
+}
+function start(){const main=document.querySelector('#main');if(!main)return;polish();let pending=false;new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;polish()})}}).observe(main,{childList:true,subtree:true})}
+if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()}
+if(typeof module!=='undefined')module.exports={paint,families};
+})();
+</script>
+</head>
 <body>
  <a class="skip" href="#main">Pular para o conteúdo</a>
  <div class="shell">
