@@ -90,7 +90,47 @@ html,body{background:#f1f6ed;color:#264660}.app{max-width:1020px;padding:max(12p
 .app[data-world="builder"] .sub{font-size:13px;margin-bottom:9px}.app[data-world="builder"] .notice{margin:7px 0;min-height:20px}.app[data-world="builder"] .controls{margin-top:7px}
 }
 .piece,.tool,#sortObject .shape{touch-action:none;cursor:grab}.drag-ghost{position:fixed!important;z-index:9999;pointer-events:none!important;transform:translate(-50%,-72%) rotate(-4deg)!important;filter:drop-shadow(0 9px 6px #294a5b55);opacity:.94;margin:0!important;transition:none!important}.drag-source{opacity:.45}.drag-target{outline:3px solid #53b99c!important;outline-offset:-2px}
-</style><script src="./world-music.js"></script></head><body><main class="app" id="app"></main><section class="modal" id="modal" hidden><div class="winbox"><div class="badge-star">✦ ✦ ✦</div><h2 id="winTitle">Muito bem!</h2><p id="winDesc"></p><button id="winNext" class="action">Continuar</button><button id="winHome" class="action muted">Voltar ao início</button></div></section><script>// Geometria original, sem bibliotecas externas. WebGL 1 com renderização perspectiva.
+.orchard{background:linear-gradient(#bce7ef,#fff4ce 76%,#9fcf92 77%);border-radius:24px;min-height:172px;display:grid;place-items:center;margin:14px 0;color:#19465a;font-size:92px;font-weight:950}
+.fruitset{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 6px;justify-items:center;max-width:165px;margin:auto;padding:15px 4px}
+.apple{position:relative;width:clamp(25px,7vw,42px);aspect-ratio:1.05;border-radius:48% 48% 54% 54%;background:radial-gradient(circle at 28% 24%,#ffe2ba 5%,#ff8370 11%,#ed5351 55%,#ad3642);box-shadow:0 4px 0 #71374729}
+.apple:before{content:"";position:absolute;right:10%;top:-23%;background:#318063;width:40%;height:28%;border-radius:100% 0}
+.baskets{display:flex;gap:10px;margin:18px 0}
+.baskets button{min-width:0;flex:1;border:3px solid white;border-radius:19px;color:#164c50;background:linear-gradient(#fff9e3,#ffd795);box-shadow:0 5px #bf8649;padding:8px 2px;font-size:38px;font-weight:900}
+.baskets button:active{transform:translateY(3px)}
+.baskets button.good{background:#b9ebbc;box-shadow:0 5px #478675}
+.baskets button:focus-visible{outline:4px solid #344581}
+ .game-card canvas{aspect-ratio:1.25;object-position:50% 47%}
+.hero-picture{object-position:50% 39%}
+.pond-scene:before,.orchard:before,.meadow:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background-image:url("./img/lumi-worlds.png");background-size:410% 410%;background-position:66.2% 99.55%}
+.pond-scene .weed,.pond-scene .rock,.pond-scene .sand{display:none}
+.orchard,.meadow{position:relative;isolation:isolate;border-radius:22px;overflow:hidden}
+.orchard:before{background-position:33.6% 99.55%}
+.meadow:before{background-position:99.55% 99.55%;opacity:.48}
+.orchard{min-height:clamp(205px,34dvh,330px)}
+.orchard .fruitset{background:#fff9e9dc;border:4px solid #fff;border-radius:24px;padding:18px 12px}
+.picker{width:76px;height:82px;display:grid;place-items:center;border:4px solid #fff8dd;border-radius:18px;color:white;font-size:54px;background:linear-gradient(#48bdb4,#176662);box-shadow:0 6px #164d4c;touch-action:none;cursor:grab}
+.baskets button{min-height:67px;border-radius:9px 9px 26px 26px;background:repeating-linear-gradient(0deg,#ffdb98 0 8px,#edb168 8px 11px);text-shadow:0 1px 2px white}
+.baskets button .fruitset{grid-template-columns:repeat(3,minmax(0,1fr));padding:9px 3px;gap:10px 2px}
+.baskets .apple{width:min(100%,36px)}
+.meadow .baskets{min-height:190px;align-items:end;padding:7px}
+.meadow button{min-height:160px}
+.meadow .fruitset{background:#fff4cb;border-radius:14px}
+.pickable{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.pickable button{display:grid;place-items:center;touch-action:none;background:#ffffffe6;border:0;border-radius:50%;width:51px;height:51px;box-shadow:0 4px #50764a66}
+.pickable button:disabled{visibility:hidden}
+.pickable .apple{width:33px}
+.harvest{display:flex;justify-content:center;align-items:center;gap:6px;min-height:70px;border-radius:12px 12px 32px 32px;border:4px solid #e8a650;background:repeating-linear-gradient(#ffe5a8 0 8px,#efc584 8px 11px)}
+.harvest .apple{width:clamp(22px,7vw,34px)}
+@media(prefers-reduced-motion:no-preference){
+ .game-card:active{transform:scale(.97)}
+ .harvest .apple:last-child{animation:dropIn .32s ease-out}
+ @keyframes dropIn{from{transform:translateY(-52px) rotate(25deg)}}
+ .panel{animation:arrive .22s ease-out}
+ @keyframes arrive{from{opacity:.6;transform:translateY(6px)}}
+}
+</style><script src="./world-music.js"></script></head><body><main class="app" id="app"></main><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="winTitle" aria-describedby="winDesc" hidden><div class="winbox"><div class="badge-star">✦ ✦ ✦</div><h2 id="winTitle">Muito bem!</h2><p id="winDesc"></p><button id="winNext" class="action">Continuar</button><button id="winHome" class="action muted">Voltar ao início</button></div></section><script>// Geometria original, sem bibliotecas externas. WebGL 1 com renderização perspectiva.
 const V=(x,y,z)=>[x,y,z], sub=(a,b)=>a.map((x,i)=>x-b[i]), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>{const d=Math.hypot(...a)||1;return a.map(x=>x/d)};
 const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o};
 const perspective=(f,asp,n,fz)=>{const t=1/Math.tan(f/2);return new Float32Array([t/asp,0,0,0,0,t,0,0,0,0,(fz+n)/(n-fz),-1,0,0,2*fz*n/(n-fz),0])};
@@ -157,7 +197,21 @@ function obstacleNew(level){return {level,distance:0,lane:1,x:0,hop:0,slow:0,sta
 function obstacleTick(s,dt){if(s.finished)return;dt=clamp(dt,0,.06);s.x+=(s.lane-1-s.x)*Math.min(1,dt*12);s.hop=Math.max(0,s.hop-dt);s.slow=Math.max(0,s.slow-dt);let old=s.distance;s.distance+=dt*(s.calm?4:6)*(s.slow>0?.45:1);for(let [at,lane] of obstacleLevels[s.level])if(old<at&&s.distance>=at&&!s.processed.has(at)){s.processed.add(at);if(Math.abs(s.x-(lane-1))<.35&&!(s.hop>.12&&s.hop<.68)){s.hit++;s.slow=1}else s.stars++}if(s.distance>=35)s.finished=true}
 
 // Ilustrações originais, desenhadas localmente, sem imagens de jogos comerciais.
+const atlas=new Image();
+const tiles=['run','platform','obstacle','balloon','puzzle','sort','builder','memory','fish','orchard','island','classic','hero'];
+function applyAtlas(canvas,kind){
+ const id=tiles.indexOf(kind);
+ if(id<0||!atlas.naturalWidth)return false;
+ const w=atlas.naturalWidth/4,h=atlas.naturalHeight/4;
+ canvas.width=Math.round(w)-6;canvas.height=Math.round(h)-6;
+ canvas.getContext('2d').drawImage(atlas,id%4*w+3,Math.floor(id/4)*h+3,w-6,h-6,0,0,canvas.width,canvas.height);
+ return true;
+}
+atlas.onload=()=>app.querySelectorAll('.game-card canvas,#heroArt').forEach(c=>applyAtlas(c,c.dataset.art||'hero'));
+atlas.src='./img/lumi-worlds.png';
 function drawArt(canvas,kind){
+ if(applyAtlas(canvas,kind))return;
+
  const c=canvas.getContext('2d');if(!c)return;canvas.width=420;canvas.height=260;const W=420,H=260;
  const fill=(color)=>{c.fillStyle=color;c.fill()};
  function rr(x,y,w,h,r,color){c.beginPath();r=Math.min(r,w/2,h/2);if(c.roundRect)c.roundRect(x,y,w,h,r);else{c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}fill(color)}
@@ -180,6 +234,11 @@ function drawArt(canvas,kind){
  if(kind.startsWith('icon-')){let k=kind.slice(5);c.fillStyle='#fff2d8';c.fillRect(0,0,W,H);if(k==='fox')fox(210,126,1.55);else if(k==='tree')tree(210,204,2.35);else if(k==='house')house(210,202,2.6);else if(k==='flower')flower(210,200,4);else if(k==='gem')gem(210,126,3.8);else star(210,126,82,'#e9b45a')
  }else if(kind==='memory'){for(let i=0;i<4;i++){let x=84+i%2*135,y=32+Math.floor(i/2)*103;rr(x,y+5,119,95,17,'#9a94bd66');rr(x,y,119,95,17,i%2?'#72b8a6':'#fff4d9');if(i%2)star(x+59,y+49,28,'#ffdf88');else if(i===0)fox(x+59,y+45,.57);else gem(x+59,y+48,1.56)}}
  else if(kind==='balloon'){for(let i=0;i<5;i++){let x=62+i*75,y=[130,89,122,76,141][i],col=['#f39aa4','#f8d077','#93cfb2','#a4c6ee','#c4a4e4'][i];c.strokeStyle='#789aab';c.lineWidth=2;c.beginPath();c.moveTo(x,y+48);c.bezierCurveTo(x-15,y+68,x+16,y+81,x-2,y+100);c.stroke();ell(x,y,34,45,col);ell(x-11,y-15,10,18,'#fff9');poly([[x,y+41],[x-8,y+51],[x+8,y+51]],col)}star(210,46,17,'#fff4c5');star(351,64,9,'#fff4c5')}
+ else if(kind==='orchard'){
+ land(8,170,408,62);tree(106,200,2);fox(295,148,1.14);
+ for(const [x,y] of [[78,93],[128,89],[106,128]]){ell(x,y,18,18,'#e95550');ell(x-6,y-7,4,4,'#ffe1c0')}
+ c.fillStyle='#234961';c.font='900 58px sans-serif';c.fillText('3',188,111)
+ }
  else if(kind==='fish'){for(let i=0;i<3;i++){let x=86+i*121,y=i%2?170:108,col=['#f0bc64','#e496aa','#78bd90'][i];poly([[x-49,y-29],[x-10,y],[x-49,y+29]],col);ell(x+8,y,53,35,col);ell(x+35,y-9,7,7,'#264660');ell(x+36,y-11,2.5,2.5,'white');star(x,y,17,'#fff2cf');ell(x-17,y-15,24,9,'#ffffff45')}for(let i=0;i<8;i++)ell(30+i*53,28+(i%3)*64,5+i%3*3,5+i%3*3,'#ffffffb5')}
  else if(kind==='hero'||kind==='run'||kind==='obstacle'||kind==='island'){
   ell(210,228,260,65,'#85c8b2');ell(65,220,135,55,'#a9d997');ell(364,213,140,75,'#90c887');
@@ -248,11 +307,11 @@ function renderMemory(){shell('<h2>Encontre os pares!</h2><p class="sub">Vire du
 function paintMemory(){let s=state;$('memoryScore').textContent=s.matched.size/2+' de '+s.cards.length/2+' pares';$('memoryGrid').innerHTML=s.cards.map((v,i)=>{let visible=s.open.includes(i)||s.matched.has(i);return '<button class="memory-card '+(visible?'revealed':'')+' '+(s.matched.has(i)?'matched':'')+'" data-memory="'+i+'" '+(s.matched.has(i)||s.open.includes(i)||s.open.length===2?'disabled':'')+' aria-label="Carta '+(i+1)+(visible?', '+({fox:'Raposa',tree:'Árvore',house:'Casa',flower:'Flor',gem:'Cristal',star:'Estrela'}[v]):'')+'">'+(visible?'<canvas data-art="icon-'+v+'"></canvas>':'<span>✦</span>')+'</button>'}).join('');$('memoryGrid').querySelectorAll('canvas').forEach(c=>drawArt(c,c.dataset.art));$('memoryGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning)return;let prior=new Set(s.matched);let result=memoryPick(s,+b.dataset.memory);if(result==='ignore')return;MundoSound.play(result==='flip'?'flip':result==='retry'?'retry':'correct');paintMemory();if(result==='flip')fx('[data-memory="'+b.dataset.memory+'"]','fx-flip');if(result==='match'||result==='done')for(let i of s.matched)if(!prior.has(i))fx('[data-memory="'+i+'"]');if(result==='retry'){setStatus('Vamos tentar outro par!');noticeTimer=setTimeout(()=>{s.open=[];paintMemory()},850)}else if(result==='match'||result==='done'){setStatus('Encontrou um par!');if(result==='done')nextLevel()}})}
 function fishArt(i){return '<span class="fish-shape" style="--fish:'+fishColors[i]+'"><i class="fish-tail"></i><i class="fish-fin"></i><i class="fish-body"><b>'+fishMarks[i]+'</b><i class="fish-eye"></i></i></span>'}
 function pondArt(){return '<div class="pond-scene" aria-hidden="true"><i class="ray"></i><i class="ray"></i><i class="sand"></i><i class="weed"></i><i class="weed right"></i><i class="weed small"></i><i class="rock"></i><i class="rock right"></i>'+[8,24,43,63,83].map((x,i)=>'<i class="bubble" style="--x:'+x+'%;--delay:-'+(i*1.4)+'s"></i>').join('')+'</div>'}
-function renderFish(){shell('<div class="fish-target" id="fishTarget"></div><div class="fish-pond" id="fishPond"></div><p class="notice" id="status" role="status"></p><div class="controls"><button id="reset" class="action muted">Recomeçar fase</button></div>');$('reset').onclick=()=>{if(transitioning)return;clearTimeout(noticeTimer);state=fishNew(level);paintFish();setStatus('')};paintFish()}
-function paintFish(){let s=state;$('fishTarget').innerHTML='<div><strong>Encontre este peixe</strong><span>'+s.score+' de '+s.goal+' peixes</span></div>'+fishArt(s.target);$('fishPond').innerHTML=pondArt()+s.order.map(i=>'<button class="fish-button" data-fish="'+i+'" aria-label="Peixe '+fishNames[i]+'">'+fishArt(i)+'</button>').join('');$('fishPond').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning||s.busy||state!==s)return;if(fishPick(s,+b.dataset.fish)){s.busy=true;MundoSound.play('splash');b.classList.add('caught');setStatus('Muito bem!');noticeTimer=setTimeout(()=>{if(state!==s||current!=='fish')return;s.busy=false;paintFish();if(s.score===s.goal)nextLevel()},matchMedia('(prefers-reduced-motion: reduce)').matches?60:280)}else{MundoSound.play('retry');b.classList.remove('fx-miss');void b.offsetWidth;b.classList.add('fx-miss');setStatus('Procure o mesmo desenho.')}})}
+function renderFish(){shell('<div class="fish-target" id="fishTarget" role="img" aria-live="polite"></div><div class="fish-pond" id="fishPond"></div><p class="notice" id="status" role="status"></p><div class="controls"><button id="reset" class="action muted">Recomeçar fase</button></div>');$('reset').onclick=()=>{if(transitioning)return;clearTimeout(noticeTimer);state=fishNew(level);paintFish();setStatus('')};paintFish()}
+function paintFish(){let s=state;$('fishTarget').setAttribute('aria-label','Encontre o peixe '+fishNames[s.target]+'. '+s.score+' de '+s.goal);$('fishTarget').innerHTML='<div><strong>Encontre este peixe</strong><span>'+s.score+' de '+s.goal+' peixes</span></div>'+fishArt(s.target);$('fishPond').innerHTML=pondArt()+s.order.map(i=>'<button class="fish-button" data-fish="'+i+'" aria-label="Peixe '+fishNames[i]+'">'+fishArt(i)+'</button>').join('');$('fishPond').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning||s.busy||state!==s)return;if(fishPick(s,+b.dataset.fish)){s.busy=true;MundoSound.play('splash');b.classList.add('caught');setStatus('Muito bem!');noticeTimer=setTimeout(()=>{if(state!==s||current!=='fish')return;s.busy=false;paintFish();if(s.score===s.goal)nextLevel()},matchMedia('(prefers-reduced-motion: reduce)').matches?60:280)}else{MundoSound.play('retry');b.classList.remove('fx-miss');void b.offsetWidth;b.classList.add('fx-miss');setStatus('Procure o mesmo desenho.')}})}
 
 const $=id=>document.getElementById(id),app=$('app'),TOTAL_LEVELS=3;
-const games=[
+const games=[{id:'orchard',name:'Pomar da Lumi',art:'orchard'},
 {id:'puzzle',name:'Jardim dos Mosaicos',desc:'Encaixe blocos e complete jardins.',art:'puzzle'},
 {id:'platform',name:'Ilhas do Vento',desc:'Salte entre ilhas flutuantes.',art:'platform'},
 {id:'obstacle',name:'Parque das Nuvens',desc:'Desvie e pule obstáculos.',art:'obstacle'},
@@ -280,17 +339,79 @@ const catalog=[
  {id:'builder',name:'Meu Pequeno Mundo',theme:'create',art:'builder'},
  {id:'memory',name:'Bosque da Memória',theme:'think',art:'memory'},
  {id:'fish',name:'Lago dos Peixinhos',theme:'think',art:'fish'},
+ {id:'orchard',name:'Pomar da Lumi',theme:'numbers',art:'orchard'},
  {id:'island',name:'Ilha das Estrelas',theme:'numbers',art:'island',href:'./ilha-das-estrelas.html'},
  {id:'classic',name:'Mais matemática',theme:'numbers',art:'classic',href:'./classicos.html'}];
 const themes=[['all','Todos'],['adventure','Ação'],['think','Pensar'],['create','Criar'],['numbers','Números']];
 let chosenTheme='all';
 function gameTile(g){let tag=g.href?'a':'button';return '<'+tag+' class="game-card" '+(g.href?'href="'+g.href+'"':'data-game="'+g.id+'"')+'><canvas data-art="'+g.art+'" aria-hidden="true"></canvas>'+(saved[g.id]===3?'<span class="completion" aria-label="Concluído">✦</span>':'')+'<span class="game-name"><span>'+g.name+'</span><i class="play-arrow" aria-hidden="true">▶</i></span></'+tag+'>'}
 function drawMenu(){let filtered=chosenTheme==='all'?catalog:catalog.filter(g=>g.theme===chosenTheme);$('gameList').innerHTML='<h2 class="home-heading">'+(chosenTheme==='all'?'Escolha um jogo':themes.find(t=>t[0]===chosenTheme)[1])+'</h2><div class="home-grid">'+filtered.map(gameTile).join('')+'</div>';app.querySelectorAll('#gameList canvas').forEach(c=>drawArt(c,c.dataset.art));app.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>open(b.dataset.game))}
-function home(){stop();current=null;app.dataset.world="home";window.MundoMusic?.scene("home");$('modal').hidden=true;app.innerHTML='<div class="child-home"><header class="home-top"><span class="wordmark"><i class="brand-orb" aria-hidden="true">✦</i>Mundo dos Amigos</span><span class="home-actions"><span class="reward" aria-label="Fases concluídas">✦ '+Object.values(saved).reduce((a,b)=>a+b,0)+'</span></span></header><section class="home-hero"><div class="hero-copy"><h1>Vamos<br>brincar!</h1><p>Escolha seu mundo favorito.</p></div><canvas class="hero-picture" id="heroArt" aria-hidden="true"></canvas></section><nav class="home-themes" aria-label="Temas dos jogos">'+themes.map(([id,label])=>'<button class="theme-btn" data-theme="'+id+'" aria-pressed="'+(id===chosenTheme)+'"><i class="theme-ico '+id+'" aria-hidden="true">'+(id==='numbers'?'123':'')+'</i>'+label+'</button>').join('')+'</nav><section id="gameList" class="game-section"></section></div>';drawArt($('heroArt'),'hero');drawMenu();app.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{chosenTheme=b.dataset.theme;app.querySelectorAll('[data-theme]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));drawMenu()});window.scrollTo(0,0)}
-function open(id){if(!games.some(g=>g.id===id))return;stop();current=id;window.MundoMusic?.scene(id);level=0;renderLevel();window.scrollTo(0,0)}
-function shell(body){app.dataset.world=current;let g=games.find(x=>x.id===current);app.innerHTML='<nav class="nav"><button class="back" id="home">‹ Início</button></nav><div class="game-header"><h1>'+g.name+'</h1><span class="level">FASE '+(level+1)+' / 3</span></div><section class="panel">'+body+'</section>';$('home').onclick=home}
-function renderLevel(){stop();if(current==='puzzle'){state=puzzleNew(level);renderPuzzle()}else if(current==='sort'){state=sortNew(level);renderSort()}else if(current==='builder'){state=builderNew(level);renderBuilder()}else if(current==='memory'){state=memoryNew(level);renderMemory()}else if(current==='fish'){state=fishNew(level);renderFish()}else if(current==='balloon'){state=balloonNew(level);renderBalloon()}else if(current==='platform'||current==='obstacle'){state=current==='platform'?platformNew(level):obstacleNew(level);if(current==='obstacle')state.calm=calm;else state.auto=autoPlatform;render3d()}}
-function nextLevel(){if(transitioning)return;transitioning=true;active=false;MundoSound.play(level===2?'win':'phase');saved[current]=Math.max(saved[current]||0,level+1);save();if(level<2){setStatus('Fase concluída!');advanceTimer=setTimeout(()=>{level++;renderLevel();if(current==='platform'||current==='obstacle')begin3d()},950)}else{setStatus('Aventura concluída!');$('winTitle').textContent='Parabéns!';$('winDesc').textContent='Você completou todas as três fases de '+games.find(g=>g.id===current).name+'.';$('winNext').textContent='Jogar novamente';$('modal').hidden=false;$('winNext').focus()}}
+function home(){const previous=current;app.inert=false;stop();current=null;app.dataset.world="home";window.MundoMusic?.scene("home");$('modal').hidden=true;app.innerHTML='<div class="child-home"><header class="home-top"><span class="wordmark"><i class="brand-orb" aria-hidden="true">✦</i>Mundo dos Amigos</span><span class="home-actions"><span class="reward" aria-label="Fases concluídas">✦ '+Object.values(saved).reduce((a,b)=>a+b,0)+'</span></span></header><section class="home-hero"><div class="hero-copy"><h1>Vamos<br>brincar!</h1><p>Escolha seu mundo favorito.</p></div><canvas class="hero-picture" id="heroArt" aria-hidden="true"></canvas></section><nav class="home-themes" aria-label="Temas dos jogos">'+themes.map(([id,label])=>'<button class="theme-btn" data-theme="'+id+'" aria-pressed="'+(id===chosenTheme)+'"><i class="theme-ico '+id+'" aria-hidden="true">'+(id==='numbers'?'123':'')+'</i>'+label+'</button>').join('')+'</nav><section id="gameList" class="game-section"></section></div>';drawArt($('heroArt'),'hero');drawMenu();app.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{chosenTheme=b.dataset.theme;app.querySelectorAll('[data-theme]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));drawMenu()});const tile=app.querySelector('[data-game="'+previous+'"]');if(tile)tile.focus();else window.scrollTo(0,0)}
+function open(id){if(!games.some(g=>g.id===id))return;stop();current=id;window.MundoMusic?.scene(id==="orchard"?"builder":id);app.inert=false;level=(saved[id]||0)%3;renderLevel();window.scrollTo(0,0)}
+function shell(body){app.dataset.world=current;let g=games.find(x=>x.id===current);app.innerHTML='<nav class="nav"><button class="back" id="home">‹ Início</button></nav><div class="game-header"><h1>'+g.name+'</h1><span class="level">FASE '+(level+1)+' / 3</span></div><section class="panel">'+body+'</section>';$('home').onclick=home;
+ const title=app.querySelector('h1');
+ title.tabIndex=-1;
+ title.setAttribute('aria-label',g.name+', fase '+(level+1)+' de 3');
+ title.focus({preventScroll:true});
+}
+function fruitSet(n){
+ return '<span class="fruitset" role="img" aria-label="'+n+(n===1?' maçã':' maçãs')+'">'+'<i class="apple"></i>'.repeat(n)+'</span>';
+}
+function orchardRound(){
+ const s=state;
+ const n=s.targets[s.index], compare=level===2;
+ const pair=shuffled([n,n-(s.index<2?2:1)]);
+ const options=compare?pair:shuffled([n,n+1,n===1?3:n-1]);
+ const fewer=compare&&s.index%2===1;
+ s.answer=compare?(fewer?Math.min(...pair):Math.max(...pair)):n;
+ const prompt=compare?(fewer?'Pegue o cesto com menos maçãs':'Pegue o cesto com mais maçãs'):level?'Colha '+n+' maçãs':'Leve o número ao cesto igual';
+ const picks='<div class="orchard"><div class="pickable">'+Array.from({length:n},(_,i)=>'<button aria-label="Colher maçã '+(i+1)+'"><i class="apple"></i></button>').join('')+'</div></div><div class="harvest" id="basket" role="status" aria-label="Cesto vazio"></div>';
+ const baskets='<div class="baskets">'+options.map(v=>'<button data-fruit="'+v+'">'+(compare?fruitSet(v):v)+'</button>').join('')+'</div>';
+ shell('<h2>'+prompt+'</h2><p class="sub">Colheita '+(s.index+1)+' de 5</p>'+
+ (compare?'<div class="meadow">'+baskets+'</div>':level?picks:'<div class="orchard"><span class="picker">'+n+'</span></div>'+baskets)+
+ '<p id="status" class="notice" role="status"></p>');
+ const heading=app.querySelector('h2');
+ heading.tabIndex=-1;heading.focus({preventScroll:true});
+ let solved=false;
+ function reward(){
+  solved=true;setStatus('Muito bem!');
+  if(++s.index===5)return nextLevel();
+  MundoSound.play('correct');noticeTimer=setTimeout(orchardRound,800);
+ }
+ if(level===1){
+  let picked=0;
+  const basket=$('basket');
+  for(const apple of app.querySelectorAll('.pickable button')){
+   const collect=()=>{
+    if(solved||apple.disabled||transitioning)return;
+    apple.disabled=true; picked++;
+    basket.insertAdjacentHTML('beforeend','<i class="apple"></i>');
+    basket.setAttribute('aria-label',picked+' de '+n);
+    setStatus(picked+' de '+n); MundoSound.play('place');
+    if(picked===n)reward();
+   };
+   apple.onclick=collect;bindDrag(apple,'#basket',collect);
+  }
+  return;
+ }
+ if(!compare)bindDrag(app.querySelector('.picker'),'[data-fruit]',target=>target.click());
+ for(const b of app.querySelectorAll('[data-fruit]'))b.onclick=()=>{
+  if(solved||transitioning)return;
+  if(+b.dataset.fruit!==s.answer){
+   MundoSound.play('retry');setStatus(level?'Conte devagar, uma por vez.':'Olhe a forma do número.');
+   return;
+  }
+  b.classList.add('good');fx('.good');reward();
+ };
+}
+function renderLevel(){stop();if(current==='orchard'){
+ state={index:0,targets:level===0?shuffled([1,2,3,4,5]):level===1?[2,3,4,5,6]:[3,4,5,6,7]};
+ orchardRound();return;
+}if(current==='puzzle'){state=puzzleNew(level);renderPuzzle()}else if(current==='sort'){state=sortNew(level);renderSort()}else if(current==='builder'){state=builderNew(level);renderBuilder()}else if(current==='memory'){state=memoryNew(level);renderMemory()}else if(current==='fish'){state=fishNew(level);renderFish()}else if(current==='balloon'){state=balloonNew(level);renderBalloon()}else if(current==='platform'||current==='obstacle'){state=current==='platform'?platformNew(level):obstacleNew(level);if(current==='obstacle')state.calm=calm;else state.auto=autoPlatform;render3d()}}
+function nextLevel(){if(transitioning)return;transitioning=true;active=false;MundoSound.play(level===2?'win':'phase');saved[current]=Math.max(saved[current]||0,level+1);save();if(level<2){setStatus('Fase concluída!');advanceTimer=setTimeout(()=>{level++;renderLevel();if(current==='platform'||current==='obstacle')begin3d()},950)}else{setStatus('Aventura concluída!');$('winTitle').textContent='Parabéns!';$('winDesc').textContent='Você completou todas as três fases de '+games.find(g=>g.id===current).name+'.';$('winNext').textContent='Jogar novamente';app.inert=true;$('modal').hidden=false;$('winNext').focus()}}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('modal').hidden)home();
+});
 $('winHome').onclick=home;$('winNext').onclick=()=>{ $('modal').hidden=true;open(current)};
 /* Direct manipulation: dragging is optional; existing tap interactions remain available. */
 let cancelDrag=null;
@@ -305,12 +426,12 @@ function bindDrag(source,targetSelector,onDrop){
 }
 
 function renderPuzzle(){shell('<h2>Complete as fileiras!</h2><p class="sub">Arraste uma peça para a fileira ou toque na peça e depois no espaço.</p><div id="puzzleBoard" class="board"></div><div id="pieces" class="pieces"></div><p class="notice" id="status" role="status"></p><div class="controls"><button class="action muted" id="reset">Recomeçar fase</button></div>');$('reset').onclick=()=>{state=puzzleNew(level);paintPuzzle()};paintPuzzle()}
-function paintPuzzle(){let s=state;$('puzzleBoard').innerHTML=s.rows.map((r,i)=>r.map((v,j)=>'<button class="cell '+(v===4?'clear':v?'filled c'+v:'')+'" data-row="'+i+'" data-col="'+j+'" '+(v?'disabled':'')+' aria-label="Fileira '+(i+1)+', espaço '+(j+1)+'">'+(v===4?'✦':'')+'</button>').join('')).join('');$('pieces').innerHTML=s.pieces.map(p=>'<button class="piece '+(p.used?'used':p.id===s.selected?'selected':'')+'" '+(p.used?'disabled':'')+' data-piece="'+p.id+'" aria-label="Peça de '+p.len+' blocos, '+(p.id+1)+'">'+Array(p.len).fill('<i></i>').join('')+'</button>').join('');$('pieces').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning)return;MundoSound.play('flip');s.selected=+b.dataset.piece;paintPuzzle();setStatus('Agora encaixe a peça.')});$('puzzleBoard').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning)return;if(puzzlePlace(s,+b.dataset.row,+b.dataset.col)){MundoSound.play('correct');paintPuzzle();fx('[data-row="'+b.dataset.row+'"]');setStatus('Ótimo! '+s.solved+' de 5 fileiras.');if(s.solved===5)nextLevel()}else{MundoSound.play('retry');b.classList.add('fx-miss');setStatus('Escolha a peça que encaixa nesse espaço.')}});$('pieces').querySelectorAll('button:not(:disabled)').forEach(b=>bindDrag(b,'#puzzleBoard .cell:not(:disabled)',target=>{s.selected=+b.dataset.piece;target.click()}))}
-function renderSort(){shell('<h2 id="sortRule"></h2><p class="sub" id="sortHint"></p><div class="sorting" id="sortObject"></div><div class="bins" id="bins"></div><p class="notice" id="status" role="status"></p><div class="controls"><button class="action muted" id="reset">Recomeçar fase</button></div>');$('reset').onclick=()=>{state=sortNew(level);paintSort()};paintSort()}
-function paintSort(){let s=state,byColor=s.level===1,o=s.deck[s.index],keys=byColor?sortColors:sortKinds;$('sortRule').textContent=byColor?'Separe pelas cores!':s.level===2?'Atenção às formas!':'Organize as formas!';$('sortHint').textContent='Arraste ou toque no cesto certo. '+s.index+' de '+s.deck.length+' organizados.';$('sortObject').innerHTML=o?'<span class="shape '+o.kind+' '+o.color+'" role="img" aria-label="'+form[o.kind]+' '+color[o.color]+'"></span>':'<span class="badge-star">✦</span>';$('bins').innerHTML=keys.map((k,i)=>'<button class="bin" data-bin="'+i+'" aria-label="'+(byColor?color[k]:form[k])+'"><i class="shape '+(byColor?'circle '+k:k+' mint')+'"></i><span>'+(byColor?color[k]:form[k])+'</span><em>'+s.counts[i]+'</em></button>').join('');$('bins').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning)return;if(sortPut(s,+b.dataset.bin)){MundoSound.play('correct');paintSort();fx('[data-bin="'+b.dataset.bin+'"]');fx('#sortObject');setStatus('Muito bem!');if(s.index===s.deck.length)nextLevel()}else{MundoSound.play('retry');b.classList.add('fx-miss');setStatus('Tente outro cesto. Você consegue!')}});const shape=$('sortObject').querySelector('.shape');if(shape)bindDrag(shape,'#bins .bin',target=>target.click())}
+function paintPuzzle(){let s=state;$('puzzleBoard').innerHTML=s.rows.map((r,i)=>r.map((v,j)=>'<button class="cell '+(v===4?'clear':v?'filled c'+v:'')+'" data-row="'+i+'" data-col="'+j+'" '+(v?'disabled':'')+' aria-label="Fileira '+(i+1)+', espaço '+(j+1)+'">'+(v===4?'✦':'')+'</button>').join('')).join('');$('pieces').innerHTML=s.pieces.map(p=>'<button class="piece '+(p.used?'used':p.id===s.selected?'selected':'')+'" '+(p.used?'disabled':'')+' aria-pressed="'+(s.selected===p.id)+'" data-piece="'+p.id+'" aria-label="Peça de '+p.len+' blocos, '+(p.id+1)+'">'+Array(p.len).fill('<i></i>').join('')+'</button>').join('');$('pieces').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning)return;MundoSound.play('flip');s.selected=+b.dataset.piece;const focus=b===document.activeElement;paintPuzzle();if(focus)$('puzzleBoard').querySelector('button:enabled')?.focus();setStatus('Agora encaixe a peça.')});$('puzzleBoard').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning)return;if(puzzlePlace(s,+b.dataset.row,+b.dataset.col)){MundoSound.play('correct');paintPuzzle();fx('[data-row="'+b.dataset.row+'"]');setStatus('Ótimo! '+s.solved+' de 5 fileiras.');if(s.solved===5)nextLevel()}else{MundoSound.play('retry');b.classList.add('fx-miss');setStatus('Escolha a peça que encaixa nesse espaço.')}});$('pieces').querySelectorAll('button:not(:disabled)').forEach(b=>bindDrag(b,'#puzzleBoard .cell:not(:disabled)',target=>{s.selected=+b.dataset.piece;target.click()}))}
+function renderSort(){shell('<h2 id="sortRule"></h2><p class="sub" id="sortHint"></p><div class="sorting" id="sortObject" aria-live="polite"></div><div class="bins" id="bins"></div><p class="notice" id="status" role="status"></p><div class="controls"><button class="action muted" id="reset">Recomeçar fase</button></div>');$('reset').onclick=()=>{state=sortNew(level);paintSort()};paintSort()}
+function paintSort(){let s=state,byColor=s.level===1,o=s.deck[s.index],keys=byColor?sortColors:sortKinds;$('sortRule').textContent=byColor?'Separe pelas cores!':s.level===2?'Atenção às formas!':'Organize as formas!';$('sortHint').textContent='Arraste ou toque no cesto certo. '+s.index+' de '+s.deck.length+' organizados.';$('sortObject').innerHTML=o?'<span class="shape '+o.kind+' '+o.color+'" role="img" aria-label="'+form[o.kind]+' '+color[o.color]+'"></span>':'<span class="badge-star">✦</span>';$('bins').innerHTML=keys.map((k,i)=>'<button class="bin" data-bin="'+i+'" aria-label="'+(byColor?color[k]:form[k])+'"><i class="shape '+(byColor?'circle '+k:k+' mint')+'"></i><span>'+(byColor?color[k]:form[k])+'</span><em>'+s.counts[i]+'</em></button>').join('');$('bins').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning)return;if(sortPut(s,+b.dataset.bin)){MundoSound.play('correct');const focused=document.activeElement===b;paintSort();if(focused)$('bins').children[+b.dataset.bin].focus({preventScroll:true});fx('[data-bin="'+b.dataset.bin+'"]');fx('#sortObject');setStatus('Muito bem!');if(s.index===s.deck.length)nextLevel()}else{MundoSound.play('retry');b.classList.add('fx-miss');setStatus('Tente outro cesto. Você consegue!')}});const shape=$('sortObject').querySelector('.shape');if(shape)bindDrag(shape,'#bins .bin',target=>target.click())}
 function renderBuilder(){shell('<h2>Seu mundo, suas ideias</h2><p class="sub">Arraste um item para o terreno ou toque para construir.</p><div class="goalbar" id="goals"></div><div class="build-board" id="plots"></div><div class="tools" id="tools"></div><p class="notice" id="status" role="status"></p><div class="controls"><button class="action" id="complete" disabled>Concluir jardim</button><button class="action muted" id="reset">Limpar</button></div>');$('reset').onclick=()=>{state=builderNew(level);paintBuilder()};$('complete').onclick=()=>{if(builderDone(state))nextLevel()};paintBuilder()}
-function paintBuilder(){let s=state,c=builderCounts(s);$('goals').innerHTML=Object.entries(goals[level]).map(([key,n])=>'<span>'+names[key]+' '+Math.min(n,c[key]||0)+' / '+n+'</span>').join('');$('plots').innerHTML=s.tiles.map((v,i)=>'<button class="plot" data-tile="'+i+'" aria-label="Terreno '+(i+1)+': '+names[v]+'"><i class="prop '+v+'"></i></button>').join('');$('tools').innerHTML=Object.entries(names).map(([key,name])=>'<button class="tool '+(s.selected===key?'selected':'')+'" data-tool="'+key+'"><i class="prop '+key+'"></i>'+name+'</button>').join('');$('tools').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning)return;MundoSound.play('flip');s.selected=b.dataset.tool;paintBuilder();setStatus(names[s.selected]+' selecionada.')});$('plots').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning)return;MundoSound.play('place');s.tiles[+b.dataset.tile]=s.selected;paintBuilder();fx('[data-tile="'+b.dataset.tile+'"] .prop');setStatus(builderDone(s)?'Jardim pronto! Você pode continuar construindo.':names[s.selected]+' colocada.')});$('complete').disabled=!builderDone(s);$('tools').querySelectorAll('button').forEach(b=>bindDrag(b,'#plots .plot',target=>{s.selected=b.dataset.tool;target.click()}))}
-function render3d(){let platform=current==='platform';shell('<h2>'+ (platform?'Explore as ilhas':'Atravesse o parque')+'</h2><p class="sub">'+(platform?'No passeio assistido, Lumi para na borda. Toque em Pular para seguir. As setas permitem andar livremente.':'Desvie dos troncos ou salte. Se bater, você só perde um pouco de velocidade.')+'</p><div class="world3d" id="world3d"><canvas id="canvas"></canvas><div class="hud3d"><span id="gems">✦ 0</span><span id="dist">0%</span></div></div><div class="pad"><button id="left" aria-label="Esquerda">‹</button><button id="jump" class="jump">Pular</button><button id="right" aria-label="Direita">›</button></div><p class="notice" id="status" role="status">Pronto para começar?</p><div class="controls"><button id="play" class="action">Jogar</button>'+(platform?'<button id="assist" class="action muted">Passeio '+(autoPlatform?'assistido':'manual')+'</button>':'<button id="calm" class="action muted">Ritmo '+(calm?'tranquilo':'normal')+'</button>')+'<button id="reset" class="action muted">Recomeçar</button></div>');
+function paintBuilder(){let s=state,c=builderCounts(s);$('goals').innerHTML=Object.entries(goals[level]).map(([key,n])=>'<span>'+names[key]+' '+Math.min(n,c[key]||0)+' / '+n+'</span>').join('');$('plots').innerHTML=s.tiles.map((v,i)=>'<button class="plot" data-tile="'+i+'" aria-label="Terreno '+(i+1)+': '+names[v]+'"><i class="prop '+v+'"></i></button>').join('');$('tools').innerHTML=Object.entries(names).map(([key,name])=>'<button class="tool '+(s.selected===key?'selected':'')+'" aria-pressed="'+(s.selected===key)+'" data-tool="'+key+'"><i class="prop '+key+'"></i>'+name+'</button>').join('');$('tools').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning)return;MundoSound.play('flip');s.selected=b.dataset.tool;const focus=b===document.activeElement;paintBuilder();if(focus)$('plots').querySelector('button').focus();setStatus(names[s.selected]+' selecionada.')});$('plots').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(transitioning)return;MundoSound.play('place');s.tiles[+b.dataset.tile]=s.selected;const focus=b===document.activeElement;paintBuilder();if(focus)$('plots').children[+b.dataset.tile].focus();fx('[data-tile="'+b.dataset.tile+'"] .prop');setStatus(builderDone(s)?'Jardim pronto! Você pode continuar construindo.':names[s.selected]+' colocada.')});$('complete').disabled=!builderDone(s);$('tools').querySelectorAll('button').forEach(b=>bindDrag(b,'#plots .plot',target=>{s.selected=b.dataset.tool;target.click()}))}
+function render3d(){let platform=current==='platform';shell('<h2>'+ (platform?'Explore as ilhas':'Atravesse o parque')+'</h2><p class="sub">'+(platform?'Use as setas para andar e Pular para saltar.':'Desvie dos troncos ou salte. Se bater, você só perde um pouco de velocidade.')+'</p><div class="world3d" id="world3d"><canvas id="canvas"></canvas><div class="hud3d"><span id="gems">✦ 0</span><span id="dist">0%</span></div></div><div class="pad"><button id="left" aria-label="Esquerda">‹</button><button id="jump" class="jump">Pular</button><button id="right" aria-label="Direita">›</button></div><p class="notice" id="status" role="status">Toque em Jogar.</p><div class="controls"><button id="play" class="action">Jogar</button>'+(platform?'<button id="assist" class="action muted">Passeio '+(autoPlatform?'assistido':'manual')+'</button>':'<button id="calm" class="action muted">Ritmo '+(calm?'tranquilo':'normal')+'</button>')+'<button id="reset" class="action muted">Recomeçar</button></div>');
 sceneCanvas=$('canvas');try{gfx=makeGraphics(sceneCanvas)}catch(e){$('world3d').innerHTML='<div class="error3d">Os gráficos 3D não estão disponíveis neste aparelho. Volte ao início para jogar as outras aventuras.</div>';$('play').disabled=true;return}
 $('play').onclick=()=>{if(active){active=false;window.MundoMusic?.scene(null);state.dir=0;state.hold=false;state.tapTime=0;$('play').textContent='Continuar';setStatus('Pausado.')}else begin3d()};$('reset').onclick=()=>renderLevel();if($('calm'))$('calm').onclick=()=>{calm=!calm;state.calm=calm;$('calm').textContent='Ritmo '+(calm?'tranquilo':'normal')};
 if($('assist'))$('assist').onclick=()=>{autoPlatform=!autoPlatform;state.auto=autoPlatform;state.dir=0;$('assist').textContent='Passeio '+(autoPlatform?'assistido':'manual');setStatus(autoPlatform?'Lumi para na borda para você pular.':'Segure as setas ou toque para andar.')};

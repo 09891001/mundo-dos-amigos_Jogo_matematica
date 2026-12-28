@@ -1,8 +1,8 @@
 /* Cada HTML referencia somente uma pasta imutável de versão. */
 importScripts('./releases/2.5.0/precache.js');
-const VERSION='3.1.0',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
+const VERSION='3.6.0',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
 const url=path=>new URL(path,ROOT).href;
-const extras=['classicos.html','parque-das-descobertas.html','trilha-dos-cristais.html','ilha-das-estrelas.html'];
+const extras=['toy-board.js','toy-board.css','img/lumi-worlds.png','world-music.js','classicos.html','parque-das-descobertas.html','trilha-dos-cristais.html','ilha-das-estrelas.html'];
 const resources=[...self.MUNDO_RESOURCES,...extras.map(path=>({path,essential:true}))];
 const known=new Set(resources.map(x=>url(x.path)));
 const essential=resources.filter(x=>x.essential).map(x=>url(x.path));
@@ -21,7 +21,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET')return;
  const target=new URL(event.request.url);if(target.origin!==ROOT.origin||!target.pathname.startsWith(ROOT.pathname))return;
- if(target.href===ROOT.href)target.pathname+='index.html';
+ if(target.pathname===ROOT.pathname)target.pathname+='index.html';
  target.search='';target.hash='';
  if(!known.has(target.href)&&known.has(target.href+'.html'))target.pathname+='.html';
  if(event.request.mode==='navigate'){

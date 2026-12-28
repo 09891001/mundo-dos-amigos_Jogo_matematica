@@ -688,6 +688,7 @@ function mathTrip(id,i=0){
  for(const [angle,len,col] of [[0,139,'#2064ac'],[n*Math.PI/6,94,'#d54129']]){g.save();g.rotate(angle);g.strokeStyle=col;g.lineCap='round';g.lineWidth=15;g.beginPath();g.moveTo(0,0);g.lineTo(0,-len);g.stroke();g.restore()}
  }else for(let j=0;j<4;j++){g.fillStyle=j<n?'#ec5373':'#f6e9d7';g.strokeStyle='white';g.lineWidth=9;g.beginPath();g.moveTo(0,0);g.arc(0,0,195,j*Math.PI/2,(j+1)*Math.PI/2);g.closePath();g.fill();g.stroke()}
  }else{const rows=pic.split('\n');g.fillStyle=id===4?'#fff':'#163565';rows.forEach((line,j)=>{g.font='bold '+(id===8?210:Math.min(96,430/Array.from(line).length))+'px sans-serif';g.fillText(line,0,(j-(rows.length-1)/2)*106,460)})}
+ globalThis.MundoBoard?.(canvas,id,pic,()=>audio.effect('tap'));
  prompt(line);const row=el('offers');side.append(row,msg);let solved=false;
  for(const v of options||choices(result))row.append(button(String(v),()=>{if(solved)return;if(v!==result)return note('Tente de novo, com calma.');solved=true;star(label);note('Acertou! Você ganhou uma estrela.');later(()=>nextTrip(label,i,j=>mathTrip(id,j)),1800)}));
 }
