@@ -3,17 +3,19 @@ import {mkdirSync} from 'node:fs';
 mkdirSync('test-results',{recursive:true});
 import assert from 'node:assert/strict';
 const {server,url}=await serve(process.cwd(),4294);
-const b=await launch();
+const b=await launch(process.env.ENGINE||'chromium');
 try{
  const p=await b.newPage({viewport:{width:375,height:667},reducedMotion:'reduce'});
  p.setDefaultTimeout(8000);
  await p.goto(url+'?utm_source=chatgpt.com');
+ if(process.env.ENGINE!=='webkit'){
  await p.evaluate(async()=>{await navigator.serviceWorker.register('./service-worker.js');await navigator.serviceWorker.ready});
  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await p.context().setOffline(true);
  await p.reload();
  assert.equal(await p.evaluate(()=>typeof MundoMusic),'object');
  console.log('offline OK');
+ }
  for(const id of ['puzzle','sort','memory','builder','fish','balloon','orchard']){
  await p.click('[data-game="'+id+'"]');
  for(let n=0;n<3;n++){

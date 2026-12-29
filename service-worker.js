@@ -1,8 +1,8 @@
 /* Cada HTML referencia somente uma pasta imutável de versão. */
 importScripts('./releases/2.5.0/precache.js');
-const VERSION='3.6.0',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
+const VERSION='3.7.0',CACHE='mundo-amigos-release-'+VERSION,ROOT=new URL('./',self.location.href);
 const url=path=>new URL(path,ROOT).href;
-const extras=['toy-board.js','toy-board.css','img/lumi-worlds.png','world-music.js','classicos.html','parque-das-descobertas.html','trilha-dos-cristais.html','ilha-das-estrelas.html'];
+const extras=['img/lumi-pieces.png','play.css','missions.js','img/lumi-toys.png','toy-board.js','toy-board.css','img/lumi-worlds.png','world-music.js','classicos.html','parque-das-descobertas.html','trilha-dos-cristais.html','ilha-das-estrelas.html'];
 const resources=[...self.MUNDO_RESOURCES,...extras.map(path=>({path,essential:true}))];
 const known=new Set(resources.map(x=>url(x.path)));
 const essential=resources.filter(x=>x.essential).map(x=>url(x.path));

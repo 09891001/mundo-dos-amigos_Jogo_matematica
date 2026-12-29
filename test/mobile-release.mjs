@@ -22,8 +22,8 @@ for(const engine of ['chromium','webkit']){
  errors.length=0;
  }
  await p.goto(url+'?qa');
- await check('home');
- for(const id of ['platform','obstacle','puzzle','builder','memory','fish','orchard','sort','balloon']){
+ await check('home');assert.equal(await p.locator('.game-card').count(),16);
+ for(const id of ['farm','pirate','factory','pizza','train','platform','obstacle','puzzle','builder','memory','fish','orchard','sort','balloon']){
  await p.tap('[data-game="'+id+'"]');
  await check(id);
  if(id==='balloon'){

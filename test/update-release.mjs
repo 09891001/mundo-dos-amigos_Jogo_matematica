@@ -25,7 +25,7 @@ try{
  });
  await p.context().setOffline(true);
  await p.goto(url+'?utm_source=chatgpt.com');
- assert.equal(await p.locator('.game-card').count(),12);
+ assert.equal(await p.locator('.game-card').count(),16);
  assert.equal(await p.locator('[data-game="memory"] .completion').count(),1);
  await p.click('[data-game=balloon]');
  assert.equal(await p.locator('[data-balloon]').count(),8);
